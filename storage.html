@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where Constellary keeps your data</title>
+  <meta name="description" content="The files and folders Constellary for Windows writes on your computer, and what each one holds.">
+  <meta name="theme-color" content="#fbfaf7">
+  <link rel="icon" href="assets/constellary.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js"></script>
+</head>
+<body class="page-storage">
+  <a class="skip" href="#content">Skip to the content</a>
+  <header class="top col">
+    <a class="brand" href="index.html"><img src="assets/constellary-round.svg" alt="" width="36" height="36"><span>Constellary</span></a>
+    <nav class="top-nav" aria-label="Main">
+      <ul>
+          <li class="tab tab-features"><a href="index.html#features">Features</a></li>
+          <li class="tab tab-themes"><a href="themes.html">Themes</a></li>
+          <li class="tab tab-privacy"><a href="privacy.html">Privacy</a></li>
+          <li class="tab tab-download"><a href="download.html">Download</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="content">
+<div class="spread">
+        <section class="page page-terms" aria-labelledby="page-title">
+          <h1 id="page-title">Where your data is kept</h1>
+          <p class="lede">Constellary for Windows is designed to keep everything in one folder on your computer:</p>
+          <pre class="code" tabindex="0" aria-label="The data folder"><code>%LOCALAPPDATA%\Constellary\</code></pre>
+          <p>Paste that into File Explorer’s address bar to open it.</p>
+          <p>The files you export go where you save them: your campaign, a PDF or a theme. Constellary 0.1.0 is designed to work entirely offline.</p>
+        </section>
+        <section class="page page-divider divider-gold" aria-labelledby="delete-title">
+          <h2 id="delete-title">Deleting it</h2>
+          <p class="statement">Deleting the folder deletes the app’s data.</p>
+          <p class="statement-small">To keep your campaign, first choose “Export data and images (zip)” and save the file somewhere safe, outside this folder. The JSON export is useful for everyday changes that don’t affect your images, but it leaves them out, so it isn’t a full backup. Neither file has your theme or most of your settings, such as light or dark. Export a theme you imported as well, and if you changed the files in <code>options</code>, copy that folder.</p>
+          <p class="statement-small">To change your campaign, use the app or import a file; don’t edit the files under <code>store</code>.</p>
+        </section>
+      </div>
+      <div class="spread">
+        <section class="page page-terms" aria-labelledby="campaign-title">
+          <h2 id="campaign-title">Your campaign</h2>
+          <p>The app may write your campaign to a fresh folder, for example when you import a zip. <code>&lt;generation&gt;</code> stands for that folder’s name.</p>
+          <dl class="index">
+            <div><dt><code>store\current</code></dt><dd>Names the folder that holds your campaign now.</dd></div>
+            <div><dt><code>store\&lt;generation&gt;\document.json</code></dt><dd>Your campaign, all but its scenes.</dd></div>
+            <div><dt><code>store\&lt;generation&gt;\scenes\</code></dt><dd>Your scenes, one file each, with their messages and events.</dd></div>
+            <div><dt><code>store\&lt;generation&gt;\library.json</code> and <code>images\</code></dt><dd>The image library: the list of your images, and the image files.</dd></div>
+            <div><dt><code>store\&lt;generation&gt;\icons\</code></dt><dd>Small copies of the icons the graph draws, one for each picture and crop. The app makes them again when they’re missing. They’re never exported.</dd></div>
+          </dl>
+        </section>
+        <section class="page page-terms" aria-labelledby="app-title">
+          <h2 id="app-title">The app’s own files</h2>
+          <dl class="index">
+            <div><dt><code>view-state.json</code></dt><dd>Your preferences, and view settings that belong to your campaign’s data.</dd></div>
+            <div><dt><code>drafts\</code></dt><dd>Edits you haven’t saved yet.</dd></div>
+            <div><dt><code>window.json</code></dt><dd>The window’s last size and place, and whether it was maximized. Never exported.</dd></div>
+            <div><dt><code>eula.json</code></dt><dd>Which version of the license agreement you accepted, and when. Never exported.</dd></div>
+            <div><dt><code>options\</code></dt><dd>The lists of choices the app offers, as copies you can edit: <code>dispositions.json</code>, <code>nonbinary.json</code> and, for the stage, <code>conditions.json</code>. The app creates them when they’re missing, reads them when it starts and never overwrites them. Never exported.</dd></div>
+            <div><dt><code>theme.json</code></dt><dd>The theme you imported. There’s no such file while the built-in Tabletop RPG theme is in use.</dd></div>
+            <div><dt><code>profile\</code></dt><dd>Working files of the browser engine the app is built on, such as its cache. None of your campaign is in it.</dd></div>
+          </dl>
+          <p class="aside">The import checker unpacks a zip into Windows’ temporary folder while it checks it, and removes the copy afterwards. If Windows can’t delete the copy then, it stays in that folder until you delete it.</p>
+        </section>
+      </div>
+  </main>
+  <footer class="foot col">
+    <p class="brand"><img src="assets/constellary-round.svg" alt="" width="36" height="36"><span>Constellary</span></p>
+    <nav aria-label="Footer">
+      <ul>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="themes.html">Themes</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="download.html">Download</a></li>
+          <li><a href="lists.html">Lists</a></li>
+          <li><a href="checker.html">Import checker</a></li>
+          <li><a href="format.html">File format</a></li>
+          <li><a href="storage.html" aria-current="page">Where data is kept</a></li>
+          <li><a href="support.html">Support</a></li>
+          <li><a href="credits.html">Credits</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

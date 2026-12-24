@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lists: Constellary</title>
+  <meta name="description" content="A list in Constellary collects the characters that match its conditions, such as every general of one faction, keeps up as you edit, and copies them out as links.">
+  <meta name="theme-color" content="#fbfaf7">
+  <link rel="icon" href="assets/constellary.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js"></script>
+</head>
+<body class="page-lists">
+  <a class="skip" href="#content">Skip to the content</a>
+  <header class="top col">
+    <a class="brand" href="index.html"><img src="assets/constellary-round.svg" alt="" width="36" height="36"><span>Constellary</span></a>
+    <nav class="top-nav" aria-label="Main">
+      <ul>
+          <li class="tab tab-features"><a href="index.html#features">Features</a></li>
+          <li class="tab tab-themes"><a href="themes.html">Themes</a></li>
+          <li class="tab tab-privacy"><a href="privacy.html">Privacy</a></li>
+          <li class="tab tab-download"><a href="download.html">Download</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="content">
+<div class="spread">
+        <section class="page page-terms" aria-labelledby="page-title">
+          <h1 id="page-title">Lists</h1>
+          <p class="lede">A list collects the <span class="tw"><span class="tw-rpg">characters</span><span class="tw-neutral">nodes</span><span class="tw-crew">crew members</span></span> that match its conditions, keeps up as you edit, and copies them out as links. Find them under Lists in the rail.</p>
+          <figure class="list-card" aria-labelledby="card-caption">
+            <div class="list-card-head"><strong>Generals of the Northern Host</strong><span>3 <span class="tw"><span class="tw-rpg">characters</span><span class="tw-neutral">nodes</span><span class="tw-crew">crew members</span></span></span></div>
+            <p class="list-card-where">Rank contains “General” and <span class="tw"><span class="tw-rpg">Factions</span><span class="tw-neutral">Groups</span><span class="tw-crew tw-fallback">Groups</span></span> include Northern Host</p>
+            <table>
+              <thead><tr><th scope="col"><span class="tw"><span class="tw-rpg">Character</span><span class="tw-neutral">Node</span><span class="tw-crew">Crew member</span></span></th><th scope="col"><span class="tw"><span class="tw-rpg">Faction</span><span class="tw-neutral">Group</span><span class="tw-crew tw-fallback">Group</span></span></th><th scope="col">On</th></tr></thead>
+              <tbody>
+                <tr><td>Bram Oakhart</td><td>Northern Host</td><td>War camp</td></tr>
+                <tr><td>Ilse Varrow</td><td>Northern Host</td><td>War camp</td></tr>
+                <tr><td>Tamsin Crowe</td><td>River Guard</td><td>Fordhold</td></tr>
+              </tbody>
+            </table>
+            <figcaption id="card-caption" class="small">A list card, drawn for this page. Tamsin Crowe’s row shows her main <span class="tw"><span class="tw-rpg">faction</span><span class="tw-neutral">group</span><span class="tw-crew tw-fallback">group</span></span>, the River Guard; she’s in the list because she belongs to the Northern Host as well.</figcaption>
+          </figure>
+        </section>
+        <section class="page page-terms" aria-labelledby="make-title">
+          <h2 id="make-title">Every general of one <span class="tw"><span class="tw-rpg">faction</span><span class="tw-neutral">group</span><span class="tw-crew tw-fallback">group</span></span></h2>
+          <ol class="points steps">
+            <li><strong>Give your <span class="tw"><span class="tw-rpg">characters</span><span class="tw-neutral">nodes</span><span class="tw-crew">crew members</span></span> a rank.</strong> Rank is a field of your own, one that holds text: add it to an exported campaign file and import it again.</li>
+            <li><strong>Choose + List</strong> and name the list.</li>
+            <li><strong>Add a condition: Rank contains “General”.</strong> Your own fields that hold text are offered under This campaign’s fields.</li>
+            <li><strong>Add another: <span class="tw"><span class="tw-rpg">Factions</span><span class="tw-neutral">Groups</span><span class="tw-crew tw-fallback">Groups</span></span> include Northern Host.</strong> A <span class="tw"><span class="tw-rpg">character</span><span class="tw-neutral">node</span><span class="tw-crew">crew member</span></span> is in the list when all of its conditions are true.</li>
+            <li><strong>Save.</strong> The sheet counts the matches as you go. Promote a captain to General, and the list has them the next time you look.</li>
+          </ol>
+        </section>
+      </div>
+      <div class="spread">
+        <section class="page page-terms" aria-labelledby="ask-title">
+          <h2 id="ask-title">What a condition can ask</h2>
+          <dl class="index">
+            <div><dt>Gender, Name and Status</dt><dd>One value each: a gender; no name needed, needs a name or name chosen; <span class="tw"><span class="tw-rpg">on-screen</span><span class="tw-neutral">active</span><span class="tw-crew tw-fallback">active</span></span> or <span class="tw"><span class="tw-rpg">off-screen</span><span class="tw-neutral">inactive</span><span class="tw-crew tw-fallback">inactive</span></span>. <span class="tw"><span class="tw-rpg">Off-screen</span><span class="tw-neutral">Inactive</span><span class="tw-crew tw-fallback">Inactive</span></span> <span class="tw"><span class="tw-rpg">characters</span><span class="tw-neutral">nodes</span><span class="tw-crew">crew members</span></span> are in a list unless a condition leaves them out.</dd></div>
+            <div><dt><span class="tw"><span class="tw-rpg">Factions</span><span class="tw-neutral">Groups</span><span class="tw-crew tw-fallback">Groups</span></span> include</dt><dd>A <span class="tw"><span class="tw-rpg">faction</span><span class="tw-neutral">group</span><span class="tw-crew tw-fallback">group</span></span> the <span class="tw"><span class="tw-rpg">character</span><span class="tw-neutral">node</span><span class="tw-crew">crew member</span></span> belongs to, whichever of their <span class="tw"><span class="tw-rpg">factions</span><span class="tw-neutral">groups</span><span class="tw-crew tw-fallback">groups</span></span> it is. Add one for each <span class="tw"><span class="tw-rpg">faction</span><span class="tw-neutral">group</span><span class="tw-crew tw-fallback">group</span></span> they must be in.</dd></div>
+            <div><dt>Title, Notes, and your own text fields</dt><dd>Contains the text you type. A field that holds a choice or a number isn’t offered.</dd></div>
+            <div><dt>No conditions</dt><dd>A list with none holds every <span class="tw"><span class="tw-rpg">character</span><span class="tw-neutral">node</span><span class="tw-crew">crew member</span></span>.</dd></div>
+          </dl>
+        </section>
+        <section class="page page-terms" aria-labelledby="text-title">
+          <h2 id="text-title">How text is found</h2>
+          <ul class="points">
+            <li><strong>Like search.</strong> Case doesn’t matter, so “harbor” finds “Harbormaster”. Accents do, so “cafe” doesn’t find “Café”.</li>
+            <li><strong>Up to 100 characters,</strong> trimmed of spaces at either end. Only spaces counts as empty, and the list can’t be saved until you type some text.</li>
+            <li><strong>Title is the title you typed.</strong> An untitled <span class="tw"><span class="tw-rpg">character</span><span class="tw-neutral">node</span><span class="tw-crew">crew member</span></span> isn’t found by the label the app gives them.</li>
+            <li><strong>Notes as they read.</strong> A link in a note adds no text, so renaming what it links to never changes the list.</li>
+            <li><strong>No value, no match.</strong> A <span class="tw"><span class="tw-rpg">character</span><span class="tw-neutral">node</span><span class="tw-crew">crew member</span></span> with nothing in the field isn’t in the list.</li>
+            <li><strong>Each text field once per list.</strong> Title, Notes and each of your own fields can each be used once; <span class="tw"><span class="tw-rpg">Factions</span><span class="tw-neutral">Groups</span><span class="tw-crew tw-fallback">Groups</span></span> can be used again for each other <span class="tw"><span class="tw-rpg">faction</span><span class="tw-neutral">group</span><span class="tw-crew tw-fallback">group</span></span>.</li>
+          </ul>
+        </section>
+      </div>
+      <div class="spread">
+        <section class="page page-terms" aria-labelledby="use-title">
+          <h2 id="use-title">Using a list</h2>
+          <dl class="index">
+            <div><dt>Go to anyone.</dt><dd>Each row is a link to that <span class="tw"><span class="tw-rpg">character</span><span class="tw-neutral">node</span><span class="tw-crew">crew member</span></span>.</dd></div>
+            <div><dt>Columns and order.</dt><dd>Show their gender, <span class="tw"><span class="tw-rpg">faction</span><span class="tw-neutral">group</span><span class="tw-crew tw-fallback">group</span></span>, name status, the date they went <span class="tw"><span class="tw-rpg">off-screen</span><span class="tw-neutral">inactive</span><span class="tw-crew tw-fallback">inactive</span></span>, and the screen they’re on. Sort by name, by screen, or by who went <span class="tw"><span class="tw-rpg">off-screen</span><span class="tw-neutral">inactive</span><span class="tw-crew tw-fallback">inactive</span></span> most recently.</dd></div>
+            <div><dt>Copy links.</dt><dd>Puts one link per row on the clipboard, every row of the list, to paste into a note.</dd></div>
+            <div><dt>Your order.</dt><dd>Drag the cards to put your lists in the order you want.</dd></div>
+            <div><dt>Only the lists are saved.</dt><dd>Your export keeps each list’s name, conditions, columns and order. Who matches is worked out again when you open Lists.</dd></div>
+          </dl>
+        </section>
+        <section class="page page-divider divider-gold" aria-labelledby="gone-title">
+          <h2 id="gone-title">When a field goes away</h2>
+          <p class="statement-small">If you import a file that no longer has a field a condition looks in, the app drops that condition and keeps the list with its others. Lists then says once which lists lost what, until you choose <strong>Got it</strong>.</p>
+        </section>
+      </div>
+  </main>
+  <footer class="foot col">
+    <p class="brand"><img src="assets/constellary-round.svg" alt="" width="36" height="36"><span>Constellary</span></p>
+    <nav aria-label="Footer">
+      <ul>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="themes.html">Themes</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="download.html">Download</a></li>
+          <li><a href="lists.html" aria-current="page">Lists</a></li>
+          <li><a href="checker.html">Import checker</a></li>
+          <li><a href="format.html">File format</a></li>
+          <li><a href="storage.html">Where data is kept</a></li>
+          <li><a href="support.html">Support</a></li>
+          <li><a href="credits.html">Credits</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

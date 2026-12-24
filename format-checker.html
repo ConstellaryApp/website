@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Running the import checker: Constellary’s file format</title>
+  <meta name="description" content="How to run Constellary’s command-line import checker from a program, an AI agent or a prompt, and how to read its answer.">
+  <meta name="theme-color" content="#fbfaf7">
+  <link rel="icon" href="assets/constellary.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js"></script>
+</head>
+<body class="page-format">
+  <a class="skip" href="#content">Skip to the content</a>
+  <header class="top col">
+    <a class="brand" href="index.html"><img src="assets/constellary-round.svg" alt="" width="36" height="36"><span>Constellary</span></a>
+    <nav class="top-nav" aria-label="Main">
+      <ul>
+          <li class="tab tab-features"><a href="index.html#features">Features</a></li>
+          <li class="tab tab-themes"><a href="themes.html">Themes</a></li>
+          <li class="tab tab-privacy"><a href="privacy.html">Privacy</a></li>
+          <li class="tab tab-download"><a href="download.html">Download</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="content">
+<div class="doc col">
+      <nav class="doc-nav" aria-label="File format">
+        <ul>
+          <li><a href="format.html">Overview</a></li>
+          <li><a href="format-document.html">The JSON document</a></li>
+          <li><a href="format-zip.html">The zip export</a></li>
+          <li><a href="format-import.html">Importing</a></li>
+          <li><a href="format-checker.html" aria-current="page">The import checker</a></li>
+          <li><a href="format-example.html">A worked example</a></li>
+          <li><a href="format-themes.html">Theme files</a></li>
+        </ul>
+      </nav>
+      <article class="doc-body">
+<h1 id="the-import-checker-for-ai-agents">The import checker, for AI agents</h1>
+<p>The import checker is a command-line program installed with Constellary. It tells you, deterministically, whether a file you wrote would import, and what the import would refuse or repair. It runs the app's own import code, so the checker and the app always agree. It never imports anything, never writes in the app's data folder, and is designed to work offline.</p>
+<p>Use it as your &quot;done&quot; test: write the file, run the checker, and repeat until it exits 0.</p>
+<h2 id="running-it">Running it</h2>
+<p>The app's executable runs the checker when <code>ELECTRON_RUN_AS_NODE=1</code> is set for that process only. This direct form passes any path intact, so use it from a program or an agent:</p>
+<pre class="code" tabindex="0"><code>&lt;install folder&gt;\Constellary.exe &lt;install folder&gt;\resources\checker\check.cjs &lt;arguments&gt;</code></pre>
+<p><code>&lt;install folder&gt;</code> is where Constellary is installed. The checker comes with the installed Windows build: <code>Constellary.exe</code>, <code>resources\checker\check.cjs</code> and <code>constellary-check.cmd</code> in the install folder.</p>
+<p>Pass the arguments as a list, not as one command line, and set the variable on the child process alone: with it set, <code>Constellary.exe</code> runs as the checker, not as the app. Below, <code>check.cjs &lt;arguments&gt;</code> stands for whichever of these forms you use.</p>
+<h3 id="from-a-program">From a program</h3>
+<p>Node:</p>
+<pre class="code" tabindex="0"><code>const &#123; spawnSync &#125; = require('node:child_process');
+
+const result = spawnSync(
+  '&lt;install folder&gt;\\Constellary.exe',
+  &#91;'&lt;install folder&gt;\\resources\\checker\\check.cjs', 'campaign.json', '--json'&#93;,
+  &#123;
+    env: &#123; ...process.env, ELECTRON_RUN_AS_NODE: '1' &#125;,
+    encoding: 'utf8',
+    // A comparison of a large file can print more than the 1 MiB spawnSync keeps by default.
+    maxBuffer: 256 * 1024 * 1024,
+  &#125;,
+);
+if (result.error !== undefined) &#123;
+  throw result.error; // it did not start, or its output did not fit
+&#125;
+let outcome;
+try &#123;
+  outcome = JSON.parse(result.stdout);
+&#125; catch &#123;
+  // Not the checker's answer: a missing check.cjs is one cause.
+  throw new Error(result.stderr || `no JSON from the checker: status $&#123;String(result.status)&#125;, signal $&#123;String(result.signal)&#125;`);
+&#125;
+// result.status is the exit code; outcome is the checker's one JSON object.</code></pre>
+<p>Python:</p>
+<pre class="code" tabindex="0"><code>import json, os, subprocess
+
+result = subprocess.run(
+    &#91;r'&lt;install folder&gt;\Constellary.exe',
+     r'&lt;install folder&gt;\resources\checker\check.cjs', 'campaign.json', '--json'&#93;,
+    env=&#123;**os.environ, 'ELECTRON_RUN_AS_NODE': '1'&#125;,
+    capture_output=True, text=True, encoding='utf-8',
+)
+try:
+    outcome = json.loads(result.stdout)  # result.returncode is the exit code
+except json.JSONDecodeError:
+    # Not the checker's answer: a missing check.cjs is one cause.
+    raise RuntimeError(result.stderr or f'no JSON from the checker: exit &#123;result.returncode&#125;')</code></pre>
+<p>A program that cannot start raises before any output (Node's <code>result.error</code>, Python's <code>FileNotFoundError</code>). A broken install, with <code>check.cjs</code> missing, starts and exits 1 with an empty standard output and Node's message on standard error. An exit code alone does not tell that from a refusal, so both examples treat output that does not parse as a failure to run: they show standard error or, when it is empty because the process ended before writing, the exit status.</p>
+<h3 id="from-powershell">From PowerShell</h3>
+<p><code>Constellary.exe</code> is a Windows program with a window, and Windows PowerShell waits for one only when its output is piped. Pipe it, read <code>$LASTEXITCODE</code>, and clear the variable afterwards:</p>
+<pre class="code" tabindex="0"><code>$encoding = &#91;Console&#93;::OutputEncoding
+try &#123;
+  &#91;Console&#93;::OutputEncoding = &#91;System.Text.Encoding&#93;::UTF8
+  $env:ELECTRON_RUN_AS_NODE = '1'
+  &amp; '&lt;install folder&gt;\Constellary.exe' '&lt;install folder&gt;\resources\checker\check.cjs' 'campaign.json' | Out-String
+  $LASTEXITCODE
+&#125; finally &#123;
+  Remove-Item Env:ELECTRON_RUN_AS_NODE -ErrorAction SilentlyContinue
+  &#91;Console&#93;::OutputEncoding = $encoding
+&#125;</code></pre>
+<p>The checker writes UTF-8, and Windows PowerShell decodes a program's output in the console's encoding, so set it to UTF-8 for the call, or names outside ASCII come out garbled. The <code>finally</code> puts the encoding back and clears the variable even when the call fails, so the next launch from that shell starts the app. A plain call, or one assigned to a variable, returns at once with no output and no exit code.</p>
+<h3 id="from-git-bash">From Git Bash</h3>
+<pre class="code" tabindex="0"><code>ELECTRON_RUN_AS_NODE=1 &quot;&lt;install folder&gt;/Constellary.exe&quot; &quot;&lt;install folder&gt;/resources/checker/check.cjs&quot; campaign.json
+echo $?</code></pre>
+<h3 id="from-a-cmd-prompt">From a cmd prompt</h3>
+<p><code>constellary-check.cmd</code>, beside <code>Constellary.exe</code>, is for people typing at a prompt:</p>
+<pre class="code" tabindex="0"><code>&quot;&lt;install folder&gt;\constellary-check.cmd&quot; &quot;campaign.json&quot;
+echo %ERRORLEVEL%</code></pre>
+<p>cmd reads the arguments before the checker sees them. Put a path holding <code>&amp;</code>, <code>|</code>, <code>&lt;</code>, <code>&gt;</code> or <code>^</code> in double quotes. A path holding <code>%</code> can be changed even in quotes, and one holding <code>!</code> when delayed expansion is on, so use the direct form for it. The launcher is for typing at a prompt: a batch file that runs it without <code>call</code> never gets control back, and with <code>call</code> cmd doubles a <code>^</code> in the path, so a script uses the direct form.</p>
+<h2 id="the-command-line">The command line</h2>
+<pre class="code" tabindex="0"><code>check.cjs &lt;file.json|file.zip&gt; &#91;--against live|&lt;file&gt;&#93;
+    &#91;--expect no-removals|additions-only&#93; &#91;--allow-changed &lt;id&gt;&#91;,&lt;id&gt;...&#93;&#93; &#91;--json&#93;
+check.cjs new-ids &lt;count&gt; &#91;--against live|&lt;file&gt;&#93; &#91;--json&#93;
+check.cjs --help
+check.cjs --version &#91;--json&#93;</code></pre>
+<p>The checker takes what the app's import takes: a <code>.json</code> export, or a <code>.zip</code> export with images.</p>
+<ul><li><code>--expect</code> needs <code>--against</code>, and <code>--allow-changed</code> needs <code>--expect additions-only</code>. An option that takes a value is given once; any other combination, an unknown option, or an option with no value is exit 3.</li>
+<li><code>--allow-changed</code> takes ids separated by commas, with no spaces. They are bare ids, so one id allows a change to every record with that id, in any collection.</li>
+<li><code>new-ids</code> takes a count from 1 to 1000.</li>
+<li><code>--help</code> and <code>--version</code> print as soon as they appear, whatever else is given; <code>--help</code> prints text even with <code>--json</code>.</li></ul>
+<h2 id="exit-codes">Exit codes</h2>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Code</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>0</td><td>The file would import as it is, and an expectation given holds.</td></tr><tr><td>1</td><td>The file would be refused, or would be imported with repairs. 1 wins over 2.</td></tr><tr><td>2</td><td>The file would import, but the expectation given breaks.</td></tr><tr><td>3</td><td>The check could not run: wrong arguments, no such file, a base that cannot be read, or an unexpected failure.</td></tr></tbody></table></div>
+<p>Repairs fail the check: a file the import would repair or trim, with a line in its report, means something in it is wrong. The import's silent normalizations, which have no report line, pass (see <a href="format-import.html#repairs-and-normalizations">Importing</a>).</p>
+<h2 id="what-it-prints">What it prints</h2>
+<p>Without <code>--json</code>, plain text: a headline, then each broken rule with its records, the JSON pointer into your file, the rule's detail and, for a zip, the archive member it is in; then each repair with the places in your file it touches; then any notes. When the checker cannot run, one sentence goes to standard error.</p>
+<ul><li>A shape refusal's pointer counts a list's entries after the import's cleanup: when the cleanup removed earlier entries of the same list (a connection to the root, a container entry holding only defaults), the pointer is that many places early. Check the entry it names before you change it.</li>
+<li>What a zip drops (entries the import ignores, an image list's unknown fields) has no place of its own: it is one repair with no place, or, when a version 10 document also holds unknown fields, part of that repair, whose places are the document's.</li>
+<li>A zip's image list naming a file twice is refused with that listed name as its <code>entry</code>, not <code>images/library.json</code>.</li>
+<li>A file that exists but cannot be opened is refused with the system's reason, which can name a path on this computer.</li>
+<li>A zip is unpacked into a temporary folder that is removed after the check; one that Windows cannot delete at once stays in the system's temporary folder.</li></ul>
+<p>With <code>--json</code>, one object on standard output, in shape 1. The <code>shape</code> number grows on any breaking change; a new optional field is not one.</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">What it holds</th></tr></thead><tbody><tr><td><code>shape</code></td><td>1</td></tr><tr><td><code>tool</code></td><td><code>version</code> and <code>edition</code> of the app the checker came with</td></tr><tr><td><code>file</code></td><td>the file's name</td></tr><tr><td><code>result</code></td><td><code>passes</code>, <code>needs-repairs</code> or <code>refused</code></td></tr><tr><td><code>refusals</code></td><td>each broken rule: <code>rule</code>, <code>message</code> (the app's own sentence), <code>records</code> (each <code>kind</code>, <code>id</code> and <code>label</code> where it has one), and where they apply <code>pointer</code>, <code>detail</code> and <code>entry</code></td></tr><tr><td><code>repairs</code></td><td>each repair: <code>kind</code>, <code>message</code> and <code>places</code>, the JSON pointers it touches (empty when it has none)</td></tr><tr><td><code>notes</code></td><td>the report lines of a file converted from an older format version; empty for a version 10 file</td></tr><tr><td><code>comparison</code></td><td>with <code>--against</code> only; see below</td></tr></tbody></table></div>
+<p><code>new-ids</code> prints <code>&#123; shape, tool, ids &#125;</code>, <code>--version</code> prints <code>&#123; shape, tool &#125;</code>, and a run that could not happen prints <code>&#123; shape, tool, result: &quot;could-not-run&quot;, problem &#125;</code>.</p>
+<h2 id="comparing">Comparing</h2>
+<p><code>--against live</code> compares your file with what is saved in the app's data folder. <code>--against &lt;file&gt;</code> compares it with another export. Use <code>./live</code> for a file named <code>live</code>.</p>
+<ul><li>The comparison is with what is saved, never with what is open in the app. Save in the app first.</li>
+<li>Your file is compared as the import would store it, after migration and repairs, and so is a base file.</li>
+<li>A record is matched by its collection and its id; a container entry and a notebook entry by their key, and the settings are one record. Key order, indentation and array order show no change.</li>
+<li>Images are compared by a SHA-256 of their bytes. A plain <code>.json</code> keeps the base's images, as the app's ordinary import keeps the saved ones; a <code>.zip</code> brings its own; a plain base file has none.</li>
+<li>An image the list names but that cannot be read has no <code>sha256</code>: against one with a hash it shows as &quot;content differs&quot;, and when neither side has one a difference in its bytes goes unseen.</li>
+<li>A scene file the app would drop as damaged when it starts is missing from the live base too.</li>
+<li>With nothing saved yet, every record shows as added.</li>
+<li>A file the import would refuse is not compared. A base that cannot be read, or a base file the import would refuse, is exit 3, with or without <code>--expect</code>.</li></ul>
+<p>Without <code>--expect</code>, the differences found are information and never change the exit code: the right mode for a broad rewrite. Give an expectation when you can state what your change may do:</p>
+<ul><li><code>--expect no-removals</code>: no record or image of the base is missing.</li>
+<li><code>--expect additions-only</code>: no removals, and no record changed, except a list inside a record that only gained entries (a group gaining a member, a connection set gaining a connection). <code>--allow-changed &lt;id&gt;&#91;,&lt;id&gt;...&#93;</code> names records that may change anyway; an id the base has no record with is named in a note.</li></ul>
+<p>In text, an added or removed record shows its header only; a changed one shows each changed field as <code>-</code> and <code>+</code> lines, and a text field holding a line break as a line diff (when the old lines times the new lines pass 4,000,000, as 1,000 old lines and 5,000 new ones do, the old lines, then the new).</p>
+<p>In JSON, <code>comparison</code> holds <code>against</code> (<code>live</code> or <code>file</code>), <code>base</code> (the data folder or the file), <code>isNothingSaved</code> and <code>status</code>: <code>compared</code>, or <code>skipped</code> for a refused file, which has no other field, <code>expectation</code> included. A comparison adds <code>added</code>, <code>removed</code> and <code>changed</code>. Each entry has <code>collection</code>, <code>id</code> and <code>label</code> where it has one; a changed record also has <code>isGrowthOnly</code> and <code>fields</code>, each with <code>field</code>, <code>before</code> (absent when only the candidate has the field) and <code>after</code> (absent when only the base has it). With <code>--expect</code>, <code>expectation</code> holds <code>expect</code>, <code>holds</code>, <code>breaks</code> (each record with <code>why</code>, <code>removed</code> or <code>changed</code>) and <code>unknownAllowed</code> (the allowed ids the base has no record with).</p>
+<h2 id="ids">Ids</h2>
+<p>An id is a non-empty string of A-Z, a-z, 0-9, <code>_</code> and <code>-</code>, unique within its collection, except that messages and events share one id space across every scene. <code>default</code> is the root area's id and the primary connection set's; <code>__all__</code> and <code>__popular__</code> are never stored as playlist ids.</p>
+<p><code>new-ids &lt;count&gt;</code> prints fresh ids, normally eight characters each, longer only after many collisions. With <code>--against</code>, none of them is an id the base already has.</p>
+<h2 id="a-worked-example">A worked example</h2>
+<p>You are asked to add a harbor master to a campaign whose saved data holds one node, the innkeeper <code>n1</code>. You export the data, add a node and reuse an id by mistake, then check:</p>
+<pre class="code" tabindex="0"><code>&gt; check.cjs campaign.json
+campaign.json: refused, 1 broken rule; the app would not import it.
+
+FR-1: The file breaks rule FR-1 for 1 record: node:n1
+  records: node n1 &quot;Innkeeper&quot;
+  detail: duplicate ids</code></pre>
+<p>Exit 1. You ask for a fresh id (yours will differ; ids are drawn at random):</p>
+<pre class="code" tabindex="0"><code>&gt; check.cjs new-ids 1 --against live
+Hb7tQ2xL</code></pre>
+<p>You give the harbor master that id, add a connection to the innkeeper, and check again against the saved data, stating that you only add:</p>
+<pre class="code" tabindex="0"><code>&gt; check.cjs campaign.json --against live --expect additions-only
+campaign.json: passes; the app would import it as it is.
+
+Compared against what is saved in &lt;data folder&gt;, not what is open in the app.
+
+--- saved
++++ campaign.json
++ nodes/Hb7tQ2xL &quot;Harbor master&quot;
+@@ connectionSets/default &quot;Default&quot; @@
+- connections: &#91;&#93;
++ connections: &#91;&#123;&quot;kind&quot;:&quot;line&quot;,&quot;from&quot;:&quot;node:Hb7tQ2xL&quot;,&quot;to&quot;:&quot;node:n1&quot;,&quot;label&quot;:&quot;drinks with&quot;&#125;&#93;
+
+comparison: 1 added, 0 removed, 1 changed.
+expect additions-only: holds.</code></pre>
+<p>Exit 0: the file would import as it is, and it only adds. The connection set changed only by gaining a connection, so the expectation holds. The file is ready for the user to import.</p>
+<hr>
+<p>© 2026 Constellary LLC. This documentation is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The license covers these pages about the file format only, not the rest of this site and not the Constellary apps.</p>
+      </article>
+    </div>
+  </main>
+  <footer class="foot col">
+    <p class="brand"><img src="assets/constellary-round.svg" alt="" width="36" height="36"><span>Constellary</span></p>
+    <nav aria-label="Footer">
+      <ul>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="themes.html">Themes</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="download.html">Download</a></li>
+          <li><a href="lists.html">Lists</a></li>
+          <li><a href="checker.html">Import checker</a></li>
+          <li><a href="format.html" aria-current="page">File format</a></li>
+          <li><a href="storage.html">Where data is kept</a></li>
+          <li><a href="support.html">Support</a></li>
+          <li><a href="credits.html">Credits</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

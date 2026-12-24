@@ -1,0 +1,1968 @@
+# Constellary
+
+> Constellary maps the characters, places and factions of your tabletop campaign, and how they connect. Free for Windows.
+
+## Constellary: map your campaign (index.html)
+
+### Your campaign should be limited by your imagination, not the app.
+
+For game masters and worldbuilders. Constellary maps the characters, places and factions of your tabletop campaign, and every connection between them. It’s free, it runs on Windows, and your campaign stays in files on your own computer.
+
+Download See what it does
+
+(Picture: Constellary's graph of the port town of Saltmere, over a dimmed map of its streets and harbor. Characters sit on the screen as round glyphs with their icons, joined by arrows and labeled lines. Three factions each shade their members in one color: Tide Council, Harbor Watch and Temple of the Ember. Square glyphs with pictures are maps that open onto screens of their own. A card at the right shows one councilor's details and notes.)
+
+A town’s council, watch and temple on one screen over its map, each faction shaded in its own color and each character with their icon.
+
+#### What Constellary does
+
+It keeps track of who is who, where they are and what ties them together, so you can find it again in the middle of a session.
+
+##### Everyone on one screen
+
+Characters sit on a screen as glyphs. Join two with an arrow or a line, and label it if you like: old rivals, owes a debt, sworn to.
+
+Put characters into factions and color the graph by them. Each member carries the faction’s color and badge, and a shaded region gathers a faction’s members on the screen. When someone leaves the story, mark them off-screen: they stay, drawn muted, and with “Hide off-screen characters” on, the ones with nobody left showing below them are hidden.
+
+Pictures from the image library dress the screen. Use as icon crops one onto a character or a map; Use as background puts one behind a screen, dimmed so names and lines stay readable, either still or moving with the characters like a map under them.
+
+(Picture: Part of a graph over a dimmed town map. Shaded regions hold the members of Tide Council, Harbor Watch and Temple of the Ember, each member with their icon and their faction’s badge. Arrows and lines labeled “drink together”, “old rivals” and “oversees” cross between them, one councilor is drawn faded, and square glyphs with pictures stand for maps.)
+
+##### Find anyone in a keystroke
+
+Ctrl+K searches everything at once: characters, maps, factions, notes, scenes, locations, songs and images.
+
+It looks at names first, then at notes, a scene’s spoken lines and the fields you’ve added to your characters.
+
+(Picture: The search box with “lantern” typed in. The results list a map with its picture, two factions, four images, a song, a character with their icon and two notes, each with its kind beside it.)
+
+##### Family charts
+
+Switch a screen’s display from Graph to Genealogy and it becomes a family chart: a row for each generation, parents above their children, and unions drawn between partners.
+
+A person can have any number of unions, so second marriages and tangled houses fit.
+
+(Picture: A family chart of House Aldane, four generations, each person with their icon but one, still unnamed. Couples are joined under their row, a line drops from each couple to their children, and lines are labeled “second marriage”, “feud” and “betrothed”. Two factions, House Aldane and House Thale, shade their members.)
+
+##### Scenes and the stage
+
+Keep a scene as a log of who said what, for a fight, a negotiation or a session’s best lines.
+
+Turn a scene into a stage to track who is on it. Entrances, exits and conditions such as Wounded are written into the log as they happen, and leaving the stage clears a character’s conditions.
+
+(Picture: The end of a stage’s log: three characters speak in turn, each line under the speaker’s icon and name, then two events: Deputy Fen Orrick is no longer Nervous, and Councilor Abra Quell left the stage. Below are a box for who speaks first and the icons of the seven on stage.)
+
+#### A look inside
+
+Every picture is a capture of the app, with a campaign made up for it.
+
+(Picture: The graph of Saltmere over a dimmed map of the town, with three shaded factions, characters with their icons, and a councilor’s card open at the right.)
+
+The graph. Saltmere over its own map, with one councilor’s card open beside it.
+
+(Picture: The Tide Council Hall screen over a dimmed picture of a council chamber: one character with their icon, one map with its picture, and the character’s card open at the right.)
+
+A background. Tide Council Hall, with a character’s icon and a map’s picture over it.
+
+(Picture: The Thornwood screen zoomed out to fit, over a dimmed forest: three shaded factions, Thornwood Wardens, Charcoal Burners and Hollow Court, each a branching tree of characters joined by arrows, more trees beside them, and rows of characters and maps below, nearly all with their icons.)
+
+A crowded screen. Thornwood: three factions, their chains of command and the camps around them, on one screen.
+
+(Picture: A family chart of House Aldane over its own background: four generations with their icons, couples joined in rows, lines dropping to their children, and two factions shading their members.)
+
+A family chart. House Aldane, a row for each generation.
+
+(Picture: The Notes screen with the Tide Court hearing open as a stage: spoken lines under each speaker’s icon and name, two stage events, a box for the next speaker and the icons of the seven on stage.)
+
+A stage. The Tide Court hearing: who said what, and who is on the stage.
+
+(Picture: The search box open over Tide Council Hall with “lantern” typed in, listing a map, two factions, four images, a song, a character, two notes, two scenes and a location.)
+
+Search. “lantern” finds a map, two factions, four images, a song, a character, notes, scenes and a location.
+
+(Picture: The Lists screen: list cards side by side, each with its conditions, a table of the characters it holds with their icons, and buttons to change them all or copy their links.)
+
+Lists. Everyone by screen, everyone on screen who still needs a name, everyone by gender.
+
+(Picture: The graph with the Change many bar below it: five gathered characters shown as chips, Mark off-screen picked as the change, and a button to apply it to all five.)
+
+Change many. Five who still need a name, gathered from a list, to be changed in one step.
+
+(Picture: The Notes screen: a list of notes and scenes at the left, and a session recap open, with links shown as tokens in its text.)
+
+Notes. A session recap; each link in it shows as its token.
+
+(Picture: The Locations screen: six locations at the left, in your own order, and Tidewatch Tower open with where it is and its notes.)
+
+Locations. Each with where it is and its notes.
+
+- The graph
+- A background
+- A crowded screen
+- A family chart
+- A stage
+- Search
+- Lists
+- Change many
+- Notes
+- Locations
+
+#### In development: your campaign on your phone
+
+An Android companion is still in development and isn’t released yet. It opens the campaign file you export from Windows, to read and edit at the table and bring back. It’s designed to work offline, without sync or cloud.
+
+##### Your graph in your pocket
+
+The graph with its icons, faction shading and badges. Pinch to zoom, tap a character for their card, double-tap a map to go inside.
+
+(Picture: The phone app on the Saltmere screen: a town map with character icons on it, and Councilor Abra Quell selected. A details sheet below shows her icon, 60, female, no name needed, 1 faction, 8 connections, 1 song, and her dispositions, Shrewd and Patient.)
+
+##### Edit as you play
+
+Add characters and maps, connect them with a long press, and edit factions, notes and locations. Unsaved edits survive the app being closed.
+
+(Picture: The phone app’s Edit character form for Councilor Abra Quell: her icon with Change, her title, notes with a link to Harbor Ward, gender Female, age 60, no name needed, the off-screen switch, her dispositions and where she is found.)
+
+##### Lists and Change many
+
+List characters by gender, name status or faction. Gather them by touch from the graph, a list or links, and change them all at once.
+
+(Picture: The phone app’s list of the Tide Council’s members, sorted by label, with Copy links and Change all buttons above Councilor Abra Quell, Councilor Seren Ash, Councilor Tobin Wray and Harbormaster Ilse Varro, each with their icon, faction and screen.)
+
+##### Pictures come along
+
+A zip export brings the image library, icons and backgrounds. Crop a new icon from the library, a file or the camera.
+
+(Picture: The phone app choosing an icon for Councilor Abra Quell: a grid of pictures from the image library, portraits, album covers, maps and a crest among them.)
+
+Still missing from it: your own fields, connection labels, writing scene lines, editing music and the PDF.
+
+#### And the rest
+
+##### Screens inside screens
+
+A map is a glyph that opens onto a screen of its own, and any character can hold one too. A city opens onto its wards, and a ward onto the people in it, as deep as your world goes.
+
+##### Notes that link
+
+Keep going from Captain Dorran Hale to the same scene, or to one line of it? Put a link in the captain’s notes and go straight there, instead of searching for it each time. Notes go on characters, maps, factions and locations, or stand on their own. Fields of your own hold anything else about your characters: you add them to an exported campaign file and import it again.
+
+##### Locations
+
+Keep a list of locations, each with where it is and its notes, and set where a character is found.
+
+##### Lists and Change many
+
+A list collects characters by gender, name status, status, faction or the text in a field: every general of one faction, everyone who still needs a name. Change many gathers characters and changes them all in one step. About lists
+
+##### Images
+
+Keep the campaign’s pictures in an image library, give them titles and link to them from notes. They travel with your campaign in a zip export.
+
+##### Music
+
+Give a character their songs, as links you open in your own music app or browser, and gather songs into playlists.
+
+##### Checked before import
+
+Your own AI can write part of your campaign, and a checker that comes with the app tells it when the file is right. About the import checker
+
+##### Your words
+
+Tabletop wording is built in: characters, factions, maps. Import a theme file to change what the app calls things, or export the current one to edit. About themes
+
+#### Designed to keep your campaign on your computer
+
+Constellary keeps your campaign in files on your own computer. It has no account, and it’s designed to work entirely offline.
+
+- No account.: There’s no account with us, and nothing to sign up for.
+
+- Nothing reported.: No analytics and no crash reports.
+
+- Yours to take.: Export your campaign at any time as a plain JSON file, or as a zip that adds its images.
+
+- One PDF for the table.: Export a single PDF of every screen with its notes, then your factions, the notes that stand on their own, and your locations, laid out for US Letter paper.
+
+How Constellary treats your data
+
+##### Constellary 0.1.0 for Windows
+
+Free, and still being built.
+
+It stays free until 1.0. After that, the plan is to charge once: no subscription, and a license check designed to work offline. What it will cost
+
+Download
+
+## Themes for Constellary (themes.html)
+
+### Themes
+
+A theme changes the words Constellary shows: “Character” in place of “Node”, “New faction” in place of “New group”. The app holds one theme at a time, and until you import one, that’s the built-in Tabletop RPG theme.
+
+The same words in three themes
+
+- Node: Character
+
+- New group: New faction
+
+The built-in Tabletop RPG theme.
+
+#### Using a theme
+
+- Import theme…: In Settings, makes a theme file the active theme, in place of the current one. The welcome choice offers Import a theme too.
+
+- Export current theme: Saves the active theme as a file you can edit.
+
+- Use the built-in theme: Goes back to Tabletop RPG, once you confirm.
+
+#### Theme files
+
+-
+
+##### Tabletop RPG
+
+The built-in Tabletop RPG theme, as the app exports it.
+
+tabletop-rpg.theme.json · 32 words, 145 sentences · format version 10 · 16 KB
+
+Download
+-
+
+##### Neutral template
+
+The app's words and sentences in their neutral text, to start a theme from. Delete every key you don't change; a key you leave out shows the app's current neutral word.
+
+neutral.theme.json · 157 words, 1111 sentences · format version 10 · 84 KB
+
+Download
+
+#### Writing your own
+
+A theme file is one JSON object. Every field is optional, so {} is a valid theme: it defines nothing, so every word shows in the app’s neutral wording.
+
+- Start from the neutral template, change the words you want, and delete every key you don’t change. A key you leave out shows the app’s current neutral word, also after an update rewords it.
+- Words and sentences. vocabulary holds the app’s words, used wherever the app shows them. ui holds whole sentences, for when a word alone isn’t enough.
+- What the app refuses. A file that isn’t a JSON object, one written for a newer version of the app, or one larger than 1 MiB is refused, and your current theme stays as it is. Keys the app doesn’t know are ignored and named once the import is done.
+
+```
+{
+  "version": 10,
+  "name": "Starship crew",
+  "vocabulary": {
+    "entity.node": "Crew member",
+    "entity.node.plural": "Crew members"
+  }
+}
+```
+
+The full guide for theme authors
+
+#### Your theme, your responsibility
+
+The app refuses a theme file it can’t read, but it doesn’t check the words in one: it shows them as written. Words much longer than the app’s own, unusual characters or a sentence with a broken argument can make parts of the interface lay out badly. The app’s own themes, the built-in one and those offered here, are tested not to.
+
+## Privacy policy: Constellary (privacy.html)
+
+### Privacy policy
+
+Constellary LLC, December 24, 2026
+
+This policy covers Constellary 0.1.0 for Windows and this website.
+
+#### The app
+
+The app is designed to work entirely offline and to keep your campaign and its images on your computer. It has no accounts, analytics or crash reports. Exports go where you save them. If you click a link, it opens in your own browser or music app, and that site’s or app’s privacy policy applies.
+
+#### This website
+
+The site sets no cookies and has no analytics or trackers. It is hosted by GitHub, which logs visitors’ IP addresses for security.
+
+#### Downloads
+
+The installer is also hosted by GitHub, which receives your IP address and other technical details when you download it. GitHub’s privacy statement explains how it handles this information.
+
+#### Bugs and feature requests
+
+Bugs and feature requests go to our issue tracker on GitHub. Anything you post there is public, along with your GitHub username, so please don’t include anything private.
+
+#### Changes
+
+If this policy changes, the new version will be posted here with a new date.
+
+## Download Constellary (download.html)
+
+### Download
+
+Constellary 0.1.0 for Windows is free.
+
+Download Constellary 0.1.0
+
+For 64-bit Windows 10 or 11.
+
+- The installer: Constellary-Setup-0.1.0-offline.exe installs Constellary, with the import checker.
+
+We don’t offer support. What to expect, and how to report a bug
+
+#### Windows will warn you first
+
+Constellary isn’t signed: we don’t have a code-signing certificate yet, so Windows can’t tell who made the file. Before it runs, Windows shows “Windows protected your PC”. To go on:
+
+1. Choose “More info”.
+2. Choose “Run anyway”.
+
+Do this only for a file you got from the link on this page.
+
+#### What’s in it
+
+The graph, factions, family charts, notes, scenes, lists, images, songs and playlists as links, and one PDF of every screen. What Constellary does
+
+There’s no network code in 0.1.0: it’s designed to work entirely offline. A link you open goes to your own browser or music app.
+
+If you have no campaign yet, the app offers a small sample one to look around in.
+
+#### Android companion
+
+A companion for your phone is still in development, and there’s nothing to download yet. It opens the campaign file you export from Windows. What it’s meant for
+
+Status: In development
+
+#### What it will cost
+
+Constellary is free while it’s being built, 0.1.0 included. When it reaches 1.0, the plan is to charge for it once.
+
+- Free versions stay free.: A version released free will never start asking for payment. We don’t promise updates, or that old downloads stay available, but a free version you have stays free.
+
+- No subscription.: You pay for a version, not for time.
+
+- Made to work offline.: The app, its license check included, is designed to work offline.
+
+- No ads.: Constellary contains no ads, sponsored content or paid placements.
+
+- Upgrades are optional.: A later version may be a paid upgrade. You never have to take it: the version you have is meant to keep working.
+
+- On Windows.: A version you’ve bought should keep working indefinitely. Nobody can promise that every future Windows will run today’s apps, but Constellary is built so that its own code, licensing included, is never what stops it working.
+
+- Keep your installer.: You’re welcome to keep and share unmodified copies of the installers we publish.
+
+- On Android.: Once the companion is released, we don’t plan to take an old version down ourselves. But Google Play can stop offering apps that aren’t updated for newer Android versions, and old major versions won’t get those updates. So an older version stays available for as long as the store allows, and should keep working on the phones it’s installed on.
+
+#### If development ends
+
+We mean to keep the last version and the file format’s documentation available for as long as practical.
+
+The paid version is built so that nothing in it stops it installing on a new computer. Our aim: if it works for you today, it keeps working.
+
+## Lists: Constellary (lists.html)
+
+### Lists
+
+A list collects the characters that match its conditions, keeps up as you edit, and copies them out as links. Find them under Lists in the rail.
+
+Generals of the Northern Host3 characters
+
+Rank contains “General” and Factions include Northern Host
+
+| Character | Faction | On |
+| --- | --- | --- |
+| Bram Oakhart | Northern Host | War camp |
+| Ilse Varrow | Northern Host | War camp |
+| Tamsin Crowe | River Guard | Fordhold |
+
+A list card, drawn for this page. Tamsin Crowe’s row shows her main faction, the River Guard; she’s in the list because she belongs to the Northern Host as well.
+
+#### Every general of one faction
+
+1. Give your characters a rank. Rank is a field of your own, one that holds text: add it to an exported campaign file and import it again.
+2. Choose + List and name the list.
+3. Add a condition: Rank contains “General”. Your own fields that hold text are offered under This campaign’s fields.
+4. Add another: Factions include Northern Host. A character is in the list when all of its conditions are true.
+5. Save. The sheet counts the matches as you go. Promote a captain to General, and the list has them the next time you look.
+
+#### What a condition can ask
+
+- Gender, Name and Status: One value each: a gender; no name needed, needs a name or name chosen; on-screen or off-screen. Off-screen characters are in a list unless a condition leaves them out.
+
+- Factions include: A faction the character belongs to, whichever of their factions it is. Add one for each faction they must be in.
+
+- Title, Notes, and your own text fields: Contains the text you type. A field that holds a choice or a number isn’t offered.
+
+- No conditions: A list with none holds every character.
+
+#### How text is found
+
+- Like search. Case doesn’t matter, so “harbor” finds “Harbormaster”. Accents do, so “cafe” doesn’t find “Café”.
+- Up to 100 characters, trimmed of spaces at either end. Only spaces counts as empty, and the list can’t be saved until you type some text.
+- Title is the title you typed. An untitled character isn’t found by the label the app gives them.
+- Notes as they read. A link in a note adds no text, so renaming what it links to never changes the list.
+- No value, no match. A character with nothing in the field isn’t in the list.
+- Each text field once per list. Title, Notes and each of your own fields can each be used once; Factions can be used again for each other faction.
+
+#### Using a list
+
+- Go to anyone.: Each row is a link to that character.
+
+- Columns and order.: Show their gender, faction, name status, the date they went off-screen, and the screen they’re on. Sort by name, by screen, or by who went off-screen most recently.
+
+- Copy links.: Puts one link per row on the clipboard, every row of the list, to paste into a note.
+
+- Your order.: Drag the cards to put your lists in the order you want.
+
+- Only the lists are saved.: Your export keeps each list’s name, conditions, columns and order. Who matches is worked out again when you open Lists.
+
+#### When a field goes away
+
+If you import a file that no longer has a field a condition looks in, the app drops that condition and keeps the list with its others. Lists then says once which lists lost what, until you choose Got it.
+
+## The import checker: Constellary (checker.html)
+
+### The import checker
+
+Constellary for Windows comes with a command-line checker. It reads a campaign file the way the app’s import would, and tells you whether the file would import as it is, before you import it.
+
+A compiler and a test suite tell a coding AI when its work is done. The checker does the same for your campaign: ask your own AI to write part of it, and the checker says when the file is right.
+
+#### What “done” means
+
+- It imports, with nothing to fix.: The checker runs the app’s own import code, so the two always agree. It names every rule a file breaks, not only the first, with the app’s own sentence, the records and where in the file the problem is. A file the import would have to repair fails too.
+
+- It changes only what you asked for.: Compared with your saved campaign, the file shows what it adds, removes and changes, record by record and matched by id, so a new key order or indentation shows no change. You can also require that nothing is removed, or that the file only adds.
+
+- It touches nothing.: The checker never imports and never writes in the app’s data folder, and it’s designed to work offline.
+
+#### An army, written ahead
+
+Your players might stop any soldier in the war camp. Have every one of them ready.
+
+1. Export your campaign and give the file to your AI.
+2. It writes the army in: each unit a faction, each soldier a character with a backstory in their notes, and arrows for who answers to whom. new-ids gives it fresh ids, up to a thousand at a time.
+3. It checks the file against your saved campaign with --expect no-removals, so no record you already have goes missing, and fixes it until the checker passes.
+4. You import it. Whoever the players meet already exists, with a name and a past.
+
+#### One soldier, on demand
+
+Or set up the units and who reports to whom, and add people only as the players meet them.
+
+1. Scaffold the army: the units as factions and their officers, with the reporting lines between them.
+2. When the players stop someone, ask your AI for that one person. It takes a fresh id with new-ids, writes them into your exported campaign and joins them to their unit.
+3. It checks with --expect additions-only. The comparison shows one character added and the unit gaining a member, and the check fails if a record was removed or rewritten. Another group that gained a member still passes, so read the comparison for additions you didn’t ask for. --allow-changed lets a record you name by its id be rewritten too, such as the sergeant whose notes now mention the newcomer.
+4. You import it, and the new soldier fits the army they joined.
+
+#### A run, adding one soldier
+
+```
+> constellary-check campaign.json --against live --expect additions-only
+campaign.json: passes; the app would import it as it is.
+
+Compared against what is saved in <data folder>, not what is open in the app.
+
+--- saved
++++ campaign.json
++ nodes/Qm4tVx9r "Corporal Wren Talbot"
+@@ groups/gatewatch "Gate watch" @@
+- members: ["n12","n13"]
++ members: ["n12","n13","Qm4tVx9r"]
+
+comparison: 1 added, 0 removed, 1 changed.
+expect additions-only: holds.
+```
+
+The comparison is with what’s saved, not what’s open in the app, so save first.
+
+#### The answer, as a number
+
+The checker ends with an exit code an AI can act on, and with --json it prints one object a program can read.
+
+- 0: The file would import as it is, and an expectation given holds.
+
+- 1: The file would be refused, or imported with repairs.
+
+- 2: The file would import, but the expectation given breaks.
+
+- 3: The check couldn’t run: wrong arguments, no such file, or a saved campaign it couldn’t read.
+
+It’s installed with Constellary for Windows, in the app’s own folder. It takes what the import takes: a JSON export, or a zip export with its images. constellary-check.cmd is for a cmd prompt; a program or an AI agent runs it directly, as --help describes. How to run it and the file format are written out for your AI too.
+
+## Constellary’s file format (format.html)
+
+### Constellary's file format
+
+These pages describe the files Constellary reads and writes, for anyone who makes or changes those files outside the app. Most readers are expected to be AI agents asked by a user to build or edit a campaign, so the pages state rules exactly and give examples. They are written to be read by people too.
+
+#### The files
+
+| File | What it is | Page |
+| --- | --- | --- |
+| A .json export ("data only") | The whole campaign as one JSON document, format version 10. | The JSON document |
+| A .zip export ("data and images") | The same document, with the image library and its list. | The zip export |
+| A theme file, .theme.json | The words the app shows. | Theme files |
+
+A campaign comes out of the app as an export and goes back in as an import. The import replaces the whole campaign, after asking. What the import refuses, and what it repairs, is on Importing.
+
+#### Checking a file before the user imports it
+
+Constellary for Windows installs a command-line checker that runs the app's own import code on a file without importing it. It says whether the file would import as it is, would be refused, or would need repairs, and it can compare the file with what is saved. Use it as your test that a file is done: The import checker. A complete session, from export to a file ready to import, is in A worked example.
+
+#### How to work on a campaign
+
+1. Ask the user to export the campaign: a .json if you only change records, a .zip if you add or change pictures.
+2. Change the file. Keep every record and field you don't mean to change exactly as it is.
+3. Give new records fresh ids. The checker's new-ids command makes them.
+4. Run the checker against the saved campaign, saying what your change may do, until it exits 0.
+5. Hand the file back. The user imports it in the app.
+
+Never write in the app's data folder: the checker reads what's saved there itself (--against live), and the import is the user's step.
+
+#### Versions
+
+The current format is version 10. When version 11 comes out, the app will import a version 10 file as well and convert it, with a report of what changed. A file of a newer version than the app reads is refused, with a message naming both versions.
+
+© 2026 Constellary LLC. This documentation is licensed under CC BY 4.0. The license covers these pages about the file format only, not the rest of this site and not the Constellary apps.
+
+## The JSON document: Constellary’s file format (format-document.html)
+
+### The version 10 document
+
+This page describes the current Constellary file: the version 10 JSON document. The app writes it when you choose Export data only (JSON), and the same document sits inside a zip export as data.json (see The zip export). It is written for AI agents that write or edit a campaign file for a user, and for people reading along. The overview of all format pages is Constellary's file format.
+
+The format uses neutral words: a node, a group, an area. The app's built-in Tabletop RPG theme shows them as character, faction and map (Theme files). A theme changes only the words on screen, never the file.
+
+The examples on this page come from one valid document. A complete file built step by step is in A worked example. To test a file before the user imports it, run the import checker (The import checker).
+
+#### The top level
+
+A document is one JSON object with exactly these 18 keys. Every key is required. The app writes them in this order:
+
+| Key | Holds |
+| --- | --- |
+| version | the integer 10 |
+| settings | app-wide settings that travel with the file |
+| nodes | the nodes |
+| connectionSets | named sets of connections; at least the set default |
+| groups | the groups |
+| folders | folders that hold groups |
+| areas | the areas; at least the root area default |
+| containers | per-screen data, keyed by container key; may be empty |
+| notes | notes that are not nodes |
+| locations | places with an address |
+| songs | each song once |
+| playlists | the playlists |
+| lists | the node lists' settings; may be empty |
+| attributes | the campaign's own fields on nodes; may be empty |
+| notebook | the order of the Notes list, notes and scenes together |
+| scenes | the scenes; may be empty |
+| messages | every scene's spoken messages; may be empty |
+| events | every scene's events; may be empty |
+
+A minimal valid shape, with the collections left empty:
+
+```
+{
+  "version": 10,
+  "settings": { "connectionLabels": "hide" },
+  "nodes": [],
+  "connectionSets": [ { "id": "default", "name": "Default", "connections": [] } ],
+  "groups": [],
+  "folders": [],
+  "areas": [ { "id": "default", "name": "Default", "notes": "", "enclosedBy": [], "positions": {} } ],
+  "containers": [],
+  "notes": [],
+  "locations": [],
+  "songs": [],
+  "playlists": [],
+  "lists": [],
+  "attributes": [],
+  "notebook": [],
+  "scenes": [],
+  "messages": [],
+  "events": []
+}
+```
+
+#### How values are written
+
+- Strict fields. A record holds only the fields listed on this page. The import removes a field it does not know and tells the user once; the import checker counts that as a repair. Write only the listed fields.
+- No null, anywhere. A file with null is refused.
+- Required and optional. In the tables below, a required field is always written. Text, booleans, lists and maps are required; text, lists and maps are written empty when empty ("", [], {}). An optional field is left out when it has no value. Never write an optional text as "": nonbinarySpecific, label, note, artist and album must not be empty when present.
+- Array order is kept. The app keeps every array in the order it read it, and writes it back in that order. Where order means something, it is said below.
+- Values from fixed sets (a gender, a kind) are written exactly as listed, in the case shown. Any other value is refused.
+
+#### Ids
+
+- An id is a non-empty string of A–Z, a–z, 0–9, _ and -. Nothing else: no spaces, no colon, no dot.
+- An id is unique within its collection. Two collections may use the same id. In the example, l1 is both a location and a list, and m1 is both a song and a message.
+- Messages and events share one id space across every scene: no message may have the id of another message or of any event.
+- default is reserved for the root area and for the primary connection set. Both always exist.
+- __all__ and __popular__ name the two built-in music lists, All Music and Most Popular. They are link targets only; no stored playlist may use them.
+- To get fresh ids that the user's saved data does not already hold, use new-ids of the import checker (The import checker).
+
+#### Containers and memberships, by key
+
+A screen of the app shows the inside of a container: an area, or a node that holds something. A container is named by a container key: area:<area id> or node:<node id>. The same key form names a connection's ends and the keys of positions and containers.
+
+- A node or an area lists the containers it is on in enclosedBy. The first entry is its primary container.
+
+```
+"enclosedBy": ["node:n3", "area:harbor"]
+```
+
+- A node is a container when something lists its key in enclosedBy. In the example, the area cellar has "enclosedBy": ["node:n1"], so the node n1 is a container.
+- The root area default is enclosed by nothing: its enclosedBy is []. Every other area and every node is on at least one container.
+- Following enclosedBy upwards never loops. Every chain ends at the root.
+- positions holds a record's manual-layout position on each screen it was placed on: a map from container key to { "x", "y" }. Every key must be one of the record's own enclosedBy entries.
+
+```
+"positions": { "area:harbor": { "x": 120.5, "y": 80 } }
+```
+
+##### containers[]: data for one screen
+
+An entry holds the settings of the screen inside one container. A screen with no entry uses the defaults.
+
+```
+{ "key": "area:harbor",
+  "containerSettings": { "manualLayout": true, "childrenAboveParents": false, "dragToMove": true },
+  "background": { "imageId": "harbor-map", "x": 0.5, "y": 0.625, "dimming": 0.4, "moves": true,
+                  "place": { "x": -120, "y": -110, "width": 880 } } }
+```
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| key | container key | yes | names an existing area or node; each key once in the list |
+| containerSettings | object | see below | manualLayout and childrenAboveParents, booleans, both required; dragToMove, boolean, optional |
+| display | "genealogy" | no | the screen is shown as a family chart. Leave it out for the default graph; "graph" is refused |
+| names | "right" or "below" | no | where the user chose the names to go. Absent: not chosen |
+| background | object | no | the screen's background picture, below |
+
+An entry holds at least one of containerSettings, display, names and background. The defaults are false for all three settings. The app does not write an entry that holds only default settings, and the import removes such an entry silently. Write dragToMove only when it is true.
+
+background:
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| imageId | id | yes | a picture of the image list (see The zip export). A name the list does not hold is kept, and shown as missing |
+| x, y | number, 0 to 1 | yes | the point of the picture kept in view, as fractions of its width and height |
+| dimming | number, 0 to 0.8 | yes |  |
+| moves | true | no | the picture moves with the nodes. Written only when true; false is refused |
+| place | { x, y, width } | no | where the picture lies once it has moved with the nodes, in canvas units; width above 0 |
+
+#### Records
+
+Columns: Required "yes" means always written; "no" means written only when it has a value.
+
+##### nodes[]
+
+```
+{
+  "id": "n2",
+  "title": "",
+  "notes": "",
+  "gender": "nonbinary",
+  "nonbinarySpecific": "NoGender",
+  "nameStatus": "needed",
+  "inactive": true,
+  "inactiveSince": 1772359200000,
+  "dispositions": [],
+  "attributeValues": {},
+  "songLinks": [ { "songId": "m1", "note": "Evening song" } ],
+  "enclosedBy": ["area:harbor"],
+  "positions": { "area:harbor": { "x": 120.5, "y": 80 } }
+}
+```
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| id | id | yes |  |
+| title | text | yes | may be empty; the app then shows a label of its own |
+| notes | text | yes | may hold links (below) |
+| gender | male, female, nonbinary or unknown | yes |  |
+| nonbinarySpecific | text, not empty | no | only when gender is nonbinary. The app offers NoGender and Genderqueer; any text is allowed |
+| years | integer, 0 to 2147483647 | no | the age |
+| nameStatus | none, needed or chosen | yes | needed is shown as "Needs a name" |
+| inactive | boolean | yes |  |
+| inactiveSince | timestamp | no | only when inactive is true |
+| dispositions | list of texts | yes | no repeats, none empty, in the user's order. Free text; the app offers a list of 40 |
+| locationId | id | no | an existing location |
+| icon | object | no | { imageId, x, y, size }: a square crop of a picture of the image list. x and y from 0 to 1 are its center as fractions of the picture's width and height; size, above 0 and at most 1, is its side as a fraction of the shorter side. A missing picture is kept and shown as missing |
+| attributeValues | map | yes | attribute id → value (attributes); {} when none. A field with no value has no key |
+| songLinks | list of { songId, note? } | yes | each songId an existing song, at most once per node; note, not empty, is this node's remark on the song |
+| enclosedBy | list of container keys | yes | at least one, no repeats; the first is the primary container |
+| positions | map | yes | container key → { x, y }; {} when none |
+
+Parents and children are not fields of a node: they are arrows in a connection set.
+
+##### connectionSets[] and their connections
+
+```
+{ "id": "default", "name": "Default",
+  "connections": [
+    { "kind": "arrow", "from": "node:n1", "to": "node:n2" },
+    { "kind": "line",  "from": "node:n1", "to": "node:n4", "label": "owes money to" },
+    { "kind": "arrow", "from": "node:n3", "to": "area:harbor" }
+  ] }
+```
+
+A set:
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| id | id | yes | the set default always exists, even when empty |
+| name | text | yes | "Default" for the set default |
+| connections | list | yes | the set's connections |
+
+A connection has no id. It is known by its set and its two ends.
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| kind | arrow, line or union | yes | an arrow runs from parent to child; a line has no direction; a union joins two partners, a couple in a family chart |
+| from, to | container key | yes | the two ends, a node or an area. Both ends of a union are nodes |
+| label | text, not empty | no |  |
+
+- Both ends exist and differ, and neither is area:default.
+- Within one set, two glyphs are joined by at most one connection, whatever its kind and direction.
+- Within one set, arrows never form a loop. Lines and unions do not count toward a loop.
+- A node may have several parents.
+
+##### groups[]
+
+```
+{ "id": "g1", "name": "Town Watch", "notes": "", "color": "#4f8a8b", "members": ["n3"], "folderId": "f1" }
+```
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| id | id | yes |  |
+| name | text | yes |  |
+| notes | text | yes |  |
+| color | #rrggbb | yes | six hex digits |
+| members | list of node ids | yes | existing nodes, no repeats |
+| parentGroupId | id | no | an existing group; parents never form a loop |
+| folderId | id | no | an existing folder |
+
+##### folders[]
+
+```
+{ "id": "f1", "name": "Factions" }
+```
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| id | id | yes |  |
+| name | text | yes |  |
+| parentFolderId | id | no | an existing folder; parents never form a loop, and a folder is not its own parent |
+
+##### areas[]
+
+```
+{ "id": "harbor", "name": "Harbor Town", "notes": "", "enclosedBy": ["area:default"],
+  "positions": { "area:default": { "x": 300, "y": 140.25 } } }
+```
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| id | id | yes | default is the root and always exists |
+| name | text | yes | the import writes the root's name as "Default" whatever the file holds |
+| notes | text | yes |  |
+| icon | object | no | as a node's icon |
+| enclosedBy | list of container keys | yes | [] for the root; at least one for every other area |
+| positions | map | yes | as a node's |
+
+An area also has a glyph on every screen that encloses it, so it can be an end of an arrow or a line. The root has no glyph.
+
+##### notes[]
+
+Notes that are not nodes, shown in the Notes list.
+
+```
+{ "id": "o1", "title": "Session zero", "notes": "The party met [[node:n1]] at the inn.", "updatedAt": 1790000003000 }
+```
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| id | id | yes |  |
+| title | text | yes |  |
+| notes | text | yes |  |
+| updatedAt | timestamp | no |  |
+
+The order of notes[] means nothing; notebook holds the order.
+
+##### locations[]
+
+```
+{ "id": "l1", "name": "The Gilded Gull", "address": "Quay Street 3", "notes": "" }
+```
+
+Four required texts: id (an id), name, address and notes.
+
+##### songs[]
+
+Each song is stored once. Nodes and playlists point at it.
+
+```
+{ "id": "m1", "url": "https://example.com/tavern-tune", "title": "Tavern tune" }
+```
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| id | id | yes |  |
+| url | text | yes | may be empty |
+| title | text | yes |  |
+| artist | text, not empty | no |  |
+| album | text, not empty | no |  |
+
+A song that no node or playlist uses is allowed. The file does not forbid two songs with the same URL.
+
+##### playlists[]
+
+```
+{ "id": "p1", "name": "Evenings", "notes": "", "songIds": ["m1"], "createdAt": 1790000002000 }
+```
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| id | id | yes | never __all__ or __popular__ |
+| name | text | yes |  |
+| notes | text | yes |  |
+| songIds | list of song ids | yes | existing songs, no repeats, in playing order |
+| createdAt | timestamp | no |  |
+
+All Music and Most Popular are computed by the app and never stored.
+
+##### settings
+
+```
+"settings": { "connectionLabels": "show" }
+```
+
+One field, required: connectionLabels, hide, show or edit. It sets how connection labels appear on the graph. A hidden label is still stored.
+
+##### lists[]
+
+A node list keeps its settings only. Which nodes match is worked out by the app and never stored.
+
+```
+{ "id": "l1", "name": "Needs a name",
+  "conditions": [
+    { "field": "nameStatus", "value": "needed" },
+    { "field": "status", "value": "active" },
+    { "field": "gender", "value": "female" },
+    { "field": "group", "value": "g1" }
+  ],
+  "columns": ["gender", "group", "nameStatus", "inactiveSince", "screen"],
+  "sort": "label" }
+```
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| id | id | yes |  |
+| name | text | yes | may be empty |
+| conditions | list of { field, value }, or { field, attributeId, value } for a custom attribute | yes | every condition must hold; [] matches every node |
+| columns | list | yes | any of gender, group, nameStatus, inactiveSince, screen, no repeats |
+| sort | label, inactiveSince or screen | yes |  |
+
+A condition's field and value:
+
+| field | value |
+| --- | --- |
+| gender | male, female, nonbinary or unknown |
+| nameStatus | none, needed or chosen |
+| status | active or inactive |
+| group | the id of an existing group; a node matches when it is a member of that group |
+| title | the text to look for; a node matches when its title contains it |
+| notes | the text to look for; a node matches when its notes contain it. A link in the notes adds no text |
+| attribute | the text to look for, with attributeId naming a custom attribute of kind text; a node matches when its value for that attribute contains it |
+
+The text of a title, notes or attribute condition is 1 to 100 characters (Unicode code points), and not blank once white space is trimmed. It's compared the way search compares: trimmed, ignoring case, with accents kept. A node with no value for the field doesn't match.
+
+A list has at most one condition per field, except group and attribute. Each group, and each attribute, is named at most once. A field, value, column or sort not in these tables is refused, with one exception: an attribute condition is removed on import when the file doesn't define that attribute, or defines it as something other than text. The list keeps its other conditions, a list left with none holds every node, and the import shows its general notice about data it does not recognize.
+
+##### attributes[]
+
+The campaign's own fields on nodes, in the order the app shows them. A node keeps its values in attributeValues, keyed by the attribute's id, so renaming a field keeps the values.
+
+```
+"attributes": [
+  { "id": "health", "name": "Health", "kind": "currentOfMax" },
+  { "id": "strength", "name": "Strength", "kind": "number", "min": 1, "max": 20 },
+  { "id": "standing", "name": "Standing", "kind": "choice", "options": ["Honored", "Friendly", "Wary"] },
+  { "id": "oath", "name": "Oath", "kind": "twoWay", "options": ["Sworn", "Unsworn"] },
+  { "id": "known", "name": "Known as", "kind": "text" }
+]
+```
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| id | id | yes |  |
+| name | text | yes | not empty, no white space at either end, unique ignoring case (compared after Unicode NFC and lowercasing) |
+| kind | number, currentOfMax, text, choice or twoWay | yes |  |
+| min, max | integer | no | number only; either or both; min at most max |
+| options | list of texts | for choice and twoWay | not empty, no repeats; one or more for choice, exactly two for twoWay; no other kind has it |
+
+A node's value, by kind:
+
+| Kind | Value | Example |
+| --- | --- | --- |
+| number | an integer, within min and max when given | "strength": 9 |
+| currentOfMax | { current, max }: integers, max at least 1, current from 0 to max | "health": { "current": 14, "max": 18 } |
+| text | a non-empty text with no line break | "known": "the Quay’s Lantern" |
+| choice, twoWay | one of the options, exactly as written | "standing": "Friendly" |
+
+Every integer fits a signed 32-bit integer (-2147483648 to 2147483647). An empty text is no value: leave the key out. Every key of attributeValues names an existing attribute. The app writes a node's values in the attributes' order.
+
+##### notebook
+
+The Notes list shows notes and scenes in one order, the user's. notebook is that order: one key per entry, note:<id> or scene:<id>.
+
+```
+"notebook": ["scene:s1", "note:o1", "scene:s2"]
+```
+
+Every note and every scene appears exactly once, and nothing else does. When you add a note or a scene, add its key too.
+
+##### scenes[]
+
+A scene is a log of spoken messages and events. A plain scene shows the messages only. A scene with stageTracked set to true also tracks who is on stage.
+
+```
+{ "id": "s2", "title": "The cellar watch", "stageTracked": true,
+  "stage": [ { "nodeId": "n5", "since": 1790000260000, "conditions": ["Soaked to the bone"] } ] }
+```
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| id | id | yes |  |
+| title | text | yes | may be empty |
+| stageTracked | boolean | yes |  |
+| stage | list of { nodeId, since, conditions } | yes | who is on stage now; kept for both kinds of scene |
+
+stage is a stored copy of what the scene's log gives, and must equal it exactly. Replay the log (messages and events of the scene, sorted by at, then seq) from an empty stage:
+
+- enter puts the node on stage, last in the list, with since set to the event's at and no conditions.
+- leave and deleted take it off; its conditions go with it.
+- gain adds a condition at the end of the node's list; lose removes it.
+
+The result is the stage: nodes in the order they entered, each condition list in the order gained. In scene s2, n4 enters and leaves, n9 enters and is deleted, and n5 enters, gains Poisoned and Soaked to the bone, then loses Poisoned, which leaves the stage above.
+
+A condition is a non-empty text. The app offers six, such as Poisoned and Hidden; any text is allowed.
+
+##### messages[]
+
+```
+{ "id": "m3", "sceneId": "s1", "at": 1790000195000, "seq": 7,
+  "speakerNodeIds": ["n1", "n3"], "text": "Then we watch the quay together.", "editedAt": 1790000200000 }
+```
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| id | id | yes | unique across all messages and events |
+| sceneId | id | yes | an existing scene |
+| at | timestamp | yes | when it was said |
+| seq | integer, 0 or more | yes | the tie-break after at; unique within the scene, messages and events together. Give a new record the scene's largest seq plus one |
+| speakerNodeIds | list of node ids | yes | at least one, no repeats |
+| text | text | yes | may hold links |
+| editedAt | timestamp | no | when the text was last edited |
+
+A speaker need not be an existing node: a scene keeps its history after a node is deleted. In the example, n9 speaks in scene s2 though there is no node n9. The position of a record in messages[] or events[] means nothing; at and seq order the log.
+
+##### events[]
+
+Every event has id, sceneId, at and seq, as a message has, and a kind with its own fields:
+
+| kind | Fields | Meaning | Allowed when |
+| --- | --- | --- | --- |
+| enter | nodeId | the node comes on stage | it is not on stage |
+| leave | nodeId | the node goes | it is on stage |
+| deleted | nodeId | the node was deleted; ends its place like a leave | it is on stage |
+| gain | nodeId, condition | a condition is gained | on stage, and the condition is not held |
+| lose | nodeId, condition | a condition is lost | on stage, and the condition is held |
+| speaker | speakerNodeIds | the whole speaking set after a change; may be []; no repeats | always |
+
+```
+{ "id": "e13", "sceneId": "s2", "at": 1790000260000, "seq": 3, "kind": "gain", "nodeId": "n4", "condition": "Hidden" }
+```
+
+An event carries only the fields of its kind: a speaker event with a nodeId is refused. The "allowed when" column holds in every scene. In a scene with stageTracked true, every speaker of a message or of a speaker event must also be on stage at that point in the log.
+
+#### Links in text
+
+A link to a record is written inside text as a token: [[<kind>:<id>]].
+
+```
+The party met [[node:n1]] at the inn.
+It passed, as [[message:m10]] said. See [[scene:s1]].
+```
+
+- The kind is one of node, area, group, note, image, location, playlist, scene, message, in lower case.
+- The id uses the id alphabet; ]] ends it.
+- [[message:<id>]] reaches a message or an event, since the two share one id space.
+- [[playlist:__all__]] and [[playlist:__popular__]] open All Music and Most Popular.
+- Anything else is plain text: another case ([[Node:a]]), an unknown kind ([[event:e1]]), an empty id, a space anywhere inside, a missing colon, an unclosed token.
+- Tokens are read left to right without overlap. In [[[node:a]]] the token starts at the second character.
+- Links are not checked. A link to a record that does not exist stays in the text as written.
+
+#### Encoding
+
+- UTF-8. A byte sequence that is not valid UTF-8 makes the whole file unreadable; it is refused, not repaired.
+- A leading byte-order mark is read past. The app writes none.
+- Whitespace and line ends between JSON values mean nothing. The app writes two-space indentation and one final newline.
+- Text is stored exactly as typed. The app normalizes nothing.
+- Positions (x and y in positions, and a background's place) are any JSON numbers. The app writes them in the shortest form that reads back to the same value.
+- years and seq are integers, and so are the value of a number attribute and both parts of a currentOfMax value. Icon and background fields that are fractions are decimals from 0 to 1 (dimming at most 0.8).
+- A timestamp is an integer count of milliseconds since 1970-01-01 UTC, from 0 to 253402300799999 (the last millisecond of the year 9999). Example: 1772359200000 is 2026-03-01 10:00 UTC.
+
+#### Rules a valid document follows
+
+The import checks the shape of every value against the tables on this page. These rules check how records relate. A file that breaks one of them is refused, and the import checker names the rule and the records. A few breaks are repaired on import instead: unknown fields, custom attributes or values the app can't use, and list conditions on an attribute it can't use. A connection with the root area at either end is removed too. Refusals, the repairs the import makes and the order in which rules are reported are in Importing.
+
+- Shape: every value matches its table on this page: required fields present, no unknown fields in what you write, no null, values within their sets and ranges.
+- FR-1: ids are unique within each collection, and across messages and events together.
+- FR-2: the area default and the connection set default exist; no playlist has the id __all__ or __popular__.
+- FR-3: every node, and every area except default, has an enclosedBy entry; every entry names an existing area or node; default has none.
+- FR-4: no container is inside itself, directly or through a chain.
+- FR-5: every positions key is one of that record's enclosedBy entries.
+- FR-6: a connection's ends exist, differ and are never area:default; one connection per pair of glyphs per set.
+- FR-7: within a set, arrows form no loop.
+- FR-8: group members, group parents, group folders and folder parents exist; group parents and folder parents form no loop.
+- FR-9: nonbinarySpecific only when gender is nonbinary.
+- FR-10: inactiveSince only when inactive is true.
+- FR-11: a locationId names an existing location.
+- FR-12: every song a node or a playlist names exists; a song appears at most once per node and once per playlist.
+- FR-13: every containers[] key names an existing area or node, and appears once.
+- FR-14: a list's group condition names an existing group, and its attribute condition an existing attribute of kind text; a list has one condition per field except group and attribute, and names a group or an attribute once; a text condition is not blank once trimmed.
+- FR-15: notebook names every note and every scene exactly once, and nothing else.
+- FR-16: every message's and event's sceneId names an existing scene.
+- FR-17: within a scene, no two records, messages and events together, share a seq.
+- FR-18: in log order, an enter only off stage; a leave or deleted only on stage; a gain only on stage and not held; a lose only on stage and held.
+- FR-19: in a scene with stageTracked true, every speaker of a message or a speaker event is on stage at that point.
+- FR-20: a scene's stage equals the replay of its log, in order, with each since and each condition list.
+- FR-21: attribute names are usable and unique; a number's min is at most its max; every attributeValues key names an attribute and its value fits that attribute.
+
+#### Versions
+
+Always write version 10. When version 11 comes out, the app will import a version 10 file as well and convert it, with a report of what changed. A file of a newer version than the app reads is refused, with a message naming both versions (see Importing).
+
+© 2026 Constellary LLC. This documentation is licensed under CC BY 4.0. The license covers these pages about the file format only, not the rest of this site and not the Constellary apps.
+
+## The zip export: Constellary’s file format (format-zip.html)
+
+### The zip export: data and images
+
+Constellary exports in two forms. The plain JSON export carries the document and no images. The zip export, "data and images", carries the same document and the image library beside it. This page describes the zip: what is in it, what the import accepts, refuses and ignores, and what an import does to the app's images.
+
+The document itself is described in The JSON document. Refusals and repairs of the document are in Importing. To test a zip before the user imports it, run the import checker on it.
+
+#### Layout
+
+```
+<name>.zip
+  data.json                   the document: the plain JSON export, byte for byte
+  images/library.json         the image list, in display order
+  images/library/<fileName>   one file per entry of the list
+```
+
+- data.json is exactly the text the plain export writes for the same document. Everything in The JSON document applies to it.
+- images/library.json lists the images. Its shape belongs to the document's version; it has no version of its own.
+- Each listed image is the entry images/library/ followed by the list's fileName.
+- The app's export writes exactly these entries and no folder entries: data.json and images/library.json compressed (deflate), each image stored uncompressed. It always writes images/library.json, as [] when there are no images.
+- The suggested name is constellary-export-<YYYY-MM-DD>.zip, the UTC day. Any name works for import.
+- The archive's entry names are matched exactly: data.json and images/library.json, in lower case, at the top of the archive and under images/.
+
+#### The image list
+
+images/library.json is a JSON array. Each entry is an object:
+
+| Field | Required | Value |
+| --- | --- | --- |
+| id | yes | The image's id: a non-empty string of A-Z, a-z, 0-9, _ and -. Unique within the list. The document names an image by this id. |
+| title | yes | Any text, the empty string included. The app shows an empty title as "Untitled image". |
+| fileName | yes | A bare file name: id-alphabet characters, one dot, and one of the extensions png, jpg, jpeg, gif, webp in any case. Never a Windows device name before the dot (con, prn, aux, nul, com1 to com9, lpt1 to lpt9, in any case). Unique within the list without regard to case. |
+| inImages | no | false for a picture kept out of the Images list. Absent means it shows there. Writers write it only when it is false. |
+| createdAt | no | Milliseconds since 1970-01-01T00:00:00Z, an integer from 0 to 253402300799999 (9999-12-31T23:59:59.999Z). |
+| updatedAt | no | The same as createdAt. |
+
+No other field is allowed. The array's order is the display order; there is no order field.
+
+```
+[
+  {
+    "id": "harbor",
+    "title": "Harbor map",
+    "fileName": "harbor.png"
+  },
+  {
+    "id": "innkeeper",
+    "title": "Innkeeper",
+    "fileName": "innkeeper.webp",
+    "inImages": false
+  }
+]
+```
+
+##### Pictures kept out of Images
+
+An entry with inImages: false is a picture the campaign uses as an icon or a background without showing it in the Images list. It travels in the zip like any other entry: it needs its file under images/library/, and it follows every rule above.
+
+When the app starts, it removes an entry with inImages: false that no node's or area's icon and no screen's background names, together with its file, with no notice. Do not add a kept-out picture that nothing uses: it will not stay.
+
+##### How the app writes the list
+
+The app writes one canonical form: the fields in the order of the table above, the optional ones only when present, inImages only when false, two-space indentation and one trailing newline. A zip import stores the list in that form, so inImages: true is read and not kept (it means the same as absent), and key order and spacing are not kept either.
+
+##### Unknown fields
+
+A field that is not in the table above is removed from the entry before the entry is checked. The import says so in one line of its report, the same line as for anything else in the file it does not recognize: "The file held data this app does not recognize; it will not be kept." The line appears once, whether the unknown data was in the list, in the archive's other entries or in the document.
+
+| Before | After the import |
+| --- | --- |
+| { "order": 0, "id": "harbor", "path": "images/harbor.png", "title": "Harbor map", "fileName": "harbor.png", "createdAt": 1761350400000 } | { "id": "harbor", "title": "Harbor map", "fileName": "harbor.png", "createdAt": 1761350400000 } |
+| { "id": "lantern", "title": "Lantern", "fileName": "lantern.webp", "rating": 5 } | { "id": "lantern", "title": "Lantern", "fileName": "lantern.webp" } |
+
+##### Lists that are refused
+
+After the unknown fields are removed, a list that does not match the table, or repeats an id or a file name, refuses the whole import. The refusal names the image by its id, or by its position when it has no id.
+
+| The list | Rule |
+| --- | --- |
+| Not an array (an object such as { "images": [] }) | not-a-list |
+| An entry that is not an object | shape |
+| title missing, or not text | shape |
+| id outside the alphabet, such as "har bor" | shape |
+| inImages not a boolean, such as "no" | shape |
+| createdAt or updatedAt with a fraction, or past 9999 | shape |
+| fileName with a folder, an SVG extension or a device name | shape |
+| The same id twice | duplicate-id |
+| The same fileName twice, compared without regard to case (map.png, MAP.PNG) | duplicate-file |
+
+In a zip, some of these are met earlier, by the archive's own check of the list (below), and are refused there under that check's rule: a list that is not an array, or an entry without a text fileName, is bad-library; a bad fileName is bad-file-name or reserved-name; a repeated fileName is duplicate-entry, naming the repeated name.
+
+#### Image types
+
+A listed file name must end in .png, .jpg, .jpeg, .gif or .webp, in any case. Any other extension, SVG and HEIC included, is refused.
+
+When the app adds an image itself (Add images, or a new file chosen for an icon or a background), the file's first bytes must be its extension's own signature:
+
+| Extension | The file starts with |
+| --- | --- |
+| png | 89 50 4E 47 0D 0A 1A 0A |
+| jpg, jpeg | FF D8 FF |
+| gif | GIF87a or GIF89a (47 49 46 38 37 61 or 47 49 46 38 39 61) |
+| webp | RIFF (52 49 46 46), four size bytes, then WEBP (57 45 42 50) at byte 8 |
+
+A PNG named .jpg is not accepted; neither is GIF88a, nor a RIFF file holding WAVE.
+
+The zip import does not check the bytes: it trusts the export. When you put an image in a zip, still give it the bytes its extension says, as the app would require when adding it.
+
+#### How the document uses images
+
+The document never holds image bytes, file names or titles. It names a picture by its id in the image list, in three places:
+
+| Where | Field | What it holds |
+| --- | --- | --- |
+| A node or an area | icon | { "imageId", "x", "y", "size" }: the picture's id; the center of the square window on it, x and y as fractions from 0 to 1 of its width and height; the window's side, size, more than 0 and at most 1, as a fraction of the shorter side. |
+| A screen's entry in containers | background | { "imageId", "x", "y", "dimming", "moves"?, "place"? }: the picture's id; the point kept in view, x and y as fractions; dimming from 0 to 0.8, always written; moves: true, written only when true, when the picture moves with the nodes; place, { "x", "y", "width" } in world units with width above 0, its place once it has moved with the nodes. |
+| Text, such as a node's notes | [[image:<id>]] | A link to the picture, opening it in Images. |
+
+```
+"icon": { "imageId": "innkeeper", "x": 0.5, "y": 0.375, "size": 0.6 }
+```
+
+```
+{ "key": "area:harbor", "background": { "imageId": "harbor-map", "x": 0.5, "y": 0.625, "dimming": 0.4, "moves": true, "place": { "x": -120, "y": -110, "width": 880 } } }
+```
+
+An imageId or an [[image:…]] link may name a picture the library does not hold. The document is still valid: the screens show their usual look with a mark where a picture is missing. This is what a plain JSON export carries to another computer.
+
+To add a picture, add an entry to images/library.json, put the file at images/library/<fileName>, and use the entry's id, never the file name, in the document.
+
+#### The archive's rules
+
+The import checks the archive before it writes anything, in this order. The first rule broken refuses the import, and the import names it with the entry it concerns.
+
+1. The entry count. More than 20,000 entries in the archive, every entry counted, ignored ones included: too-many-entries.
+2. Each entry, in the archive's order:
+1. an absolute path, starting with / or \, or with a drive letter such as C:: absolute-path;
+2. a .. segment, with either separator: parent-segment;
+3. a symbolic link: symlink;
+4. encryption: encrypted;
+5. the same path as an earlier entry, with \ read as / and without regard to case (images/library/a1.png and images/library/A1.PNG, or images\library\a1.png): duplicate-entry, naming the later entry.
+
+3. data.json present. An archive without it is not an export: not-an-export.
+4. The image list, when there is one, read and checked:
+1. read within the size cap (below) and decoded as strict UTF-8; a leading U+FEFF is ignored;
+2. a JSON array whose entries each hold a text fileName, else bad-library;
+3. each fileName bare, with an accepted extension: else bad-file-name (a name with a space such as c 3.png, a name in a subfolder such as sub/c3.png, a name with no extension, an .svg); a device name such as con.png or LPT1.jpg: reserved-name;
+4. no fileName twice, without regard to case: duplicate-entry, naming the listed name;
+5. each listed file present as images/library/<fileName>, matched without regard to case: else missing-image, naming the listed name.
+
+5. data.json read within the size cap and decoded as strict UTF-8.
+6. The listed images, in list order, within the size cap.
+
+Each entry that is read is checked against the CRC-32 its central-directory entry declares, as it is read. The size cap is 2 GiB (2,147,483,648 bytes) of decompressed bytes over everything read, counted as the bytes come out, never taken from the headers.
+
+After the archive passes, the document goes through the import's own checks and repairs (Importing). The check of the image list against its table (the section above) comes after them, and both come before the confirmation.
+
+##### Outcomes
+
+| Outcome | When |
+| --- | --- |
+| Refused, with the rule and the entry | absolute-path, parent-segment, symlink, encrypted, duplicate-entry, bad-library, bad-file-name, reserved-name, missing-image, and too-large (the cap passed while reading the named entry). |
+| Refused, with the rule only | not-an-export, too-many-entries. |
+| Unreadable, naming the entry | data.json or images/library.json that is not valid UTF-8; an entry whose bytes do not match its declared CRC-32, or that cannot be inflated. |
+| Unreadable, naming nothing | An archive that cannot be read as a zip at all, such as one whose comment holds the signature of the end record. |
+
+The app shows a refusal as "name was refused: the entry entry breaks the rule rule.", or "name was refused: it breaks the rule rule." for the two rules with no entry. A refusal, and an unreadable archive, leave the app's saved data as it was and nothing of the archive behind.
+
+##### Entries the import ignores
+
+These are not refused. They are not extracted, and they add the one "does not recognize" line to the report:
+
+- an entry that is not data.json, images/library.json or a listed image, such as readme.txt;
+- a file under images/library/ that the list does not name;
+- every file under images/library/ when the archive has no images/library.json;
+- a folder entry anywhere else than images/, images/library/ or a folder under images/library/.
+
+Those three kinds of folder entry are ignored silently, with no report line.
+
+#### What an import does to the image library
+
+Every import shows a confirmation that says what happens to the images. The import replaces the document in every case; the images depend on the form and on where the import starts:
+
+| Import | Images |
+| --- | --- |
+| A .zip, from anywhere | Replaced by the ones in the zip: its list, in its order, with its files. A zip without images/library.json leaves the library empty. |
+| A plain .json, the ordinary import from the File menu | Left as they are. |
+| A plain .json, from the first-launch or recovery screen | Discarded with the rest of the stored data. |
+
+For a plain file, the confirmation adds that a data-only file keeps the icons and backgrounds as names, marked where a picture is missing, until the pictures are on this computer.
+
+A zip is staged beside the live data and made live in one step, the document and the images together. A cancel or a refusal removes the staged copy and changes nothing.
+
+The app refuses to export a zip while its image list cannot be read; the plain export still works.
+
+#### Checking a zip
+
+The import checker takes a .zip as the app's import does, through the same staging code:
+
+- A refused archive is exit 1, with the rule and, under entry, the archive member or the listed name it concerns.
+- Ignored entries and unknown fields in the image list are a repair, so the check exits 1 even though the app would import the zip. They have no place of their own in the file: they are one repair with no place, or part of the document's unknown-data repair when the document has unknown fields too.
+- With --against, images are compared by a SHA-256 of their bytes; a .zip brings its own images, a plain .json keeps the base's.
+
+© 2026 Constellary LLC. This documentation is licensed under CC BY 4.0. The license covers these pages about the file format only, not the rest of this site and not the Constellary apps.
+
+## Importing: Constellary’s file format (format-import.html)
+
+### What the import does with a file
+
+This page says what the desktop app's import does with a campaign file: the steps it runs, what makes it refuse a file, what it repairs or changes on the way in, and what it replaces once you confirm. The fields of the JSON document are in The JSON document, and the zip export in The zip export.
+
+Before you hand a file to the user, run the import checker on it. It runs this same import code and tells you what this page describes for your file.
+
+#### The order of the import
+
+The import runs these steps in order. The first step that refuses the file ends the import, and nothing is changed.
+
+| Step | What happens |
+| --- | --- |
+| 1. Read and decode | A .json file is read as strict UTF-8. A .zip is unpacked first, under the rules of The zip export, and its data.json is read the same way. A leading byte-order mark is skipped. |
+| 2. Envelope | The text must be JSON, the top level an object, and version an integer. |
+| 3. Version | Anything above 10 is refused. Versions before 10 were internal only. They aren't documented or supported, so please don't use them. |
+| 4. Cleanup | Unknown fields are dropped. Some missing keys are filled. Then the repairs and normalizations below are made. |
+| 5. Shape | Every value is checked against the tables of The JSON document. |
+| 6. Semantic rules | Only when the shape passes: the FR rules below. |
+| 7. Image list | For a zip only: its image list is checked. |
+| 8. Confirm and replace | The app shows a confirmation with the report lines. If you confirm, it replaces everything. |
+
+The repairs come before the checks, so the shape and the rules judge the repaired file. A repair therefore never shows as a refusal.
+
+#### Refusals
+
+A refused file is never imported in part. The app shows one sentence instead of the confirmation, and the saved campaign stays as it was. The sentences below are the app's own, in its neutral wording.
+
+##### Unreadable bytes
+
+A file whose bytes are not valid UTF-8 is refused as a whole. No byte is replaced. The app says:
+
+```
+campaign.json could not be read: the file is not valid UTF-8
+```
+
+The same sentence, {name} could not be read: {reason}, carries the system's reason when a file exists but cannot be opened.
+
+##### Not a file the app can read
+
+Text that is not JSON, a top level that is not an object, or a version that is missing or not an integer ("10" in quotes included):
+
+```
+This is not a file this app can read.
+```
+
+##### Newer versions
+
+A version above 10. The sentence names the file's version, then the app's:
+
+```
+This file was made by a newer version (11) than this app can read (10).
+```
+
+When version 11 comes out, the app will import a version 10 file as well and convert it, with a report of what changed.
+
+##### Shape failures
+
+The import checks every field's type and allowed values, and which fields must be there. A null anywhere is a shape failure: leave an optional field out instead. A failure names the place with a JSON pointer:
+
+```
+The file has a wrong value at /nodes/0/years.
+```
+
+The pointer is into the file after the cleanup. When the cleanup removed earlier entries of the same list (a connection to the root, a container entry holding only default settings), the pointer is that many places early.
+
+Examples:
+
+| What is wrong | Pointer |
+| --- | --- |
+| years is 1.5 | /nodes/0/years |
+| years is null | /nodes/0/years |
+| gender is not one of the four values | /nodes/0/gender |
+| an id outside A-Z, a-z, 0-9, _ and - | /nodes/0/id |
+| a required field is missing | /nodes/0 |
+| a note entry is not an object | /notes/0 |
+| a position's x is not a number | /nodes/1/positions/area:harbor/x |
+| a date after the year 9999 | /nodes/1/inactiveSince |
+| a list with no name | /lists/0 |
+| no connection sets at all | /connectionSets |
+
+##### Semantic rules
+
+When the shape passes, the FR rules check how the records relate. A broken rule names its records as kind:id, or by container key such as area:default:
+
+```
+The file breaks rule FR-11 for 2 records: node:n1, location:l9
+```
+
+A container cycle (FR-4) has its own sentence, with the records by their labels, or by key where a record has no label:
+
+```
+These records are inside each other, so the file cannot be opened: Harbor Town, Innkeeper, The Cellar. A hotlink can relate records without nesting them.
+```
+
+| Rule | What it asks | Records named |
+| --- | --- | --- |
+| FR-1 | Ids are unique within their collection. Messages and events share one id space across every scene. | each repeated id, such as location:l1; a message or event as message:<id> |
+| FR-2 | The area default and the connection set default exist. No playlist has the id __all__ or __popular__. | area:default, set:default or the playlist |
+| FR-3 | Every node, and every area except default, has at least one enclosedBy entry, and each names an existing area or node. default has none. | the record, and the missing container when there is one |
+| FR-4 | No container is inside itself, directly or through a chain. | the records in the cycle |
+| FR-5 | Every positions key is one of that record's enclosedBy entries. | the record and the key |
+| FR-6 | A connection's ends exist, differ, and are never area:default. One connection per pair of glyphs per set, whatever its kind. | the set and the ends |
+| FR-7 | Within a set, arrows form no loop. Lines and unions do not count. | the set and the nodes in the loop |
+| FR-8 | Group and folder parents exist and form no loop. Group members and a group's folder exist. | the group or folder, and the missing record or the records in the loop |
+| FR-9 | nonbinarySpecific only when gender is nonbinary. | the node |
+| FR-10 | inactiveSince only when inactive is true. | the node |
+| FR-11 | locationId names an existing location. | the node and the location |
+| FR-12 | Every song a node or playlist points at exists, once per node and once per playlist. | the node or playlist and the song |
+| FR-13 | Every containers[] key names an existing area or node, and no key appears twice. | the key |
+| FR-14 | A list's group conditions name existing groups, no group twice, and its attribute conditions name no attribute twice. No two conditions of a list share a field other than group and attribute. A text condition is not blank once trimmed. (An attribute condition on a missing or non-text attribute is removed instead: see Repairs below.) | the list, and the group when there is one |
+| FR-15 | notebook names every note and every scene exactly once, and nothing else. | the note or scene key |
+| FR-16 | Every message's and event's sceneId names an existing scene. | the message or event (as message:<id>) and the scene |
+| FR-17 | No two messages or events of one scene share a seq. | the scene and the records sharing it |
+| FR-18 | Replayed in at, then seq, order: an enter only off stage; a leave or a deleted event only on stage; a gain only on stage and when not held; a lose only on stage and when held. | the scene, the event and the node |
+| FR-19 | On a stage (stageTracked true), every speaker of a message or speaker change is on stage at that point. | the scene, the message or event, and the node |
+| FR-20 | A scene's stored stage equals the replay of its log. | the scene |
+| FR-21 | Custom attributes: names usable and unique, a number's min at most its max, and every value fits its attribute. | the attribute, or the node and the attribute |
+
+Three of these never refuse an import, because the cleanup before the checks repairs what would break them:
+
+- FR-6 for a connection with area:default at an end: the connection is removed (see below). Other FR-6 failures still refuse.
+- FR-21: an attribute or a value the app cannot use is removed.
+- FR-1 for two attributes with one id: both are removed.
+
+A playlist that lists one song twice is caught by the shape check and refused as FR-12, but the app's sentence is the shape one, with the pointer: "The file has a wrong value at /playlists/0/songIds."
+
+A missing notebook is filled from the notes, so a file with scenes and no notebook is refused for FR-15, naming the scenes.
+
+###### Which rule is shown first
+
+The semantic rules run only when the shape passes, so a file with a shape failure is refused for its shape alone. When a file breaks several rules, every one is collected and the app shows the first in this order:
+
+shape, FR-1, FR-2, FR-4, FR-3, FR-5, FR-6, FR-7, … FR-21.
+
+Within one rule, the first one found is shown. FR-4 comes before FR-3, so a real cycle is shown before the root's own enclosedBy entry. A missing root area shows FR-2, not the cycle its absence makes. The checker lists every broken rule in this order.
+
+#### Repairs and normalizations
+
+A version 10 file gets only these changes.
+
+| Change | Report line |
+| --- | --- |
+| A connection with area:default at either end, in any set, is removed. Every other connection is kept. | 1 connection to the root was removed. |
+| An unknown field is removed, on every record and every object with fixed fields. | The file held data this app does not recognize; it will not be kept. |
+| A custom attribute the app cannot use is removed with every value for it: an unknown kind, a min above its max, a two-way choice whose options repeat, a name with white space at either end. | the unknown-data line |
+| Two attributes that share an id are both removed, with every value for that id. | the unknown-data line |
+| A list condition that looks for text in an attribute the file doesn't define, or one that isn't a text attribute, is removed. The list keeps its other conditions; a list left with none holds every node. | the unknown-data line |
+| An attribute whose name repeats an earlier one's (compared the way search compares) is removed with its values. The earlier one stays. | the unknown-data line |
+| A value that does not fit its attribute is removed: out of range, a text with a line break, a key naming no attribute, a number given as text. | the unknown-data line |
+| A containers[] entry whose settings are all defaults (manualLayout false, childrenAboveParents false, dragToMove false or absent) is removed. | none |
+| The same default settings beside a background, a display or names are removed, and the entry is kept. | none |
+| The root area's stored name is written as Default. | none |
+| A missing notebook is filled with the notes in their order. A missing scenes, messages or events counts as empty. | none |
+| A missing attributes, or a node's missing attributeValues, counts as empty. | none |
+
+The unknown-data line appears once, however many things it covers.
+
+A change with a report line makes the import checker fail with needs-repairs and exit 1, and it lists each place it touches as a JSON pointer. A file the import would repair means something in it is wrong: fix it so that the check passes. The changes with no report line pass the check.
+
+#### Unknown fields
+
+A version 10 file may carry fields the app does not know: at the top level, on any record, inside a positions value, a containerSettings object or a list condition. The import drops them all under one sentence:
+
+```
+The file held data this app does not recognize; it will not be kept.
+```
+
+The sentence never lists the fields. They are gone from the next export. A known field set to null is not unknown: it is a shape failure. An unknown condition field or value in a list is a shape failure too, not an unknown field. An attribute condition on an attribute the file doesn't define, or that isn't text, is the one condition the import removes (see the table above).
+
+A zip adds to the same sentence: entries the import does not read, and unknown fields in its image list.
+
+#### Confirm and replace
+
+When the file passes, the app shows a confirmation before it changes anything:
+
+- Replace everything? as its title;
+- the file's name;
+- "Everything is replaced: nodes, areas, connections, groups, folders, notes, locations, songs, playlists, lists, custom attributes, scenes with their messages and events, and the exported settings."
+- what happens to the images (below);
+- for an import from the editor, "Export first if you may want the current data back.";
+- the report lines, if there are any.
+
+Import goes on; Cancel leaves everything as it is. Before an import from the editor, the app asks about unsaved edits first.
+
+The import replaces the whole campaign: nothing from the saved campaign is merged in. It is all-or-nothing: a refused file, a cancel, or a refused zip image list leaves the saved campaign exactly as it was, and a zip's unpacked files are removed. A write that fails is reported as failed, never as imported. After a successful import the app says "The file was imported."
+
+What happens to the images:
+
+| File | Images |
+| --- | --- |
+| .json, imported from the editor | The images are left as they are. |
+| .zip | The images are replaced by the ones in the file. |
+| .json, imported from the welcome or recovery screen | The images are discarded with the rest of the stored data. |
+
+For a .json file the confirmation also says: "A zip brings the pictures with it. A data-only file keeps the icons and backgrounds as names: the screens show their usual look, with a mark where a picture is missing, until the pictures are on this computer."
+
+© 2026 Constellary LLC. This documentation is licensed under CC BY 4.0. The license covers these pages about the file format only, not the rest of this site and not the Constellary apps.
+
+## Running the import checker: Constellary’s file format (format-checker.html)
+
+### The import checker, for AI agents
+
+The import checker is a command-line program installed with Constellary. It tells you, deterministically, whether a file you wrote would import, and what the import would refuse or repair. It runs the app's own import code, so the checker and the app always agree. It never imports anything, never writes in the app's data folder, and is designed to work offline.
+
+Use it as your "done" test: write the file, run the checker, and repeat until it exits 0.
+
+#### Running it
+
+The app's executable runs the checker when ELECTRON_RUN_AS_NODE=1 is set for that process only. This direct form passes any path intact, so use it from a program or an agent:
+
+```
+<install folder>\Constellary.exe <install folder>\resources\checker\check.cjs <arguments>
+```
+
+<install folder> is where Constellary is installed. The checker comes with the installed Windows build: Constellary.exe, resources\checker\check.cjs and constellary-check.cmd in the install folder.
+
+Pass the arguments as a list, not as one command line, and set the variable on the child process alone: with it set, Constellary.exe runs as the checker, not as the app. Below, check.cjs <arguments> stands for whichever of these forms you use.
+
+##### From a program
+
+Node:
+
+```
+const { spawnSync } = require('node:child_process');
+
+const result = spawnSync(
+  '<install folder>\\Constellary.exe',
+  ['<install folder>\\resources\\checker\\check.cjs', 'campaign.json', '--json'],
+  {
+    env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
+    encoding: 'utf8',
+    // A comparison of a large file can print more than the 1 MiB spawnSync keeps by default.
+    maxBuffer: 256 * 1024 * 1024,
+  },
+);
+if (result.error !== undefined) {
+  throw result.error; // it did not start, or its output did not fit
+}
+let outcome;
+try {
+  outcome = JSON.parse(result.stdout);
+} catch {
+  // Not the checker's answer: a missing check.cjs is one cause.
+  throw new Error(result.stderr || `no JSON from the checker: status ${String(result.status)}, signal ${String(result.signal)}`);
+}
+// result.status is the exit code; outcome is the checker's one JSON object.
+```
+
+Python:
+
+```
+import json, os, subprocess
+
+result = subprocess.run(
+    [r'<install folder>\Constellary.exe',
+     r'<install folder>\resources\checker\check.cjs', 'campaign.json', '--json'],
+    env={**os.environ, 'ELECTRON_RUN_AS_NODE': '1'},
+    capture_output=True, text=True, encoding='utf-8',
+)
+try:
+    outcome = json.loads(result.stdout)  # result.returncode is the exit code
+except json.JSONDecodeError:
+    # Not the checker's answer: a missing check.cjs is one cause.
+    raise RuntimeError(result.stderr or f'no JSON from the checker: exit {result.returncode}')
+```
+
+A program that cannot start raises before any output (Node's result.error, Python's FileNotFoundError). A broken install, with check.cjs missing, starts and exits 1 with an empty standard output and Node's message on standard error. An exit code alone does not tell that from a refusal, so both examples treat output that does not parse as a failure to run: they show standard error or, when it is empty because the process ended before writing, the exit status.
+
+##### From PowerShell
+
+Constellary.exe is a Windows program with a window, and Windows PowerShell waits for one only when its output is piped. Pipe it, read $LASTEXITCODE, and clear the variable afterwards:
+
+```
+$encoding = [Console]::OutputEncoding
+try {
+  [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+  $env:ELECTRON_RUN_AS_NODE = '1'
+  & '<install folder>\Constellary.exe' '<install folder>\resources\checker\check.cjs' 'campaign.json' | Out-String
+  $LASTEXITCODE
+} finally {
+  Remove-Item Env:ELECTRON_RUN_AS_NODE -ErrorAction SilentlyContinue
+  [Console]::OutputEncoding = $encoding
+}
+```
+
+The checker writes UTF-8, and Windows PowerShell decodes a program's output in the console's encoding, so set it to UTF-8 for the call, or names outside ASCII come out garbled. The finally puts the encoding back and clears the variable even when the call fails, so the next launch from that shell starts the app. A plain call, or one assigned to a variable, returns at once with no output and no exit code.
+
+##### From Git Bash
+
+```
+ELECTRON_RUN_AS_NODE=1 "<install folder>/Constellary.exe" "<install folder>/resources/checker/check.cjs" campaign.json
+echo $?
+```
+
+##### From a cmd prompt
+
+constellary-check.cmd, beside Constellary.exe, is for people typing at a prompt:
+
+```
+"<install folder>\constellary-check.cmd" "campaign.json"
+echo %ERRORLEVEL%
+```
+
+cmd reads the arguments before the checker sees them. Put a path holding &, |, <, > or ^ in double quotes. A path holding % can be changed even in quotes, and one holding ! when delayed expansion is on, so use the direct form for it. The launcher is for typing at a prompt: a batch file that runs it without call never gets control back, and with call cmd doubles a ^ in the path, so a script uses the direct form.
+
+#### The command line
+
+```
+check.cjs <file.json|file.zip> [--against live|<file>]
+    [--expect no-removals|additions-only] [--allow-changed <id>[,<id>...]] [--json]
+check.cjs new-ids <count> [--against live|<file>] [--json]
+check.cjs --help
+check.cjs --version [--json]
+```
+
+The checker takes what the app's import takes: a .json export, or a .zip export with images.
+
+- --expect needs --against, and --allow-changed needs --expect additions-only. An option that takes a value is given once; any other combination, an unknown option, or an option with no value is exit 3.
+- --allow-changed takes ids separated by commas, with no spaces. They are bare ids, so one id allows a change to every record with that id, in any collection.
+- new-ids takes a count from 1 to 1000.
+- --help and --version print as soon as they appear, whatever else is given; --help prints text even with --json.
+
+#### Exit codes
+
+| Code | Meaning |
+| --- | --- |
+| 0 | The file would import as it is, and an expectation given holds. |
+| 1 | The file would be refused, or would be imported with repairs. 1 wins over 2. |
+| 2 | The file would import, but the expectation given breaks. |
+| 3 | The check could not run: wrong arguments, no such file, a base that cannot be read, or an unexpected failure. |
+
+Repairs fail the check: a file the import would repair or trim, with a line in its report, means something in it is wrong. The import's silent normalizations, which have no report line, pass (see Importing).
+
+#### What it prints
+
+Without --json, plain text: a headline, then each broken rule with its records, the JSON pointer into your file, the rule's detail and, for a zip, the archive member it is in; then each repair with the places in your file it touches; then any notes. When the checker cannot run, one sentence goes to standard error.
+
+- A shape refusal's pointer counts a list's entries after the import's cleanup: when the cleanup removed earlier entries of the same list (a connection to the root, a container entry holding only defaults), the pointer is that many places early. Check the entry it names before you change it.
+- What a zip drops (entries the import ignores, an image list's unknown fields) has no place of its own: it is one repair with no place, or, when a version 10 document also holds unknown fields, part of that repair, whose places are the document's.
+- A zip's image list naming a file twice is refused with that listed name as its entry, not images/library.json.
+- A file that exists but cannot be opened is refused with the system's reason, which can name a path on this computer.
+- A zip is unpacked into a temporary folder that is removed after the check; one that Windows cannot delete at once stays in the system's temporary folder.
+
+With --json, one object on standard output, in shape 1. The shape number grows on any breaking change; a new optional field is not one.
+
+| Field | What it holds |
+| --- | --- |
+| shape | 1 |
+| tool | version and edition of the app the checker came with |
+| file | the file's name |
+| result | passes, needs-repairs or refused |
+| refusals | each broken rule: rule, message (the app's own sentence), records (each kind, id and label where it has one), and where they apply pointer, detail and entry |
+| repairs | each repair: kind, message and places, the JSON pointers it touches (empty when it has none) |
+| notes | the report lines of a file converted from an older format version; empty for a version 10 file |
+| comparison | with --against only; see below |
+
+new-ids prints { shape, tool, ids }, --version prints { shape, tool }, and a run that could not happen prints { shape, tool, result: "could-not-run", problem }.
+
+#### Comparing
+
+--against live compares your file with what is saved in the app's data folder. --against <file> compares it with another export. Use ./live for a file named live.
+
+- The comparison is with what is saved, never with what is open in the app. Save in the app first.
+- Your file is compared as the import would store it, after migration and repairs, and so is a base file.
+- A record is matched by its collection and its id; a container entry and a notebook entry by their key, and the settings are one record. Key order, indentation and array order show no change.
+- Images are compared by a SHA-256 of their bytes. A plain .json keeps the base's images, as the app's ordinary import keeps the saved ones; a .zip brings its own; a plain base file has none.
+- An image the list names but that cannot be read has no sha256: against one with a hash it shows as "content differs", and when neither side has one a difference in its bytes goes unseen.
+- A scene file the app would drop as damaged when it starts is missing from the live base too.
+- With nothing saved yet, every record shows as added.
+- A file the import would refuse is not compared. A base that cannot be read, or a base file the import would refuse, is exit 3, with or without --expect.
+
+Without --expect, the differences found are information and never change the exit code: the right mode for a broad rewrite. Give an expectation when you can state what your change may do:
+
+- --expect no-removals: no record or image of the base is missing.
+- --expect additions-only: no removals, and no record changed, except a list inside a record that only gained entries (a group gaining a member, a connection set gaining a connection). --allow-changed <id>[,<id>...] names records that may change anyway; an id the base has no record with is named in a note.
+
+In text, an added or removed record shows its header only; a changed one shows each changed field as - and + lines, and a text field holding a line break as a line diff (when the old lines times the new lines pass 4,000,000, as 1,000 old lines and 5,000 new ones do, the old lines, then the new).
+
+In JSON, comparison holds against (live or file), base (the data folder or the file), isNothingSaved and status: compared, or skipped for a refused file, which has no other field, expectation included. A comparison adds added, removed and changed. Each entry has collection, id and label where it has one; a changed record also has isGrowthOnly and fields, each with field, before (absent when only the candidate has the field) and after (absent when only the base has it). With --expect, expectation holds expect, holds, breaks (each record with why, removed or changed) and unknownAllowed (the allowed ids the base has no record with).
+
+#### Ids
+
+An id is a non-empty string of A-Z, a-z, 0-9, _ and -, unique within its collection, except that messages and events share one id space across every scene. default is the root area's id and the primary connection set's; __all__ and __popular__ are never stored as playlist ids.
+
+new-ids <count> prints fresh ids, normally eight characters each, longer only after many collisions. With --against, none of them is an id the base already has.
+
+#### A worked example
+
+You are asked to add a harbor master to a campaign whose saved data holds one node, the innkeeper n1. You export the data, add a node and reuse an id by mistake, then check:
+
+```
+> check.cjs campaign.json
+campaign.json: refused, 1 broken rule; the app would not import it.
+
+FR-1: The file breaks rule FR-1 for 1 record: node:n1
+  records: node n1 "Innkeeper"
+  detail: duplicate ids
+```
+
+Exit 1. You ask for a fresh id (yours will differ; ids are drawn at random):
+
+```
+> check.cjs new-ids 1 --against live
+Hb7tQ2xL
+```
+
+You give the harbor master that id, add a connection to the innkeeper, and check again against the saved data, stating that you only add:
+
+```
+> check.cjs campaign.json --against live --expect additions-only
+campaign.json: passes; the app would import it as it is.
+
+Compared against what is saved in <data folder>, not what is open in the app.
+
+--- saved
++++ campaign.json
++ nodes/Hb7tQ2xL "Harbor master"
+@@ connectionSets/default "Default" @@
+- connections: []
++ connections: [{"kind":"line","from":"node:Hb7tQ2xL","to":"node:n1","label":"drinks with"}]
+
+comparison: 1 added, 0 removed, 1 changed.
+expect additions-only: holds.
+```
+
+Exit 0: the file would import as it is, and it only adds. The connection set changed only by gaining a connection, so the expectation holds. The file is ready for the user to import.
+
+© 2026 Constellary LLC. This documentation is licensed under CC BY 4.0. The license covers these pages about the file format only, not the rest of this site and not the Constellary apps.
+
+## A worked example: Constellary’s file format (format-example.html)
+
+### A worked example: adding people to a campaign
+
+A user asks you: "Add three new recruits to the Town Watch in the harbor. They answer to the captain. They don't have names yet." This page follows the job from the export to a file the user can import. It uses the import checker at each step. The records' fields are on The JSON document.
+
+check.cjs below stands for the checker's command line, as The import checker shows for your shell or program.
+
+#### 1. Get an export, and check it first
+
+Ask the user to save any unsaved edit and export the campaign as data only (a .json): no pictures change, so you don't need the zip. Say where to save it.
+
+Check the export before you change anything, against what is saved:
+
+```
+> check.cjs campaign.json --against live --expect no-removals
+```
+
+Exit 0 with no differences means the export holds the same records as the saved campaign, and you start from a good file. The comparison doesn't show a change of order. If the comparison shows differences, the user changed something after exporting: ask for a fresh export.
+
+#### 2. Read what is there
+
+In the file, find:
+
+- the group: groups[] holds { "id": "g1", "name": "Town Watch", … , "members": ["n3"] };
+- the captain: node n3, with "enclosedBy": ["area:harbor"];
+- the harbor: area harbor, the screen the recruits go on.
+
+Match records by what the user said, and read the ids from the file. Never guess an id.
+
+#### 3. Get fresh ids
+
+```
+> check.cjs new-ids 3 --against live
+Qm4rT8wa
+Lp2vX9ke
+Zt6nB3uc
+```
+
+Your ids will differ: they are drawn at random. With --against live, none of them is already used in the saved campaign.
+
+#### 4. Make the changes
+
+Add three nodes to nodes[]. A node has no optional parts you must fill, but every required field must be there:
+
+```
+{
+  "id": "Qm4rT8wa",
+  "title": "",
+  "notes": "Joined the watch after the storm. Reports to [[node:n3]].",
+  "gender": "unknown",
+  "nameStatus": "needed",
+  "inactive": false,
+  "dispositions": [],
+  "attributeValues": {},
+  "songLinks": [],
+  "enclosedBy": ["area:harbor"],
+  "positions": {}
+}
+```
+
+- "title": "" with "nameStatus": "needed": no name yet, and the app shows the node as one that needs a name.
+- [[node:n3]] in the notes is a link to the captain.
+- "positions": {}: the harbor screen lays the new nodes out itself. If that screen uses manual layout, the user can place them.
+
+Then, keeping every other field as it is:
+
+- add the three ids to the end of the Town Watch's members;
+- add three arrows to the default connection set, from the captain to each recruit:
+
+```
+{ "kind": "arrow", "from": "node:n3", "to": "node:Qm4rT8wa" }
+```
+
+Change nothing else. Leave the key order, the other records and the whitespace as you found them: the comparison ignores layout, but a person reviewing your file will not.
+
+#### 5. Check, saying what the change may do
+
+```
+> check.cjs campaign.json --against live --expect additions-only
+campaign.json: passes; the app would import it as it is.
+
+Compared against what is saved in <data folder>, not what is open in the app.
+
+--- saved
++++ campaign.json
++ nodes/Qm4rT8wa
++ nodes/Lp2vX9ke
++ nodes/Zt6nB3uc
+@@ connectionSets/default "Default" @@
+…
+@@ groups/g1 "Town Watch" @@
+- members: ["n3"]
++ members: ["n3","Qm4rT8wa","Lp2vX9ke","Zt6nB3uc"]
+
+comparison: 3 added, 0 removed, 2 changed.
+expect additions-only: holds.
+```
+
+Exit 0. Three records were added, and the two changed records only gained entries in a list, so the expectation holds. It would hold too if another record's list had gained an entry, so read the changed records and make sure each is one you meant. A record shows its title or name beside its id; the new nodes have no title, so they show their ids alone. The connection set's lines are left out here; yours will show your ids.
+
+If the checker says otherwise:
+
+- Exit 1, refused. Each broken rule is named with the records and, for a shape failure, the JSON pointer of the field. Fix that place and check again. Importing explains each rule.
+- Exit 1, needs repairs. The import would change your file. Something in it is wrong even though it would load: read each repair's places and fix them, so the file needs none.
+- Exit 2, the expectation breaks. You changed or removed something you didn't mean to. The breaks list names each record. Put it back. If the user asked for the change, name the record with --allow-changed, which allows a change to every record with that id, in any collection. That doesn't allow a removal: if the user asked for one, check again without --expect, and read the removed records in the comparison.
+- Exit 3. The check could not run: read the one sentence it prints.
+
+#### 6. Hand the file back
+
+Tell the user what you changed: three nodes added on the harbor screen, members of the Town Watch, each under the captain. Then ask them to import the file in the app. The import asks first, and replaces the whole campaign with your file, so the user should not edit the campaign between their export and the import. If they did, ask for a fresh export and start over. Don't count on the check to catch it: an edit they saved since shows as a change of yours, but a record they deleted since shows as one you add, and passes.
+
+© 2026 Constellary LLC. This documentation is licensed under CC BY 4.0. The license covers these pages about the file format only, not the rest of this site and not the Constellary apps.
+
+## Theme files: Constellary’s file format (format-themes.html)
+
+### Theme files
+
+A theme changes the words Constellary shows: "Character" in place of "Node", "New faction" in place of "New group". The app holds one theme at a time, the active one. With none imported, the active theme is the built-in Tabletop RPG theme.
+
+- Import theme… in Settings, or Import a theme in the welcome choice, makes a theme file the active theme, replacing the current one.
+- Export current theme (in Settings) saves the active theme as a file you can edit.
+
+There are two files to start from:
+
+- tabletop-rpg.theme.json: the built-in Tabletop RPG theme, exactly as the app exports it.
+- neutral.theme.json: a template with the app's words and sentences in their neutral text. Start from it, change the words you want, and delete every key you don't change. A key you leave out shows the app's current neutral word, including after an update rewords it. A key you keep stays as you wrote it.
+
+#### The file
+
+A theme file is one JSON object, saved as UTF-8, with or without a byte-order mark. Every field is optional, so {} is a valid theme.
+
+```
+{
+  "version": 10,
+  "name": "Starship crew",
+  "vocabulary": {
+    "entity.node": "Crew member",
+    "entity.node.plural": "Crew members"
+  },
+  "ui": {
+    "groups.folderCounts": "{total, plural, one {# deck} other {# decks}}, {active} on duty"
+  }
+}
+```
+
+| Field | What it holds |
+| --- | --- |
+| version | The format version the theme was written for: a whole number, 10 or more, and no newer than the version the app reads (10 today). Leave it out and the app's own version is used. |
+| name | The theme's name, shown in Settings and suggested as the export's file name. A missing or blank name is no name: the app shows the label "Imported theme" in its place (itself the ui sentence theme.imported.name), and an export leaves name out. |
+| vocabulary | Words: each key of the neutral catalog's vocabulary, with the word to show. A word is plain text and cannot hold a brace, { or }. |
+| ui | Sentences: each key of the neutral ui catalog, with a whole sentence to show in its place. |
+
+Any other top-level key is ignored and reported. An id is ignored silently: one theme is active, so an id names nothing.
+
+#### Words and sentences
+
+A key the theme does not define shows the neutral word. A theme can therefore change one word and leave the rest. The empty theme {} defines nothing, so every word is neutral: importing it is how you go back to the neutral words. Settings also has "Use the built-in theme", which goes back to Tabletop RPG.
+
+A vocabulary word replaces that word wherever the app uses it, in its own place. A ui sentence replaces the whole sentence. Words fixed in a neutral sentence stay neutral until you override it: to say "New faction" rather than "New group", override the sentence groups.new itself. Some sentences receive a word as an argument the app fills in, such as a card's kind, and that word already comes from your theme.
+
+A sentence may carry arguments in braces, which the app fills in when it shows the sentence: {name}, {count, plural, one {# group} other {# groups}}. The sentences use ICU MessageFormat. Keep every argument the neutral sentence has, with the same name. The template shows each sentence's arguments in its neutral text. The app does not check a theme's arguments. A sentence that leaves one out shows without it. A sentence that is not valid ICU, or whose formatting reaches an argument the app does not pass, shows whole as written, every brace included: "New {thing} deck". An argument inside a plural branch that the number does not select is never reached, so the same sentence can show correctly for one count and raw for another.
+
+#### What the app refuses, and what it ignores
+
+An import that is refused leaves the current theme as it is. The app refuses a file:
+
+- that is not JSON, or JSON that is not an object (an array or a string, say);
+- whose field has the wrong type: a version that is not a whole number, or is below 10; a name that is not text; a vocabulary or ui that is not an object of text values;
+- whose version is newer than the app reads ("Update the app to import it");
+- whose vocabulary word holds a brace, naming the key;
+- larger than 1 MiB, unread.
+
+The app imports the rest and ignores, naming each one once when the import is done:
+
+- a vocabulary key the neutral catalog lacks, as vocabulary.<key>;
+- a ui key the neutral catalog lacks, as ui.<key>;
+- a file-dialog label that breaks the rule below, as ui.<key>;
+- an unknown top-level key, by its name.
+
+An empty value is a value: the app shows nothing in that place. One kind of sentence must not be empty: the file-type labels of the file dialogs, the ui keys that start with dialog. (such as dialog.themeFiles, "Theme files"). Each must hold some text, at most 80 characters, with no control characters. A label that breaks this is ignored and named like an unknown key, never kept: its dialogs show the neutral label, and the rest of the file is imported. A stored theme that still holds one is read without it at every launch; the file is left as it is, and an export leaves it out.
+
+#### The stored theme
+
+The active theme is kept as one file, theme.json, in the app's data folder; with no such file the built-in theme is active. If the stored file cannot be read at launch, the app shows the built-in words and removes the file, saying once: "The stored theme could not be read and was removed. Import a theme file to use another." If the file cannot be removed, the app says so with the reason, and tries again at the next launch if the file is still there.
+
+#### Export
+
+Export writes the active theme as it is used: the built-in theme's words as shipped, or an imported theme's kept content. It writes version (the theme's own, else the app's), name when the theme has one, and vocabulary and ui when each holds a key, as indented JSON. The empty theme exports as {"version": 10}. Because the export is indented, a theme close to the 1 MiB import limit can export larger than that, and that file then cannot be imported.
+
+The suggested file name is the theme's name made file-safe, followed by .theme.json: its letters reduced to their plain forms (Unicode NFKD) and lowercased, then every run of characters other than the letters a to z and the digits becoming one hyphen, at most 64 characters, with no hyphen at either end (Tabletop RPG gives tabletop-rpg.theme.json). A name that would be a Windows device name gets -theme (aux-theme.theme.json). A theme with no name, or one with nothing left, is suggested as theme.json.
+
+#### Your theme, your responsibility
+
+You are responsible for anything your wording breaks in the interface. The app does not support words that are much longer than its own, or otherwise troublesome versions of them, such as text that does not fit, unusual characters or broken sentence arguments. There is no checking machinery for themes you write: the app imports what the rules above accept and shows it as written. The file-dialog labels are the one exception, since a broken one would stop the dialogs from opening.
+
+The app's own themes, the built-in one and those offered on this site, are designed and tested not to break the interface: their words stay close to the neutral lengths unless tested, and they add no special characters. The neutral template carries the interface's own symbols, such as ⌘ and arrows, as the app shows them.
+
+© 2026 Constellary LLC. This documentation is licensed under CC BY 4.0. The license covers these pages about the file format only, not the rest of this site and not the Constellary apps.
+
+## Where Constellary keeps your data (storage.html)
+
+### Where your data is kept
+
+Constellary for Windows is designed to keep everything in one folder on your computer:
+
+```
+%LOCALAPPDATA%\Constellary\
+```
+
+Paste that into File Explorer’s address bar to open it.
+
+The files you export go where you save them: your campaign, a PDF or a theme. Constellary 0.1.0 is designed to work entirely offline.
+
+#### Deleting it
+
+Deleting the folder deletes the app’s data.
+
+To keep your campaign, first choose “Export data and images (zip)” and save the file somewhere safe, outside this folder. The JSON export is useful for everyday changes that don’t affect your images, but it leaves them out, so it isn’t a full backup. Neither file has your theme or most of your settings, such as light or dark. Export a theme you imported as well, and if you changed the files in options, copy that folder.
+
+To change your campaign, use the app or import a file; don’t edit the files under store.
+
+#### Your campaign
+
+The app may write your campaign to a fresh folder, for example when you import a zip. <generation> stands for that folder’s name.
+
+- store\current: Names the folder that holds your campaign now.
+
+- store\<generation>\document.json: Your campaign, all but its scenes.
+
+- store\<generation>\scenes\: Your scenes, one file each, with their messages and events.
+
+- store\<generation>\library.json and images\: The image library: the list of your images, and the image files.
+
+- store\<generation>\icons\: Small copies of the icons the graph draws, one for each picture and crop. The app makes them again when they’re missing. They’re never exported.
+
+#### The app’s own files
+
+- view-state.json: Your preferences, and view settings that belong to your campaign’s data.
+
+- drafts\: Edits you haven’t saved yet.
+
+- window.json: The window’s last size and place, and whether it was maximized. Never exported.
+
+- eula.json: Which version of the license agreement you accepted, and when. Never exported.
+
+- options\: The lists of choices the app offers, as copies you can edit: dispositions.json, nonbinary.json and, for the stage, conditions.json. The app creates them when they’re missing, reads them when it starts and never overwrites them. Never exported.
+
+- theme.json: The theme you imported. There’s no such file while the built-in Tabletop RPG theme is in use.
+
+- profile\: Working files of the browser engine the app is built on, such as its cache. None of your campaign is in it.
+
+The import checker unpacks a zip into Windows’ temporary folder while it checks it, and removes the copy afterwards. If Windows can’t delete the copy then, it stays in that folder until you delete it.
+
+## Support: Constellary (support.html)
+
+### Support
+
+We don’t offer support, and we’d rather say so up front.
+
+Bug reports and feature requests are welcome in our issue tracker, but we may not reply to them. Any fixes come with updates, and there’s no schedule for them.
+
+We’ve taken care to avoid bugs that lose data, but no software can rule them out. Export your data regularly: your exports are your backup, not the app.
+
+If you need a product with support, please choose one that offers it. Constellary doesn’t depend on us being available: nothing in it needs us to keep working.
+
+#### Where to go
+
+Open the issue tracker
+
+If development ends
+
+Where your data is kept
+
+## Credits: Constellary (credits.html)
+
+### Credits
+
+#### The sample campaign
+
+The sample campaign and the other examples on this site were made with AI and edited by hand to fit their purpose.
+
+The sample campaign, its text and its pictures, is dedicated to the public domain (CC0 1.0) by Constellary LLC.
+
+#### Type
+
+This site is set in Noto Sans, by the Noto Project Authors, used under the SIL Open Font License 1.1. Read the license

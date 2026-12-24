@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Importing: Constellary’s file format</title>
+  <meta name="description" content="What Constellary’s import does with a campaign file: its steps, what it refuses, what it repairs and what it replaces.">
+  <meta name="theme-color" content="#fbfaf7">
+  <link rel="icon" href="assets/constellary.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js"></script>
+</head>
+<body class="page-format">
+  <a class="skip" href="#content">Skip to the content</a>
+  <header class="top col">
+    <a class="brand" href="index.html"><img src="assets/constellary-round.svg" alt="" width="36" height="36"><span>Constellary</span></a>
+    <nav class="top-nav" aria-label="Main">
+      <ul>
+          <li class="tab tab-features"><a href="index.html#features">Features</a></li>
+          <li class="tab tab-themes"><a href="themes.html">Themes</a></li>
+          <li class="tab tab-privacy"><a href="privacy.html">Privacy</a></li>
+          <li class="tab tab-download"><a href="download.html">Download</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="content">
+<div class="doc col">
+      <nav class="doc-nav" aria-label="File format">
+        <ul>
+          <li><a href="format.html">Overview</a></li>
+          <li><a href="format-document.html">The JSON document</a></li>
+          <li><a href="format-zip.html">The zip export</a></li>
+          <li><a href="format-import.html" aria-current="page">Importing</a></li>
+          <li><a href="format-checker.html">The import checker</a></li>
+          <li><a href="format-example.html">A worked example</a></li>
+          <li><a href="format-themes.html">Theme files</a></li>
+        </ul>
+      </nav>
+      <article class="doc-body">
+<h1 id="what-the-import-does-with-a-file">What the import does with a file</h1>
+<p>This page says what the desktop app's import does with a campaign file: the steps it runs, what makes it refuse a file, what it repairs or changes on the way in, and what it replaces once you confirm. The fields of the JSON document are in <a href="format-document.html">The JSON document</a>, and the zip export in <a href="format-zip.html">The zip export</a>.</p>
+<p>Before you hand a file to the user, run the <a href="format-checker.html">import checker</a> on it. It runs this same import code and tells you what this page describes for your file.</p>
+<h2 id="the-order-of-the-import">The order of the import</h2>
+<p>The import runs these steps in order. The first step that refuses the file ends the import, and nothing is changed.</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Step</th><th scope="col">What happens</th></tr></thead><tbody><tr><td>1. Read and decode</td><td>A <code>.json</code> file is read as strict UTF-8. A <code>.zip</code> is unpacked first, under the rules of <a href="format-zip.html">The zip export</a>, and its <code>data.json</code> is read the same way. A leading byte-order mark is skipped.</td></tr><tr><td>2. Envelope</td><td>The text must be JSON, the top level an object, and <code>version</code> an integer.</td></tr><tr><td>3. Version</td><td>Anything above 10 is refused. Versions before 10 were internal only. They aren't documented or supported, so please don't use them.</td></tr><tr><td>4. Cleanup</td><td>Unknown fields are dropped. Some missing keys are filled. Then the repairs and normalizations below are made.</td></tr><tr><td>5. Shape</td><td>Every value is checked against the tables of <a href="format-document.html">The JSON document</a>.</td></tr><tr><td>6. Semantic rules</td><td>Only when the shape passes: the FR rules below.</td></tr><tr><td>7. Image list</td><td>For a zip only: its image list is checked.</td></tr><tr><td>8. Confirm and replace</td><td>The app shows a confirmation with the report lines. If you confirm, it replaces everything.</td></tr></tbody></table></div>
+<p>The repairs come before the checks, so the shape and the rules judge the repaired file. A repair therefore never shows as a refusal.</p>
+<h2 id="refusals">Refusals</h2>
+<p>A refused file is never imported in part. The app shows one sentence instead of the confirmation, and the saved campaign stays as it was. The sentences below are the app's own, in its neutral wording.</p>
+<h3 id="unreadable-bytes">Unreadable bytes</h3>
+<p>A file whose bytes are not valid UTF-8 is refused as a whole. No byte is replaced. The app says:</p>
+<pre class="code" tabindex="0"><code>campaign.json could not be read: the file is not valid UTF-8</code></pre>
+<p>The same sentence, <code>&#123;name&#125; could not be read: &#123;reason&#125;</code>, carries the system's reason when a file exists but cannot be opened.</p>
+<h3 id="not-a-file-the-app-can-read">Not a file the app can read</h3>
+<p>Text that is not JSON, a top level that is not an object, or a <code>version</code> that is missing or not an integer (<code>&quot;10&quot;</code> in quotes included):</p>
+<pre class="code" tabindex="0"><code>This is not a file this app can read.</code></pre>
+<h3 id="newer-versions">Newer versions</h3>
+<p>A <code>version</code> above 10. The sentence names the file's version, then the app's:</p>
+<pre class="code" tabindex="0"><code>This file was made by a newer version (11) than this app can read (10).</code></pre>
+<p>When version 11 comes out, the app will import a version 10 file as well and convert it, with a report of what changed.</p>
+<h3 id="shape-failures">Shape failures</h3>
+<p>The import checks every field's type and allowed values, and which fields must be there. A <code>null</code> anywhere is a shape failure: leave an optional field out instead. A failure names the place with a JSON pointer:</p>
+<pre class="code" tabindex="0"><code>The file has a wrong value at /nodes/0/years.</code></pre>
+<p>The pointer is into the file after the cleanup. When the cleanup removed earlier entries of the same list (a connection to the root, a container entry holding only default settings), the pointer is that many places early.</p>
+<p>Examples:</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">What is wrong</th><th scope="col">Pointer</th></tr></thead><tbody><tr><td><code>years</code> is <code>1.5</code></td><td><code>/nodes/0/years</code></td></tr><tr><td><code>years</code> is <code>null</code></td><td><code>/nodes/0/years</code></td></tr><tr><td><code>gender</code> is not one of the four values</td><td><code>/nodes/0/gender</code></td></tr><tr><td>an id outside A-Z, a-z, 0-9, <code>_</code> and <code>-</code></td><td><code>/nodes/0/id</code></td></tr><tr><td>a required field is missing</td><td><code>/nodes/0</code></td></tr><tr><td>a note entry is not an object</td><td><code>/notes/0</code></td></tr><tr><td>a position's <code>x</code> is not a number</td><td><code>/nodes/1/positions/area:harbor/x</code></td></tr><tr><td>a date after the year 9999</td><td><code>/nodes/1/inactiveSince</code></td></tr><tr><td>a list with no <code>name</code></td><td><code>/lists/0</code></td></tr><tr><td>no connection sets at all</td><td><code>/connectionSets</code></td></tr></tbody></table></div>
+<h3 id="semantic-rules">Semantic rules</h3>
+<p>When the shape passes, the FR rules check how the records relate. A broken rule names its records as <code>kind:id</code>, or by container key such as <code>area:default</code>:</p>
+<pre class="code" tabindex="0"><code>The file breaks rule FR-11 for 2 records: node:n1, location:l9</code></pre>
+<p>A container cycle (FR-4) has its own sentence, with the records by their labels, or by key where a record has no label:</p>
+<pre class="code" tabindex="0"><code>These records are inside each other, so the file cannot be opened: Harbor Town, Innkeeper, The Cellar. A hotlink can relate records without nesting them.</code></pre>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Rule</th><th scope="col">What it asks</th><th scope="col">Records named</th></tr></thead><tbody><tr><td>FR-1</td><td>Ids are unique within their collection. Messages and events share one id space across every scene.</td><td>each repeated id, such as <code>location:l1</code>; a message or event as <code>message:&lt;id&gt;</code></td></tr><tr><td>FR-2</td><td>The area <code>default</code> and the connection set <code>default</code> exist. No playlist has the id <code>__all__</code> or <code>__popular__</code>.</td><td><code>area:default</code>, <code>set:default</code> or the playlist</td></tr><tr><td>FR-3</td><td>Every node, and every area except <code>default</code>, has at least one <code>enclosedBy</code> entry, and each names an existing area or node. <code>default</code> has none.</td><td>the record, and the missing container when there is one</td></tr><tr><td>FR-4</td><td>No container is inside itself, directly or through a chain.</td><td>the records in the cycle</td></tr><tr><td>FR-5</td><td>Every <code>positions</code> key is one of that record's <code>enclosedBy</code> entries.</td><td>the record and the key</td></tr><tr><td>FR-6</td><td>A connection's ends exist, differ, and are never <code>area:default</code>. One connection per pair of glyphs per set, whatever its kind.</td><td>the set and the ends</td></tr><tr><td>FR-7</td><td>Within a set, arrows form no loop. Lines and unions do not count.</td><td>the set and the nodes in the loop</td></tr><tr><td>FR-8</td><td>Group and folder parents exist and form no loop. Group members and a group's folder exist.</td><td>the group or folder, and the missing record or the records in the loop</td></tr><tr><td>FR-9</td><td><code>nonbinarySpecific</code> only when <code>gender</code> is <code>nonbinary</code>.</td><td>the node</td></tr><tr><td>FR-10</td><td><code>inactiveSince</code> only when <code>inactive</code> is true.</td><td>the node</td></tr><tr><td>FR-11</td><td><code>locationId</code> names an existing location.</td><td>the node and the location</td></tr><tr><td>FR-12</td><td>Every song a node or playlist points at exists, once per node and once per playlist.</td><td>the node or playlist and the song</td></tr><tr><td>FR-13</td><td>Every <code>containers&#91;&#93;</code> key names an existing area or node, and no key appears twice.</td><td>the key</td></tr><tr><td>FR-14</td><td>A list's <code>group</code> conditions name existing groups, no group twice, and its <code>attribute</code> conditions name no attribute twice. No two conditions of a list share a field other than <code>group</code> and <code>attribute</code>. A text condition is not blank once trimmed. (An <code>attribute</code> condition on a missing or non-text attribute is removed instead: see Repairs below.)</td><td>the list, and the group when there is one</td></tr><tr><td>FR-15</td><td><code>notebook</code> names every note and every scene exactly once, and nothing else.</td><td>the note or scene key</td></tr><tr><td>FR-16</td><td>Every message's and event's <code>sceneId</code> names an existing scene.</td><td>the message or event (as <code>message:&lt;id&gt;</code>) and the scene</td></tr><tr><td>FR-17</td><td>No two messages or events of one scene share a <code>seq</code>.</td><td>the scene and the records sharing it</td></tr><tr><td>FR-18</td><td>Replayed in <code>at</code>, then <code>seq</code>, order: an enter only off stage; a leave or a deleted event only on stage; a gain only on stage and when not held; a lose only on stage and when held.</td><td>the scene, the event and the node</td></tr><tr><td>FR-19</td><td>On a stage (<code>stageTracked</code> true), every speaker of a message or speaker change is on stage at that point.</td><td>the scene, the message or event, and the node</td></tr><tr><td>FR-20</td><td>A scene's stored <code>stage</code> equals the replay of its log.</td><td>the scene</td></tr><tr><td>FR-21</td><td>Custom attributes: names usable and unique, a number's <code>min</code> at most its <code>max</code>, and every value fits its attribute.</td><td>the attribute, or the node and the attribute</td></tr></tbody></table></div>
+<p>Three of these never refuse an import, because the cleanup before the checks repairs what would break them:</p>
+<ul><li>FR-6 for a connection with <code>area:default</code> at an end: the connection is removed (see below). Other FR-6 failures still refuse.</li>
+<li>FR-21: an attribute or a value the app cannot use is removed.</li>
+<li>FR-1 for two attributes with one id: both are removed.</li></ul>
+<p>A playlist that lists one song twice is caught by the shape check and refused as FR-12, but the app's sentence is the shape one, with the pointer: &quot;The file has a wrong value at /playlists/0/songIds.&quot;</p>
+<p>A missing <code>notebook</code> is filled from the notes, so a file with scenes and no <code>notebook</code> is refused for FR-15, naming the scenes.</p>
+<h4 id="which-rule-is-shown-first">Which rule is shown first</h4>
+<p>The semantic rules run only when the shape passes, so a file with a shape failure is refused for its shape alone. When a file breaks several rules, every one is collected and the app shows the first in this order:</p>
+<p>shape, FR-1, FR-2, FR-4, FR-3, FR-5, FR-6, FR-7, … FR-21.</p>
+<p>Within one rule, the first one found is shown. FR-4 comes before FR-3, so a real cycle is shown before the root's own <code>enclosedBy</code> entry. A missing root area shows FR-2, not the cycle its absence makes. The checker lists every broken rule in this order.</p>
+<h2 id="repairs-and-normalizations">Repairs and normalizations</h2>
+<p>A version 10 file gets only these changes.</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Change</th><th scope="col">Report line</th></tr></thead><tbody><tr><td>A connection with <code>area:default</code> at either end, in any set, is removed. Every other connection is kept.</td><td>1 connection to the root was removed.</td></tr><tr><td>An unknown field is removed, on every record and every object with fixed fields.</td><td>The file held data this app does not recognize; it will not be kept.</td></tr><tr><td>A custom attribute the app cannot use is removed with every value for it: an unknown kind, a <code>min</code> above its <code>max</code>, a two-way choice whose options repeat, a name with white space at either end.</td><td>the unknown-data line</td></tr><tr><td>Two attributes that share an id are both removed, with every value for that id.</td><td>the unknown-data line</td></tr><tr><td>A list condition that looks for text in an attribute the file doesn't define, or one that isn't a text attribute, is removed. The list keeps its other conditions; a list left with none holds every node.</td><td>the unknown-data line</td></tr><tr><td>An attribute whose name repeats an earlier one's (compared the way search compares) is removed with its values. The earlier one stays.</td><td>the unknown-data line</td></tr><tr><td>A value that does not fit its attribute is removed: out of range, a text with a line break, a key naming no attribute, a number given as text.</td><td>the unknown-data line</td></tr><tr><td>A <code>containers&#91;&#93;</code> entry whose settings are all defaults (<code>manualLayout</code> false, <code>childrenAboveParents</code> false, <code>dragToMove</code> false or absent) is removed.</td><td>none</td></tr><tr><td>The same default settings beside a <code>background</code>, a <code>display</code> or <code>names</code> are removed, and the entry is kept.</td><td>none</td></tr><tr><td>The root area's stored <code>name</code> is written as <code>Default</code>.</td><td>none</td></tr><tr><td>A missing <code>notebook</code> is filled with the notes in their order. A missing <code>scenes</code>, <code>messages</code> or <code>events</code> counts as empty.</td><td>none</td></tr><tr><td>A missing <code>attributes</code>, or a node's missing <code>attributeValues</code>, counts as empty.</td><td>none</td></tr></tbody></table></div>
+<p>The unknown-data line appears once, however many things it covers.</p>
+<p>A change with a report line makes the <a href="format-checker.html">import checker</a> fail with <code>needs-repairs</code> and exit 1, and it lists each place it touches as a JSON pointer. A file the import would repair means something in it is wrong: fix it so that the check passes. The changes with no report line pass the check.</p>
+<h2 id="unknown-fields">Unknown fields</h2>
+<p>A version 10 file may carry fields the app does not know: at the top level, on any record, inside a <code>positions</code> value, a <code>containerSettings</code> object or a list condition. The import drops them all under one sentence:</p>
+<pre class="code" tabindex="0"><code>The file held data this app does not recognize; it will not be kept.</code></pre>
+<p>The sentence never lists the fields. They are gone from the next export. A known field set to <code>null</code> is not unknown: it is a shape failure. An unknown condition <code>field</code> or <code>value</code> in a list is a shape failure too, not an unknown field. An <code>attribute</code> condition on an attribute the file doesn't define, or that isn't text, is the one condition the import removes (see the table above).</p>
+<p>A zip adds to the same sentence: entries the import does not read, and unknown fields in its image list.</p>
+<h2 id="confirm-and-replace">Confirm and replace</h2>
+<p>When the file passes, the app shows a confirmation before it changes anything:</p>
+<ul><li><strong>Replace everything?</strong> as its title;</li>
+<li>the file's name;</li>
+<li>&quot;Everything is replaced: nodes, areas, connections, groups, folders, notes, locations, songs, playlists, lists, custom attributes, scenes with their messages and events, and the exported settings.&quot;</li>
+<li>what happens to the images (below);</li>
+<li>for an import from the editor, &quot;Export first if you may want the current data back.&quot;;</li>
+<li>the report lines, if there are any.</li></ul>
+<p><strong>Import</strong> goes on; <strong>Cancel</strong> leaves everything as it is. Before an import from the editor, the app asks about unsaved edits first.</p>
+<p>The import replaces the whole campaign: nothing from the saved campaign is merged in. It is all-or-nothing: a refused file, a cancel, or a refused zip image list leaves the saved campaign exactly as it was, and a zip's unpacked files are removed. A write that fails is reported as failed, never as imported. After a successful import the app says &quot;The file was imported.&quot;</p>
+<p>What happens to the images:</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">File</th><th scope="col">Images</th></tr></thead><tbody><tr><td><code>.json</code>, imported from the editor</td><td>The images are left as they are.</td></tr><tr><td><code>.zip</code></td><td>The images are replaced by the ones in the file.</td></tr><tr><td><code>.json</code>, imported from the welcome or recovery screen</td><td>The images are discarded with the rest of the stored data.</td></tr></tbody></table></div>
+<p>For a <code>.json</code> file the confirmation also says: &quot;A zip brings the pictures with it. A data-only file keeps the icons and backgrounds as names: the screens show their usual look, with a mark where a picture is missing, until the pictures are on this computer.&quot;</p>
+<hr>
+<p>© 2026 Constellary LLC. This documentation is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The license covers these pages about the file format only, not the rest of this site and not the Constellary apps.</p>
+      </article>
+    </div>
+  </main>
+  <footer class="foot col">
+    <p class="brand"><img src="assets/constellary-round.svg" alt="" width="36" height="36"><span>Constellary</span></p>
+    <nav aria-label="Footer">
+      <ul>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="themes.html">Themes</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="download.html">Download</a></li>
+          <li><a href="lists.html">Lists</a></li>
+          <li><a href="checker.html">Import checker</a></li>
+          <li><a href="format.html" aria-current="page">File format</a></li>
+          <li><a href="storage.html">Where data is kept</a></li>
+          <li><a href="support.html">Support</a></li>
+          <li><a href="credits.html">Credits</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

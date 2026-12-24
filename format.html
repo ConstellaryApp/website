@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Constellary’s file format</title>
+  <meta name="description" content="The files Constellary reads and writes, described for anyone, or any AI, that makes or changes them outside the app.">
+  <meta name="theme-color" content="#fbfaf7">
+  <link rel="icon" href="assets/constellary.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js"></script>
+</head>
+<body class="page-format">
+  <a class="skip" href="#content">Skip to the content</a>
+  <header class="top col">
+    <a class="brand" href="index.html"><img src="assets/constellary-round.svg" alt="" width="36" height="36"><span>Constellary</span></a>
+    <nav class="top-nav" aria-label="Main">
+      <ul>
+          <li class="tab tab-features"><a href="index.html#features">Features</a></li>
+          <li class="tab tab-themes"><a href="themes.html">Themes</a></li>
+          <li class="tab tab-privacy"><a href="privacy.html">Privacy</a></li>
+          <li class="tab tab-download"><a href="download.html">Download</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="content">
+<div class="doc col">
+      <nav class="doc-nav" aria-label="File format">
+        <ul>
+          <li><a href="format.html" aria-current="page">Overview</a></li>
+          <li><a href="format-document.html">The JSON document</a></li>
+          <li><a href="format-zip.html">The zip export</a></li>
+          <li><a href="format-import.html">Importing</a></li>
+          <li><a href="format-checker.html">The import checker</a></li>
+          <li><a href="format-example.html">A worked example</a></li>
+          <li><a href="format-themes.html">Theme files</a></li>
+        </ul>
+      </nav>
+      <article class="doc-body">
+<h1 id="constellarys-file-format">Constellary's file format</h1>
+<p>These pages describe the files Constellary reads and writes, for anyone who makes or changes those files outside the app. Most readers are expected to be AI agents asked by a user to build or edit a campaign, so the pages state rules exactly and give examples. They are written to be read by people too.</p>
+<h2 id="the-files">The files</h2>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">File</th><th scope="col">What it is</th><th scope="col">Page</th></tr></thead><tbody><tr><td>A <code>.json</code> export (&quot;data only&quot;)</td><td>The whole campaign as one JSON document, format version 10.</td><td><a href="format-document.html">The JSON document</a></td></tr><tr><td>A <code>.zip</code> export (&quot;data and images&quot;)</td><td>The same document, with the image library and its list.</td><td><a href="format-zip.html">The zip export</a></td></tr><tr><td>A theme file, <code>.theme.json</code></td><td>The words the app shows.</td><td><a href="format-themes.html">Theme files</a></td></tr></tbody></table></div>
+<p>A campaign comes out of the app as an export and goes back in as an import. The import replaces the whole campaign, after asking. What the import refuses, and what it repairs, is on <a href="format-import.html">Importing</a>.</p>
+<h2 id="checking-a-file-before-the-user-imports-it">Checking a file before the user imports it</h2>
+<p>Constellary for Windows installs a command-line checker that runs the app's own import code on a file without importing it. It says whether the file would import as it is, would be refused, or would need repairs, and it can compare the file with what is saved. Use it as your test that a file is done: <a href="format-checker.html">The import checker</a>. A complete session, from export to a file ready to import, is in <a href="format-example.html">A worked example</a>.</p>
+<h2 id="how-to-work-on-a-campaign">How to work on a campaign</h2>
+<ol><li>Ask the user to export the campaign: a <code>.json</code> if you only change records, a <code>.zip</code> if you add or change pictures.</li>
+<li>Change the file. Keep every record and field you don't mean to change exactly as it is.</li>
+<li>Give new records fresh ids. The checker's <code>new-ids</code> command makes them.</li>
+<li>Run the checker against the saved campaign, saying what your change may do, until it exits 0.</li>
+<li>Hand the file back. The user imports it in the app.</li></ol>
+<p>Never write in the app's data folder: the checker reads what's saved there itself (<code>--against live</code>), and the import is the user's step.</p>
+<h2 id="versions">Versions</h2>
+<p>The current format is version 10. When version 11 comes out, the app will import a version 10 file as well and convert it, with a report of what changed. A file of a newer version than the app reads is refused, with a message naming both versions.</p>
+<hr>
+<p>© 2026 Constellary LLC. This documentation is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The license covers these pages about the file format only, not the rest of this site and not the Constellary apps.</p>
+      </article>
+    </div>
+  </main>
+  <footer class="foot col">
+    <p class="brand"><img src="assets/constellary-round.svg" alt="" width="36" height="36"><span>Constellary</span></p>
+    <nav aria-label="Footer">
+      <ul>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="themes.html">Themes</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="download.html">Download</a></li>
+          <li><a href="lists.html">Lists</a></li>
+          <li><a href="checker.html">Import checker</a></li>
+          <li><a href="format.html" aria-current="page">File format</a></li>
+          <li><a href="storage.html">Where data is kept</a></li>
+          <li><a href="support.html">Support</a></li>
+          <li><a href="credits.html">Credits</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

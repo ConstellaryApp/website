@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Theme files: Constellary’s file format</title>
+  <meta name="description" content="The guide for theme authors: what a Constellary theme file holds, and what the app refuses and ignores.">
+  <meta name="theme-color" content="#fbfaf7">
+  <link rel="icon" href="assets/constellary.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js"></script>
+</head>
+<body class="page-format">
+  <a class="skip" href="#content">Skip to the content</a>
+  <header class="top col">
+    <a class="brand" href="index.html"><img src="assets/constellary-round.svg" alt="" width="36" height="36"><span>Constellary</span></a>
+    <nav class="top-nav" aria-label="Main">
+      <ul>
+          <li class="tab tab-features"><a href="index.html#features">Features</a></li>
+          <li class="tab tab-themes"><a href="themes.html">Themes</a></li>
+          <li class="tab tab-privacy"><a href="privacy.html">Privacy</a></li>
+          <li class="tab tab-download"><a href="download.html">Download</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="content">
+<div class="doc col">
+      <nav class="doc-nav" aria-label="File format">
+        <ul>
+          <li><a href="format.html">Overview</a></li>
+          <li><a href="format-document.html">The JSON document</a></li>
+          <li><a href="format-zip.html">The zip export</a></li>
+          <li><a href="format-import.html">Importing</a></li>
+          <li><a href="format-checker.html">The import checker</a></li>
+          <li><a href="format-example.html">A worked example</a></li>
+          <li><a href="format-themes.html" aria-current="page">Theme files</a></li>
+        </ul>
+      </nav>
+      <article class="doc-body">
+<h1 id="theme-files">Theme files</h1>
+<p>A theme changes the words Constellary shows: &quot;Character&quot; in place of &quot;Node&quot;, &quot;New faction&quot; in place of &quot;New group&quot;. The app holds one theme at a time, the active one. With none imported, the active theme is the built-in Tabletop RPG theme.</p>
+<ul><li><strong>Import theme…</strong> in Settings, or <strong>Import a theme</strong> in the welcome choice, makes a theme file the active theme, replacing the current one.</li>
+<li><strong>Export current theme</strong> (in Settings) saves the active theme as a file you can edit.</li></ul>
+<p>There are two files to start from:</p>
+<ul><li><code>tabletop-rpg.theme.json</code>: the built-in Tabletop RPG theme, exactly as the app exports it.</li>
+<li><code>neutral.theme.json</code>: a template with the app's words and sentences in their neutral text. Start from it, change the words you want, and <strong>delete every key you don't change</strong>. A key you leave out shows the app's current neutral word, including after an update rewords it. A key you keep stays as you wrote it.</li></ul>
+<h2 id="the-file">The file</h2>
+<p>A theme file is one JSON object, saved as UTF-8, with or without a byte-order mark. Every field is optional, so <code>&#123;&#125;</code> is a valid theme.</p>
+<pre class="code" tabindex="0"><code>&#123;
+  &quot;version&quot;: 10,
+  &quot;name&quot;: &quot;Starship crew&quot;,
+  &quot;vocabulary&quot;: &#123;
+    &quot;entity.node&quot;: &quot;Crew member&quot;,
+    &quot;entity.node.plural&quot;: &quot;Crew members&quot;
+  &#125;,
+  &quot;ui&quot;: &#123;
+    &quot;groups.folderCounts&quot;: &quot;&#123;total, plural, one &#123;# deck&#125; other &#123;# decks&#125;&#125;, &#123;active&#125; on duty&quot;
+  &#125;
+&#125;</code></pre>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">What it holds</th></tr></thead><tbody><tr><td><code>version</code></td><td>The format version the theme was written for: a whole number, 10 or more, and no newer than the version the app reads (10 today). Leave it out and the app's own version is used.</td></tr><tr><td><code>name</code></td><td>The theme's name, shown in Settings and suggested as the export's file name. A missing or blank name is no name: the app shows the label &quot;Imported theme&quot; in its place (itself the <code>ui</code> sentence <code>theme.imported.name</code>), and an export leaves <code>name</code> out.</td></tr><tr><td><code>vocabulary</code></td><td>Words: each key of the neutral catalog's vocabulary, with the word to show. A word is plain text and cannot hold a brace, <code>&#123;</code> or <code>&#125;</code>.</td></tr><tr><td><code>ui</code></td><td>Sentences: each key of the neutral <code>ui</code> catalog, with a whole sentence to show in its place.</td></tr></tbody></table></div>
+<p>Any other top-level key is ignored and reported. An <code>id</code> is ignored silently: one theme is active, so an id names nothing.</p>
+<h2 id="words-and-sentences">Words and sentences</h2>
+<p>A key the theme does not define shows the neutral word. A theme can therefore change one word and leave the rest. The empty theme <code>&#123;&#125;</code> defines nothing, so every word is neutral: importing it is how you go back to the neutral words. Settings also has &quot;Use the built-in theme&quot;, which goes back to Tabletop RPG.</p>
+<p>A <code>vocabulary</code> word replaces that word wherever the app uses it, in its own place. A <code>ui</code> sentence replaces the whole sentence. Words fixed in a neutral sentence stay neutral until you override it: to say &quot;New faction&quot; rather than &quot;New group&quot;, override the sentence <code>groups.new</code> itself. Some sentences receive a word as an argument the app fills in, such as a card's kind, and that word already comes from your theme.</p>
+<p>A sentence may carry arguments in braces, which the app fills in when it shows the sentence: <code>&#123;name&#125;</code>, <code>&#123;count, plural, one &#123;# group&#125; other &#123;# groups&#125;&#125;</code>. The sentences use ICU MessageFormat. Keep every argument the neutral sentence has, with the same name. The template shows each sentence's arguments in its neutral text. The app does not check a theme's arguments. A sentence that leaves one out shows without it. A sentence that is not valid ICU, or whose formatting reaches an argument the app does not pass, shows whole as written, every brace included: &quot;New &#123;thing&#125; deck&quot;. An argument inside a plural branch that the number does not select is never reached, so the same sentence can show correctly for one count and raw for another.</p>
+<h2 id="what-the-app-refuses-and-what-it-ignores">What the app refuses, and what it ignores</h2>
+<p>An import that is refused leaves the current theme as it is. The app refuses a file:</p>
+<ul><li>that is not JSON, or JSON that is not an object (an array or a string, say);</li>
+<li>whose field has the wrong type: a <code>version</code> that is not a whole number, or is below 10; a <code>name</code> that is not text; a <code>vocabulary</code> or <code>ui</code> that is not an object of text values;</li>
+<li>whose <code>version</code> is newer than the app reads (&quot;Update the app to import it&quot;);</li>
+<li>whose <code>vocabulary</code> word holds a brace, naming the key;</li>
+<li>larger than 1 MiB, unread.</li></ul>
+<p>The app imports the rest and ignores, naming each one once when the import is done:</p>
+<ul><li>a <code>vocabulary</code> key the neutral catalog lacks, as <code>vocabulary.&lt;key&gt;</code>;</li>
+<li>a <code>ui</code> key the neutral catalog lacks, as <code>ui.&lt;key&gt;</code>;</li>
+<li>a file-dialog label that breaks the rule below, as <code>ui.&lt;key&gt;</code>;</li>
+<li>an unknown top-level key, by its name.</li></ul>
+<p>An empty value is a value: the app shows nothing in that place. One kind of sentence must not be empty: the file-type labels of the file dialogs, the <code>ui</code> keys that start with <code>dialog.</code> (such as <code>dialog.themeFiles</code>, &quot;Theme files&quot;). Each must hold some text, at most 80 characters, with no control characters. A label that breaks this is ignored and named like an unknown key, never kept: its dialogs show the neutral label, and the rest of the file is imported. A stored theme that still holds one is read without it at every launch; the file is left as it is, and an export leaves it out.</p>
+<h2 id="the-stored-theme">The stored theme</h2>
+<p>The active theme is kept as one file, <code>theme.json</code>, in the app's data folder; with no such file the built-in theme is active. If the stored file cannot be read at launch, the app shows the built-in words and removes the file, saying once: &quot;The stored theme could not be read and was removed. Import a theme file to use another.&quot; If the file cannot be removed, the app says so with the reason, and tries again at the next launch if the file is still there.</p>
+<h2 id="export">Export</h2>
+<p>Export writes the active theme as it is used: the built-in theme's words as shipped, or an imported theme's kept content. It writes <code>version</code> (the theme's own, else the app's), <code>name</code> when the theme has one, and <code>vocabulary</code> and <code>ui</code> when each holds a key, as indented JSON. The empty theme exports as <code>&#123;&quot;version&quot;: 10&#125;</code>. Because the export is indented, a theme close to the 1 MiB import limit can export larger than that, and that file then cannot be imported.</p>
+<p>The suggested file name is the theme's name made file-safe, followed by <code>.theme.json</code>: its letters reduced to their plain forms (Unicode NFKD) and lowercased, then every run of characters other than the letters a to z and the digits becoming one hyphen, at most 64 characters, with no hyphen at either end (<code>Tabletop RPG</code> gives <code>tabletop-rpg.theme.json</code>). A name that would be a Windows device name gets <code>-theme</code> (<code>aux-theme.theme.json</code>). A theme with no name, or one with nothing left, is suggested as <code>theme.json</code>.</p>
+<h2 id="your-theme-your-responsibility">Your theme, your responsibility</h2>
+<p>You are responsible for anything your wording breaks in the interface. The app does not support words that are much longer than its own, or otherwise troublesome versions of them, such as text that does not fit, unusual characters or broken sentence arguments. There is no checking machinery for themes you write: the app imports what the rules above accept and shows it as written. The file-dialog labels are the one exception, since a broken one would stop the dialogs from opening.</p>
+<p>The app's own themes, the built-in one and those offered on this site, are designed and tested not to break the interface: their words stay close to the neutral lengths unless tested, and they add no special characters. The neutral template carries the interface's own symbols, such as ⌘ and arrows, as the app shows them.</p>
+<hr>
+<p>© 2026 Constellary LLC. This documentation is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The license covers these pages about the file format only, not the rest of this site and not the Constellary apps.</p>
+      </article>
+    </div>
+  </main>
+  <footer class="foot col">
+    <p class="brand"><img src="assets/constellary-round.svg" alt="" width="36" height="36"><span>Constellary</span></p>
+    <nav aria-label="Footer">
+      <ul>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="themes.html">Themes</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="download.html">Download</a></li>
+          <li><a href="lists.html">Lists</a></li>
+          <li><a href="checker.html">Import checker</a></li>
+          <li><a href="format.html" aria-current="page">File format</a></li>
+          <li><a href="storage.html">Where data is kept</a></li>
+          <li><a href="support.html">Support</a></li>
+          <li><a href="credits.html">Credits</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The JSON document: Constellary’s file format</title>
+  <meta name="description" content="Every record and field of a Constellary campaign file, format version 10, and the rules a valid file follows.">
+  <meta name="theme-color" content="#fbfaf7">
+  <link rel="icon" href="assets/constellary.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js"></script>
+</head>
+<body class="page-format">
+  <a class="skip" href="#content">Skip to the content</a>
+  <header class="top col">
+    <a class="brand" href="index.html"><img src="assets/constellary-round.svg" alt="" width="36" height="36"><span>Constellary</span></a>
+    <nav class="top-nav" aria-label="Main">
+      <ul>
+          <li class="tab tab-features"><a href="index.html#features">Features</a></li>
+          <li class="tab tab-themes"><a href="themes.html">Themes</a></li>
+          <li class="tab tab-privacy"><a href="privacy.html">Privacy</a></li>
+          <li class="tab tab-download"><a href="download.html">Download</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="content">
+<div class="doc col">
+      <nav class="doc-nav" aria-label="File format">
+        <ul>
+          <li><a href="format.html">Overview</a></li>
+          <li><a href="format-document.html" aria-current="page">The JSON document</a></li>
+          <li><a href="format-zip.html">The zip export</a></li>
+          <li><a href="format-import.html">Importing</a></li>
+          <li><a href="format-checker.html">The import checker</a></li>
+          <li><a href="format-example.html">A worked example</a></li>
+          <li><a href="format-themes.html">Theme files</a></li>
+        </ul>
+      </nav>
+      <article class="doc-body">
+<h1 id="the-version-10-document">The version 10 document</h1>
+<p>This page describes the current Constellary file: the version 10 JSON document. The app writes it when you choose <strong>Export data only (JSON)</strong>, and the same document sits inside a zip export as <code>data.json</code> (see <a href="format-zip.html">The zip export</a>). It is written for AI agents that write or edit a campaign file for a user, and for people reading along. The overview of all format pages is <a href="format.html">Constellary's file format</a>.</p>
+<p>The format uses neutral words: a <strong>node</strong>, a <strong>group</strong>, an <strong>area</strong>. The app's built-in Tabletop RPG theme shows them as character, faction and map (<a href="format-themes.html">Theme files</a>). A theme changes only the words on screen, never the file.</p>
+<p>The examples on this page come from one valid document. A complete file built step by step is in <a href="format-example.html">A worked example</a>. To test a file before the user imports it, run the import checker (<a href="format-checker.html">The import checker</a>).</p>
+<h2 id="the-top-level">The top level</h2>
+<p>A document is one JSON object with exactly these 18 keys. Every key is required. The app writes them in this order:</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Key</th><th scope="col">Holds</th></tr></thead><tbody><tr><td><code>version</code></td><td>the integer <code>10</code></td></tr><tr><td><code>settings</code></td><td>app-wide settings that travel with the file</td></tr><tr><td><code>nodes</code></td><td>the nodes</td></tr><tr><td><code>connectionSets</code></td><td>named sets of connections; at least the set <code>default</code></td></tr><tr><td><code>groups</code></td><td>the groups</td></tr><tr><td><code>folders</code></td><td>folders that hold groups</td></tr><tr><td><code>areas</code></td><td>the areas; at least the root area <code>default</code></td></tr><tr><td><code>containers</code></td><td>per-screen data, keyed by container key; may be empty</td></tr><tr><td><code>notes</code></td><td>notes that are not nodes</td></tr><tr><td><code>locations</code></td><td>places with an address</td></tr><tr><td><code>songs</code></td><td>each song once</td></tr><tr><td><code>playlists</code></td><td>the playlists</td></tr><tr><td><code>lists</code></td><td>the node lists' settings; may be empty</td></tr><tr><td><code>attributes</code></td><td>the campaign's own fields on nodes; may be empty</td></tr><tr><td><code>notebook</code></td><td>the order of the Notes list, notes and scenes together</td></tr><tr><td><code>scenes</code></td><td>the scenes; may be empty</td></tr><tr><td><code>messages</code></td><td>every scene's spoken messages; may be empty</td></tr><tr><td><code>events</code></td><td>every scene's events; may be empty</td></tr></tbody></table></div>
+<p>A minimal valid shape, with the collections left empty:</p>
+<pre class="code" tabindex="0"><code>&#123;
+  &quot;version&quot;: 10,
+  &quot;settings&quot;: &#123; &quot;connectionLabels&quot;: &quot;hide&quot; &#125;,
+  &quot;nodes&quot;: &#91;&#93;,
+  &quot;connectionSets&quot;: &#91; &#123; &quot;id&quot;: &quot;default&quot;, &quot;name&quot;: &quot;Default&quot;, &quot;connections&quot;: &#91;&#93; &#125; &#93;,
+  &quot;groups&quot;: &#91;&#93;,
+  &quot;folders&quot;: &#91;&#93;,
+  &quot;areas&quot;: &#91; &#123; &quot;id&quot;: &quot;default&quot;, &quot;name&quot;: &quot;Default&quot;, &quot;notes&quot;: &quot;&quot;, &quot;enclosedBy&quot;: &#91;&#93;, &quot;positions&quot;: &#123;&#125; &#125; &#93;,
+  &quot;containers&quot;: &#91;&#93;,
+  &quot;notes&quot;: &#91;&#93;,
+  &quot;locations&quot;: &#91;&#93;,
+  &quot;songs&quot;: &#91;&#93;,
+  &quot;playlists&quot;: &#91;&#93;,
+  &quot;lists&quot;: &#91;&#93;,
+  &quot;attributes&quot;: &#91;&#93;,
+  &quot;notebook&quot;: &#91;&#93;,
+  &quot;scenes&quot;: &#91;&#93;,
+  &quot;messages&quot;: &#91;&#93;,
+  &quot;events&quot;: &#91;&#93;
+&#125;</code></pre>
+<h2 id="how-values-are-written">How values are written</h2>
+<ul><li><strong>Strict fields.</strong> A record holds only the fields listed on this page. The import removes a field it does not know and tells the user once; the import checker counts that as a repair. Write only the listed fields.</li>
+<li><strong>No <code>null</code>, anywhere.</strong> A file with <code>null</code> is refused.</li>
+<li><strong>Required and optional.</strong> In the tables below, a required field is always written. Text, booleans, lists and maps are required; text, lists and maps are written empty when empty (<code>&quot;&quot;</code>, <code>&#91;&#93;</code>, <code>&#123;&#125;</code>). An optional field is left out when it has no value. Never write an optional text as <code>&quot;&quot;</code>: <code>nonbinarySpecific</code>, <code>label</code>, <code>note</code>, <code>artist</code> and <code>album</code> must not be empty when present.</li>
+<li><strong>Array order is kept.</strong> The app keeps every array in the order it read it, and writes it back in that order. Where order means something, it is said below.</li>
+<li><strong>Values from fixed sets</strong> (a gender, a kind) are written exactly as listed, in the case shown. Any other value is refused.</li></ul>
+<h2 id="ids">Ids</h2>
+<ul><li>An id is a non-empty string of <code>A</code>–<code>Z</code>, <code>a</code>–<code>z</code>, <code>0</code>–<code>9</code>, <code>_</code> and <code>-</code>. Nothing else: no spaces, no colon, no dot.</li>
+<li>An id is unique within its collection. Two collections may use the same id. In the example, <code>l1</code> is both a location and a list, and <code>m1</code> is both a song and a message.</li>
+<li>Messages and events share one id space across every scene: no message may have the id of another message or of any event.</li>
+<li><code>default</code> is reserved for the root area and for the primary connection set. Both always exist.</li>
+<li><code>__all__</code> and <code>__popular__</code> name the two built-in music lists, All Music and Most Popular. They are link targets only; no stored playlist may use them.</li>
+<li>To get fresh ids that the user's saved data does not already hold, use <code>new-ids</code> of the import checker (<a href="format-checker.html#ids">The import checker</a>).</li></ul>
+<h2 id="containers-and-memberships-by-key">Containers and memberships, by key</h2>
+<p>A screen of the app shows the inside of a container: an area, or a node that holds something. A container is named by a <strong>container key</strong>: <code>area:&lt;area id&gt;</code> or <code>node:&lt;node id&gt;</code>. The same key form names a connection's ends and the keys of <code>positions</code> and <code>containers</code>.</p>
+<ul><li>A node or an area lists the containers it is on in <code>enclosedBy</code>. The first entry is its primary container.
+<pre class="code" tabindex="0"><code>&quot;enclosedBy&quot;: &#91;&quot;node:n3&quot;, &quot;area:harbor&quot;&#93;</code></pre></li>
+<li>A node is a container when something lists its key in <code>enclosedBy</code>. In the example, the area <code>cellar</code> has <code>&quot;enclosedBy&quot;: &#91;&quot;node:n1&quot;&#93;</code>, so the node <code>n1</code> is a container.</li>
+<li>The root area <code>default</code> is enclosed by nothing: its <code>enclosedBy</code> is <code>&#91;&#93;</code>. Every other area and every node is on at least one container.</li>
+<li>Following <code>enclosedBy</code> upwards never loops. Every chain ends at the root.</li>
+<li><code>positions</code> holds a record's manual-layout position on each screen it was placed on: a map from container key to <code>&#123; &quot;x&quot;, &quot;y&quot; &#125;</code>. Every key must be one of the record's own <code>enclosedBy</code> entries.
+<pre class="code" tabindex="0"><code>&quot;positions&quot;: &#123; &quot;area:harbor&quot;: &#123; &quot;x&quot;: 120.5, &quot;y&quot;: 80 &#125; &#125;</code></pre></li></ul>
+<h3 id="containers-data-for-one-screen"><code>containers&#91;&#93;</code>: data for one screen</h3>
+<p>An entry holds the settings of the screen inside one container. A screen with no entry uses the defaults.</p>
+<pre class="code" tabindex="0"><code>&#123; &quot;key&quot;: &quot;area:harbor&quot;,
+  &quot;containerSettings&quot;: &#123; &quot;manualLayout&quot;: true, &quot;childrenAboveParents&quot;: false, &quot;dragToMove&quot;: true &#125;,
+  &quot;background&quot;: &#123; &quot;imageId&quot;: &quot;harbor-map&quot;, &quot;x&quot;: 0.5, &quot;y&quot;: 0.625, &quot;dimming&quot;: 0.4, &quot;moves&quot;: true,
+                  &quot;place&quot;: &#123; &quot;x&quot;: -120, &quot;y&quot;: -110, &quot;width&quot;: 880 &#125; &#125; &#125;</code></pre>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>key</code></td><td>container key</td><td>yes</td><td>names an existing area or node; each key once in the list</td></tr><tr><td><code>containerSettings</code></td><td>object</td><td>see below</td><td><code>manualLayout</code> and <code>childrenAboveParents</code>, booleans, both required; <code>dragToMove</code>, boolean, optional</td></tr><tr><td><code>display</code></td><td><code>&quot;genealogy&quot;</code></td><td>no</td><td>the screen is shown as a family chart. Leave it out for the default graph; <code>&quot;graph&quot;</code> is refused</td></tr><tr><td><code>names</code></td><td><code>&quot;right&quot;</code> or <code>&quot;below&quot;</code></td><td>no</td><td>where the user chose the names to go. Absent: not chosen</td></tr><tr><td><code>background</code></td><td>object</td><td>no</td><td>the screen's background picture, below</td></tr></tbody></table></div>
+<p>An entry holds at least one of <code>containerSettings</code>, <code>display</code>, <code>names</code> and <code>background</code>. The defaults are <code>false</code> for all three settings. The app does not write an entry that holds only default settings, and the import removes such an entry silently. Write <code>dragToMove</code> only when it is <code>true</code>.</p>
+<p><code>background</code>:</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>imageId</code></td><td>id</td><td>yes</td><td>a picture of the image list (see <a href="format-zip.html">The zip export</a>). A name the list does not hold is kept, and shown as missing</td></tr><tr><td><code>x</code>, <code>y</code></td><td>number, 0 to 1</td><td>yes</td><td>the point of the picture kept in view, as fractions of its width and height</td></tr><tr><td><code>dimming</code></td><td>number, 0 to 0.8</td><td>yes</td><td></td></tr><tr><td><code>moves</code></td><td><code>true</code></td><td>no</td><td>the picture moves with the nodes. Written only when true; <code>false</code> is refused</td></tr><tr><td><code>place</code></td><td><code>&#123; x, y, width &#125;</code></td><td>no</td><td>where the picture lies once it has moved with the nodes, in canvas units; <code>width</code> above 0</td></tr></tbody></table></div>
+<h2 id="records">Records</h2>
+<p>Columns: <strong>Required</strong> &quot;yes&quot; means always written; &quot;no&quot; means written only when it has a value.</p>
+<h3 id="nodes"><code>nodes&#91;&#93;</code></h3>
+<pre class="code" tabindex="0"><code>&#123;
+  &quot;id&quot;: &quot;n2&quot;,
+  &quot;title&quot;: &quot;&quot;,
+  &quot;notes&quot;: &quot;&quot;,
+  &quot;gender&quot;: &quot;nonbinary&quot;,
+  &quot;nonbinarySpecific&quot;: &quot;NoGender&quot;,
+  &quot;nameStatus&quot;: &quot;needed&quot;,
+  &quot;inactive&quot;: true,
+  &quot;inactiveSince&quot;: 1772359200000,
+  &quot;dispositions&quot;: &#91;&#93;,
+  &quot;attributeValues&quot;: &#123;&#125;,
+  &quot;songLinks&quot;: &#91; &#123; &quot;songId&quot;: &quot;m1&quot;, &quot;note&quot;: &quot;Evening song&quot; &#125; &#93;,
+  &quot;enclosedBy&quot;: &#91;&quot;area:harbor&quot;&#93;,
+  &quot;positions&quot;: &#123; &quot;area:harbor&quot;: &#123; &quot;x&quot;: 120.5, &quot;y&quot;: 80 &#125; &#125;
+&#125;</code></pre>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>id</code></td><td>id</td><td>yes</td><td></td></tr><tr><td><code>title</code></td><td>text</td><td>yes</td><td>may be empty; the app then shows a label of its own</td></tr><tr><td><code>notes</code></td><td>text</td><td>yes</td><td>may hold links (<a href="#links-in-text">below</a>)</td></tr><tr><td><code>gender</code></td><td><code>male</code>, <code>female</code>, <code>nonbinary</code> or <code>unknown</code></td><td>yes</td><td></td></tr><tr><td><code>nonbinarySpecific</code></td><td>text, not empty</td><td>no</td><td>only when <code>gender</code> is <code>nonbinary</code>. The app offers <code>NoGender</code> and <code>Genderqueer</code>; any text is allowed</td></tr><tr><td><code>years</code></td><td>integer, 0 to 2147483647</td><td>no</td><td>the age</td></tr><tr><td><code>nameStatus</code></td><td><code>none</code>, <code>needed</code> or <code>chosen</code></td><td>yes</td><td><code>needed</code> is shown as &quot;Needs a name&quot;</td></tr><tr><td><code>inactive</code></td><td>boolean</td><td>yes</td><td></td></tr><tr><td><code>inactiveSince</code></td><td>timestamp</td><td>no</td><td>only when <code>inactive</code> is <code>true</code></td></tr><tr><td><code>dispositions</code></td><td>list of texts</td><td>yes</td><td>no repeats, none empty, in the user's order. Free text; the app offers a list of 40</td></tr><tr><td><code>locationId</code></td><td>id</td><td>no</td><td>an existing location</td></tr><tr><td><code>icon</code></td><td>object</td><td>no</td><td><code>&#123; imageId, x, y, size &#125;</code>: a square crop of a picture of the image list. <code>x</code> and <code>y</code> from 0 to 1 are its center as fractions of the picture's width and height; <code>size</code>, above 0 and at most 1, is its side as a fraction of the shorter side. A missing picture is kept and shown as missing</td></tr><tr><td><code>attributeValues</code></td><td>map</td><td>yes</td><td>attribute id → value (<a href="#attributes">attributes</a>); <code>&#123;&#125;</code> when none. A field with no value has no key</td></tr><tr><td><code>songLinks</code></td><td>list of <code>&#123; songId, note? &#125;</code></td><td>yes</td><td>each <code>songId</code> an existing song, at most once per node; <code>note</code>, not empty, is this node's remark on the song</td></tr><tr><td><code>enclosedBy</code></td><td>list of container keys</td><td>yes</td><td>at least one, no repeats; the first is the primary container</td></tr><tr><td><code>positions</code></td><td>map</td><td>yes</td><td>container key → <code>&#123; x, y &#125;</code>; <code>&#123;&#125;</code> when none</td></tr></tbody></table></div>
+<p>Parents and children are not fields of a node: they are arrows in a connection set.</p>
+<h3 id="connectionsets-and-their-connections"><code>connectionSets&#91;&#93;</code> and their connections</h3>
+<pre class="code" tabindex="0"><code>&#123; &quot;id&quot;: &quot;default&quot;, &quot;name&quot;: &quot;Default&quot;,
+  &quot;connections&quot;: &#91;
+    &#123; &quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: &quot;node:n1&quot;, &quot;to&quot;: &quot;node:n2&quot; &#125;,
+    &#123; &quot;kind&quot;: &quot;line&quot;,  &quot;from&quot;: &quot;node:n1&quot;, &quot;to&quot;: &quot;node:n4&quot;, &quot;label&quot;: &quot;owes money to&quot; &#125;,
+    &#123; &quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: &quot;node:n3&quot;, &quot;to&quot;: &quot;area:harbor&quot; &#125;
+  &#93; &#125;</code></pre>
+<p>A set:</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>id</code></td><td>id</td><td>yes</td><td>the set <code>default</code> always exists, even when empty</td></tr><tr><td><code>name</code></td><td>text</td><td>yes</td><td><code>&quot;Default&quot;</code> for the set <code>default</code></td></tr><tr><td><code>connections</code></td><td>list</td><td>yes</td><td>the set's connections</td></tr></tbody></table></div>
+<p>A connection has no id. It is known by its set and its two ends.</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>kind</code></td><td><code>arrow</code>, <code>line</code> or <code>union</code></td><td>yes</td><td>an arrow runs from parent to child; a line has no direction; a union joins two partners, a couple in a family chart</td></tr><tr><td><code>from</code>, <code>to</code></td><td>container key</td><td>yes</td><td>the two ends, a node or an area. Both ends of a union are nodes</td></tr><tr><td><code>label</code></td><td>text, not empty</td><td>no</td><td></td></tr></tbody></table></div>
+<ul><li>Both ends exist and differ, and neither is <code>area:default</code>.</li>
+<li>Within one set, two glyphs are joined by at most one connection, whatever its kind and direction.</li>
+<li>Within one set, arrows never form a loop. Lines and unions do not count toward a loop.</li>
+<li>A node may have several parents.</li></ul>
+<h3 id="groups"><code>groups&#91;&#93;</code></h3>
+<pre class="code" tabindex="0"><code>&#123; &quot;id&quot;: &quot;g1&quot;, &quot;name&quot;: &quot;Town Watch&quot;, &quot;notes&quot;: &quot;&quot;, &quot;color&quot;: &quot;#4f8a8b&quot;, &quot;members&quot;: &#91;&quot;n3&quot;&#93;, &quot;folderId&quot;: &quot;f1&quot; &#125;</code></pre>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>id</code></td><td>id</td><td>yes</td><td></td></tr><tr><td><code>name</code></td><td>text</td><td>yes</td><td></td></tr><tr><td><code>notes</code></td><td>text</td><td>yes</td><td></td></tr><tr><td><code>color</code></td><td><code>#rrggbb</code></td><td>yes</td><td>six hex digits</td></tr><tr><td><code>members</code></td><td>list of node ids</td><td>yes</td><td>existing nodes, no repeats</td></tr><tr><td><code>parentGroupId</code></td><td>id</td><td>no</td><td>an existing group; parents never form a loop</td></tr><tr><td><code>folderId</code></td><td>id</td><td>no</td><td>an existing folder</td></tr></tbody></table></div>
+<h3 id="folders"><code>folders&#91;&#93;</code></h3>
+<pre class="code" tabindex="0"><code>&#123; &quot;id&quot;: &quot;f1&quot;, &quot;name&quot;: &quot;Factions&quot; &#125;</code></pre>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>id</code></td><td>id</td><td>yes</td><td></td></tr><tr><td><code>name</code></td><td>text</td><td>yes</td><td></td></tr><tr><td><code>parentFolderId</code></td><td>id</td><td>no</td><td>an existing folder; parents never form a loop, and a folder is not its own parent</td></tr></tbody></table></div>
+<h3 id="areas"><code>areas&#91;&#93;</code></h3>
+<pre class="code" tabindex="0"><code>&#123; &quot;id&quot;: &quot;harbor&quot;, &quot;name&quot;: &quot;Harbor Town&quot;, &quot;notes&quot;: &quot;&quot;, &quot;enclosedBy&quot;: &#91;&quot;area:default&quot;&#93;,
+  &quot;positions&quot;: &#123; &quot;area:default&quot;: &#123; &quot;x&quot;: 300, &quot;y&quot;: 140.25 &#125; &#125; &#125;</code></pre>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>id</code></td><td>id</td><td>yes</td><td><code>default</code> is the root and always exists</td></tr><tr><td><code>name</code></td><td>text</td><td>yes</td><td>the import writes the root's name as <code>&quot;Default&quot;</code> whatever the file holds</td></tr><tr><td><code>notes</code></td><td>text</td><td>yes</td><td></td></tr><tr><td><code>icon</code></td><td>object</td><td>no</td><td>as a node's <code>icon</code></td></tr><tr><td><code>enclosedBy</code></td><td>list of container keys</td><td>yes</td><td><code>&#91;&#93;</code> for the root; at least one for every other area</td></tr><tr><td><code>positions</code></td><td>map</td><td>yes</td><td>as a node's</td></tr></tbody></table></div>
+<p>An area also has a glyph on every screen that encloses it, so it can be an end of an arrow or a line. The root has no glyph.</p>
+<h3 id="notes"><code>notes&#91;&#93;</code></h3>
+<p>Notes that are not nodes, shown in the Notes list.</p>
+<pre class="code" tabindex="0"><code>&#123; &quot;id&quot;: &quot;o1&quot;, &quot;title&quot;: &quot;Session zero&quot;, &quot;notes&quot;: &quot;The party met &#91;&#91;node:n1&#93;&#93; at the inn.&quot;, &quot;updatedAt&quot;: 1790000003000 &#125;</code></pre>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>id</code></td><td>id</td><td>yes</td><td></td></tr><tr><td><code>title</code></td><td>text</td><td>yes</td><td></td></tr><tr><td><code>notes</code></td><td>text</td><td>yes</td><td></td></tr><tr><td><code>updatedAt</code></td><td>timestamp</td><td>no</td><td></td></tr></tbody></table></div>
+<p>The order of <code>notes&#91;&#93;</code> means nothing; <code>notebook</code> holds the order.</p>
+<h3 id="locations"><code>locations&#91;&#93;</code></h3>
+<pre class="code" tabindex="0"><code>&#123; &quot;id&quot;: &quot;l1&quot;, &quot;name&quot;: &quot;The Gilded Gull&quot;, &quot;address&quot;: &quot;Quay Street 3&quot;, &quot;notes&quot;: &quot;&quot; &#125;</code></pre>
+<p>Four required texts: <code>id</code> (an id), <code>name</code>, <code>address</code> and <code>notes</code>.</p>
+<h3 id="songs"><code>songs&#91;&#93;</code></h3>
+<p>Each song is stored once. Nodes and playlists point at it.</p>
+<pre class="code" tabindex="0"><code>&#123; &quot;id&quot;: &quot;m1&quot;, &quot;url&quot;: &quot;https://example.com/tavern-tune&quot;, &quot;title&quot;: &quot;Tavern tune&quot; &#125;</code></pre>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>id</code></td><td>id</td><td>yes</td><td></td></tr><tr><td><code>url</code></td><td>text</td><td>yes</td><td>may be empty</td></tr><tr><td><code>title</code></td><td>text</td><td>yes</td><td></td></tr><tr><td><code>artist</code></td><td>text, not empty</td><td>no</td><td></td></tr><tr><td><code>album</code></td><td>text, not empty</td><td>no</td><td></td></tr></tbody></table></div>
+<p>A song that no node or playlist uses is allowed. The file does not forbid two songs with the same URL.</p>
+<h3 id="playlists"><code>playlists&#91;&#93;</code></h3>
+<pre class="code" tabindex="0"><code>&#123; &quot;id&quot;: &quot;p1&quot;, &quot;name&quot;: &quot;Evenings&quot;, &quot;notes&quot;: &quot;&quot;, &quot;songIds&quot;: &#91;&quot;m1&quot;&#93;, &quot;createdAt&quot;: 1790000002000 &#125;</code></pre>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>id</code></td><td>id</td><td>yes</td><td>never <code>__all__</code> or <code>__popular__</code></td></tr><tr><td><code>name</code></td><td>text</td><td>yes</td><td></td></tr><tr><td><code>notes</code></td><td>text</td><td>yes</td><td></td></tr><tr><td><code>songIds</code></td><td>list of song ids</td><td>yes</td><td>existing songs, no repeats, in playing order</td></tr><tr><td><code>createdAt</code></td><td>timestamp</td><td>no</td><td></td></tr></tbody></table></div>
+<p>All Music and Most Popular are computed by the app and never stored.</p>
+<h3 id="settings"><code>settings</code></h3>
+<pre class="code" tabindex="0"><code>&quot;settings&quot;: &#123; &quot;connectionLabels&quot;: &quot;show&quot; &#125;</code></pre>
+<p>One field, required: <code>connectionLabels</code>, <code>hide</code>, <code>show</code> or <code>edit</code>. It sets how connection labels appear on the graph. A hidden label is still stored.</p>
+<h3 id="lists"><code>lists&#91;&#93;</code></h3>
+<p>A node list keeps its settings only. Which nodes match is worked out by the app and never stored.</p>
+<pre class="code" tabindex="0"><code>&#123; &quot;id&quot;: &quot;l1&quot;, &quot;name&quot;: &quot;Needs a name&quot;,
+  &quot;conditions&quot;: &#91;
+    &#123; &quot;field&quot;: &quot;nameStatus&quot;, &quot;value&quot;: &quot;needed&quot; &#125;,
+    &#123; &quot;field&quot;: &quot;status&quot;, &quot;value&quot;: &quot;active&quot; &#125;,
+    &#123; &quot;field&quot;: &quot;gender&quot;, &quot;value&quot;: &quot;female&quot; &#125;,
+    &#123; &quot;field&quot;: &quot;group&quot;, &quot;value&quot;: &quot;g1&quot; &#125;
+  &#93;,
+  &quot;columns&quot;: &#91;&quot;gender&quot;, &quot;group&quot;, &quot;nameStatus&quot;, &quot;inactiveSince&quot;, &quot;screen&quot;&#93;,
+  &quot;sort&quot;: &quot;label&quot; &#125;</code></pre>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>id</code></td><td>id</td><td>yes</td><td></td></tr><tr><td><code>name</code></td><td>text</td><td>yes</td><td>may be empty</td></tr><tr><td><code>conditions</code></td><td>list of <code>&#123; field, value &#125;</code>, or <code>&#123; field, attributeId, value &#125;</code> for a custom attribute</td><td>yes</td><td>every condition must hold; <code>&#91;&#93;</code> matches every node</td></tr><tr><td><code>columns</code></td><td>list</td><td>yes</td><td>any of <code>gender</code>, <code>group</code>, <code>nameStatus</code>, <code>inactiveSince</code>, <code>screen</code>, no repeats</td></tr><tr><td><code>sort</code></td><td><code>label</code>, <code>inactiveSince</code> or <code>screen</code></td><td>yes</td><td></td></tr></tbody></table></div>
+<p>A condition's <code>field</code> and <code>value</code>:</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col"><code>field</code></th><th scope="col"><code>value</code></th></tr></thead><tbody><tr><td><code>gender</code></td><td><code>male</code>, <code>female</code>, <code>nonbinary</code> or <code>unknown</code></td></tr><tr><td><code>nameStatus</code></td><td><code>none</code>, <code>needed</code> or <code>chosen</code></td></tr><tr><td><code>status</code></td><td><code>active</code> or <code>inactive</code></td></tr><tr><td><code>group</code></td><td>the id of an existing group; a node matches when it is a member of that group</td></tr><tr><td><code>title</code></td><td>the text to look for; a node matches when its title contains it</td></tr><tr><td><code>notes</code></td><td>the text to look for; a node matches when its notes contain it. A link in the notes adds no text</td></tr><tr><td><code>attribute</code></td><td>the text to look for, with <code>attributeId</code> naming a custom attribute of kind <code>text</code>; a node matches when its value for that attribute contains it</td></tr></tbody></table></div>
+<p>The text of a <code>title</code>, <code>notes</code> or <code>attribute</code> condition is 1 to 100 characters (Unicode code points), and not blank once white space is trimmed. It's compared the way search compares: trimmed, ignoring case, with accents kept. A node with no value for the field doesn't match.</p>
+<p>A list has at most one condition per field, except <code>group</code> and <code>attribute</code>. Each group, and each attribute, is named at most once. A field, value, column or sort not in these tables is refused, with one exception: an <code>attribute</code> condition is removed on import when the file doesn't define that attribute, or defines it as something other than text. The list keeps its other conditions, a list left with none holds every node, and the import shows its general notice about data it does not recognize.</p>
+<h3 id="attributes"><code>attributes&#91;&#93;</code></h3>
+<p>The campaign's own fields on nodes, in the order the app shows them. A node keeps its values in <code>attributeValues</code>, keyed by the attribute's id, so renaming a field keeps the values.</p>
+<pre class="code" tabindex="0"><code>&quot;attributes&quot;: &#91;
+  &#123; &quot;id&quot;: &quot;health&quot;, &quot;name&quot;: &quot;Health&quot;, &quot;kind&quot;: &quot;currentOfMax&quot; &#125;,
+  &#123; &quot;id&quot;: &quot;strength&quot;, &quot;name&quot;: &quot;Strength&quot;, &quot;kind&quot;: &quot;number&quot;, &quot;min&quot;: 1, &quot;max&quot;: 20 &#125;,
+  &#123; &quot;id&quot;: &quot;standing&quot;, &quot;name&quot;: &quot;Standing&quot;, &quot;kind&quot;: &quot;choice&quot;, &quot;options&quot;: &#91;&quot;Honored&quot;, &quot;Friendly&quot;, &quot;Wary&quot;&#93; &#125;,
+  &#123; &quot;id&quot;: &quot;oath&quot;, &quot;name&quot;: &quot;Oath&quot;, &quot;kind&quot;: &quot;twoWay&quot;, &quot;options&quot;: &#91;&quot;Sworn&quot;, &quot;Unsworn&quot;&#93; &#125;,
+  &#123; &quot;id&quot;: &quot;known&quot;, &quot;name&quot;: &quot;Known as&quot;, &quot;kind&quot;: &quot;text&quot; &#125;
+&#93;</code></pre>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>id</code></td><td>id</td><td>yes</td><td></td></tr><tr><td><code>name</code></td><td>text</td><td>yes</td><td>not empty, no white space at either end, unique ignoring case (compared after Unicode NFC and lowercasing)</td></tr><tr><td><code>kind</code></td><td><code>number</code>, <code>currentOfMax</code>, <code>text</code>, <code>choice</code> or <code>twoWay</code></td><td>yes</td><td></td></tr><tr><td><code>min</code>, <code>max</code></td><td>integer</td><td>no</td><td><code>number</code> only; either or both; <code>min</code> at most <code>max</code></td></tr><tr><td><code>options</code></td><td>list of texts</td><td>for <code>choice</code> and <code>twoWay</code></td><td>not empty, no repeats; one or more for <code>choice</code>, exactly two for <code>twoWay</code>; no other kind has it</td></tr></tbody></table></div>
+<p>A node's value, by kind:</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Kind</th><th scope="col">Value</th><th scope="col">Example</th></tr></thead><tbody><tr><td><code>number</code></td><td>an integer, within <code>min</code> and <code>max</code> when given</td><td><code>&quot;strength&quot;: 9</code></td></tr><tr><td><code>currentOfMax</code></td><td><code>&#123; current, max &#125;</code>: integers, <code>max</code> at least 1, <code>current</code> from 0 to <code>max</code></td><td><code>&quot;health&quot;: &#123; &quot;current&quot;: 14, &quot;max&quot;: 18 &#125;</code></td></tr><tr><td><code>text</code></td><td>a non-empty text with no line break</td><td><code>&quot;known&quot;: &quot;the Quay’s Lantern&quot;</code></td></tr><tr><td><code>choice</code>, <code>twoWay</code></td><td>one of the options, exactly as written</td><td><code>&quot;standing&quot;: &quot;Friendly&quot;</code></td></tr></tbody></table></div>
+<p>Every integer fits a signed 32-bit integer (-2147483648 to 2147483647). An empty text is no value: leave the key out. Every key of <code>attributeValues</code> names an existing attribute. The app writes a node's values in the attributes' order.</p>
+<h3 id="notebook"><code>notebook</code></h3>
+<p>The Notes list shows notes and scenes in one order, the user's. <code>notebook</code> is that order: one key per entry, <code>note:&lt;id&gt;</code> or <code>scene:&lt;id&gt;</code>.</p>
+<pre class="code" tabindex="0"><code>&quot;notebook&quot;: &#91;&quot;scene:s1&quot;, &quot;note:o1&quot;, &quot;scene:s2&quot;&#93;</code></pre>
+<p>Every note and every scene appears exactly once, and nothing else does. When you add a note or a scene, add its key too.</p>
+<h3 id="scenes"><code>scenes&#91;&#93;</code></h3>
+<p>A scene is a log of spoken messages and events. A plain scene shows the messages only. A scene with <code>stageTracked</code> set to <code>true</code> also tracks who is on stage.</p>
+<pre class="code" tabindex="0"><code>&#123; &quot;id&quot;: &quot;s2&quot;, &quot;title&quot;: &quot;The cellar watch&quot;, &quot;stageTracked&quot;: true,
+  &quot;stage&quot;: &#91; &#123; &quot;nodeId&quot;: &quot;n5&quot;, &quot;since&quot;: 1790000260000, &quot;conditions&quot;: &#91;&quot;Soaked to the bone&quot;&#93; &#125; &#93; &#125;</code></pre>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>id</code></td><td>id</td><td>yes</td><td></td></tr><tr><td><code>title</code></td><td>text</td><td>yes</td><td>may be empty</td></tr><tr><td><code>stageTracked</code></td><td>boolean</td><td>yes</td><td></td></tr><tr><td><code>stage</code></td><td>list of <code>&#123; nodeId, since, conditions &#125;</code></td><td>yes</td><td>who is on stage now; kept for both kinds of scene</td></tr></tbody></table></div>
+<p><code>stage</code> is a stored copy of what the scene's log gives, and must equal it exactly. Replay the log (messages and events of the scene, sorted by <code>at</code>, then <code>seq</code>) from an empty stage:</p>
+<ul><li><code>enter</code> puts the node on stage, last in the list, with <code>since</code> set to the event's <code>at</code> and no conditions.</li>
+<li><code>leave</code> and <code>deleted</code> take it off; its conditions go with it.</li>
+<li><code>gain</code> adds a condition at the end of the node's list; <code>lose</code> removes it.</li></ul>
+<p>The result is the stage: nodes in the order they entered, each condition list in the order gained. In scene <code>s2</code>, <code>n4</code> enters and leaves, <code>n9</code> enters and is deleted, and <code>n5</code> enters, gains <code>Poisoned</code> and <code>Soaked to the bone</code>, then loses <code>Poisoned</code>, which leaves the stage above.</p>
+<p>A condition is a non-empty text. The app offers six, such as <code>Poisoned</code> and <code>Hidden</code>; any text is allowed.</p>
+<h3 id="messages"><code>messages&#91;&#93;</code></h3>
+<pre class="code" tabindex="0"><code>&#123; &quot;id&quot;: &quot;m3&quot;, &quot;sceneId&quot;: &quot;s1&quot;, &quot;at&quot;: 1790000195000, &quot;seq&quot;: 7,
+  &quot;speakerNodeIds&quot;: &#91;&quot;n1&quot;, &quot;n3&quot;&#93;, &quot;text&quot;: &quot;Then we watch the quay together.&quot;, &quot;editedAt&quot;: 1790000200000 &#125;</code></pre>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>id</code></td><td>id</td><td>yes</td><td>unique across all messages and events</td></tr><tr><td><code>sceneId</code></td><td>id</td><td>yes</td><td>an existing scene</td></tr><tr><td><code>at</code></td><td>timestamp</td><td>yes</td><td>when it was said</td></tr><tr><td><code>seq</code></td><td>integer, 0 or more</td><td>yes</td><td>the tie-break after <code>at</code>; unique within the scene, messages and events together. Give a new record the scene's largest <code>seq</code> plus one</td></tr><tr><td><code>speakerNodeIds</code></td><td>list of node ids</td><td>yes</td><td>at least one, no repeats</td></tr><tr><td><code>text</code></td><td>text</td><td>yes</td><td>may hold links</td></tr><tr><td><code>editedAt</code></td><td>timestamp</td><td>no</td><td>when the text was last edited</td></tr></tbody></table></div>
+<p>A speaker need not be an existing node: a scene keeps its history after a node is deleted. In the example, <code>n9</code> speaks in scene <code>s2</code> though there is no node <code>n9</code>. The position of a record in <code>messages&#91;&#93;</code> or <code>events&#91;&#93;</code> means nothing; <code>at</code> and <code>seq</code> order the log.</p>
+<h3 id="events"><code>events&#91;&#93;</code></h3>
+<p>Every event has <code>id</code>, <code>sceneId</code>, <code>at</code> and <code>seq</code>, as a message has, and a <code>kind</code> with its own fields:</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col"><code>kind</code></th><th scope="col">Fields</th><th scope="col">Meaning</th><th scope="col">Allowed when</th></tr></thead><tbody><tr><td><code>enter</code></td><td><code>nodeId</code></td><td>the node comes on stage</td><td>it is not on stage</td></tr><tr><td><code>leave</code></td><td><code>nodeId</code></td><td>the node goes</td><td>it is on stage</td></tr><tr><td><code>deleted</code></td><td><code>nodeId</code></td><td>the node was deleted; ends its place like a leave</td><td>it is on stage</td></tr><tr><td><code>gain</code></td><td><code>nodeId</code>, <code>condition</code></td><td>a condition is gained</td><td>on stage, and the condition is not held</td></tr><tr><td><code>lose</code></td><td><code>nodeId</code>, <code>condition</code></td><td>a condition is lost</td><td>on stage, and the condition is held</td></tr><tr><td><code>speaker</code></td><td><code>speakerNodeIds</code></td><td>the whole speaking set after a change; may be <code>&#91;&#93;</code>; no repeats</td><td>always</td></tr></tbody></table></div>
+<pre class="code" tabindex="0"><code>&#123; &quot;id&quot;: &quot;e13&quot;, &quot;sceneId&quot;: &quot;s2&quot;, &quot;at&quot;: 1790000260000, &quot;seq&quot;: 3, &quot;kind&quot;: &quot;gain&quot;, &quot;nodeId&quot;: &quot;n4&quot;, &quot;condition&quot;: &quot;Hidden&quot; &#125;</code></pre>
+<p>An event carries only the fields of its kind: a <code>speaker</code> event with a <code>nodeId</code> is refused. The &quot;allowed when&quot; column holds in every scene. In a scene with <code>stageTracked</code> <code>true</code>, every speaker of a message or of a <code>speaker</code> event must also be on stage at that point in the log.</p>
+<h2 id="links-in-text">Links in text</h2>
+<p>A link to a record is written inside text as a token: <code>&#91;&#91;&lt;kind&gt;:&lt;id&gt;&#93;&#93;</code>.</p>
+<pre class="code" tabindex="0"><code>The party met &#91;&#91;node:n1&#93;&#93; at the inn.
+It passed, as &#91;&#91;message:m10&#93;&#93; said. See &#91;&#91;scene:s1&#93;&#93;.</code></pre>
+<ul><li>The kind is one of <code>node</code>, <code>area</code>, <code>group</code>, <code>note</code>, <code>image</code>, <code>location</code>, <code>playlist</code>, <code>scene</code>, <code>message</code>, in lower case.</li>
+<li>The id uses the id alphabet; <code>&#93;&#93;</code> ends it.</li>
+<li><code>&#91;&#91;message:&lt;id&gt;&#93;&#93;</code> reaches a message or an event, since the two share one id space.</li>
+<li><code>&#91;&#91;playlist:__all__&#93;&#93;</code> and <code>&#91;&#91;playlist:__popular__&#93;&#93;</code> open All Music and Most Popular.</li>
+<li>Anything else is plain text: another case (<code>&#91;&#91;Node:a&#93;&#93;</code>), an unknown kind (<code>&#91;&#91;event:e1&#93;&#93;</code>), an empty id, a space anywhere inside, a missing colon, an unclosed token.</li>
+<li>Tokens are read left to right without overlap. In <code>&#91;&#91;&#91;node:a&#93;&#93;&#93;</code> the token starts at the second character.</li>
+<li>Links are not checked. A link to a record that does not exist stays in the text as written.</li></ul>
+<h2 id="encoding">Encoding</h2>
+<ul><li>UTF-8. A byte sequence that is not valid UTF-8 makes the whole file unreadable; it is refused, not repaired.</li>
+<li>A leading byte-order mark is read past. The app writes none.</li>
+<li>Whitespace and line ends between JSON values mean nothing. The app writes two-space indentation and one final newline.</li>
+<li>Text is stored exactly as typed. The app normalizes nothing.</li>
+<li>Positions (<code>x</code> and <code>y</code> in <code>positions</code>, and a background's <code>place</code>) are any JSON numbers. The app writes them in the shortest form that reads back to the same value.</li>
+<li><code>years</code> and <code>seq</code> are integers, and so are the value of a <code>number</code> attribute and both parts of a <code>currentOfMax</code> value. Icon and background fields that are fractions are decimals from 0 to 1 (<code>dimming</code> at most 0.8).</li>
+<li>A timestamp is an integer count of milliseconds since 1970-01-01 UTC, from 0 to 253402300799999 (the last millisecond of the year 9999). Example: <code>1772359200000</code> is 2026-03-01 10:00 UTC.</li></ul>
+<h2 id="rules-a-valid-document-follows">Rules a valid document follows</h2>
+<p>The import checks the shape of every value against the tables on this page. These rules check how records relate. A file that breaks one of them is refused, and the import checker names the rule and the records. A few breaks are repaired on import instead: unknown fields, custom attributes or values the app can't use, and list conditions on an attribute it can't use. A connection with the root area at either end is removed too. Refusals, the repairs the import makes and the order in which rules are reported are in <a href="format-import.html">Importing</a>.</p>
+<ul><li><strong>Shape</strong>: every value matches its table on this page: required fields present, no unknown fields in what you write, no <code>null</code>, values within their sets and ranges.</li>
+<li><strong>FR-1</strong>: ids are unique within each collection, and across messages and events together.</li>
+<li><strong>FR-2</strong>: the area <code>default</code> and the connection set <code>default</code> exist; no playlist has the id <code>__all__</code> or <code>__popular__</code>.</li>
+<li><strong>FR-3</strong>: every node, and every area except <code>default</code>, has an <code>enclosedBy</code> entry; every entry names an existing area or node; <code>default</code> has none.</li>
+<li><strong>FR-4</strong>: no container is inside itself, directly or through a chain.</li>
+<li><strong>FR-5</strong>: every <code>positions</code> key is one of that record's <code>enclosedBy</code> entries.</li>
+<li><strong>FR-6</strong>: a connection's ends exist, differ and are never <code>area:default</code>; one connection per pair of glyphs per set.</li>
+<li><strong>FR-7</strong>: within a set, arrows form no loop.</li>
+<li><strong>FR-8</strong>: group members, group parents, group folders and folder parents exist; group parents and folder parents form no loop.</li>
+<li><strong>FR-9</strong>: <code>nonbinarySpecific</code> only when <code>gender</code> is <code>nonbinary</code>.</li>
+<li><strong>FR-10</strong>: <code>inactiveSince</code> only when <code>inactive</code> is <code>true</code>.</li>
+<li><strong>FR-11</strong>: a <code>locationId</code> names an existing location.</li>
+<li><strong>FR-12</strong>: every song a node or a playlist names exists; a song appears at most once per node and once per playlist.</li>
+<li><strong>FR-13</strong>: every <code>containers&#91;&#93;</code> key names an existing area or node, and appears once.</li>
+<li><strong>FR-14</strong>: a list's <code>group</code> condition names an existing group, and its <code>attribute</code> condition an existing attribute of kind <code>text</code>; a list has one condition per field except <code>group</code> and <code>attribute</code>, and names a group or an attribute once; a text condition is not blank once trimmed.</li>
+<li><strong>FR-15</strong>: <code>notebook</code> names every note and every scene exactly once, and nothing else.</li>
+<li><strong>FR-16</strong>: every message's and event's <code>sceneId</code> names an existing scene.</li>
+<li><strong>FR-17</strong>: within a scene, no two records, messages and events together, share a <code>seq</code>.</li>
+<li><strong>FR-18</strong>: in log order, an <code>enter</code> only off stage; a <code>leave</code> or <code>deleted</code> only on stage; a <code>gain</code> only on stage and not held; a <code>lose</code> only on stage and held.</li>
+<li><strong>FR-19</strong>: in a scene with <code>stageTracked</code> <code>true</code>, every speaker of a message or a <code>speaker</code> event is on stage at that point.</li>
+<li><strong>FR-20</strong>: a scene's <code>stage</code> equals the replay of its log, in order, with each <code>since</code> and each condition list.</li>
+<li><strong>FR-21</strong>: attribute names are usable and unique; a <code>number</code>'s <code>min</code> is at most its <code>max</code>; every <code>attributeValues</code> key names an attribute and its value fits that attribute.</li></ul>
+<h2 id="versions">Versions</h2>
+<p>Always write version 10. When version 11 comes out, the app will import a version 10 file as well and convert it, with a report of what changed. A file of a newer version than the app reads is refused, with a message naming both versions (see <a href="format-import.html#newer-versions">Importing</a>).</p>
+<hr>
+<p>© 2026 Constellary LLC. This documentation is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The license covers these pages about the file format only, not the rest of this site and not the Constellary apps.</p>
+      </article>
+    </div>
+  </main>
+  <footer class="foot col">
+    <p class="brand"><img src="assets/constellary-round.svg" alt="" width="36" height="36"><span>Constellary</span></p>
+    <nav aria-label="Footer">
+      <ul>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="themes.html">Themes</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="download.html">Download</a></li>
+          <li><a href="lists.html">Lists</a></li>
+          <li><a href="checker.html">Import checker</a></li>
+          <li><a href="format.html" aria-current="page">File format</a></li>
+          <li><a href="storage.html">Where data is kept</a></li>
+          <li><a href="support.html">Support</a></li>
+          <li><a href="credits.html">Credits</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

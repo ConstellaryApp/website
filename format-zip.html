@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The zip export: Constellary’s file format</title>
+  <meta name="description" content="What a Constellary zip export holds, the image list, and what the import accepts, refuses and ignores.">
+  <meta name="theme-color" content="#fbfaf7">
+  <link rel="icon" href="assets/constellary.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js"></script>
+</head>
+<body class="page-format">
+  <a class="skip" href="#content">Skip to the content</a>
+  <header class="top col">
+    <a class="brand" href="index.html"><img src="assets/constellary-round.svg" alt="" width="36" height="36"><span>Constellary</span></a>
+    <nav class="top-nav" aria-label="Main">
+      <ul>
+          <li class="tab tab-features"><a href="index.html#features">Features</a></li>
+          <li class="tab tab-themes"><a href="themes.html">Themes</a></li>
+          <li class="tab tab-privacy"><a href="privacy.html">Privacy</a></li>
+          <li class="tab tab-download"><a href="download.html">Download</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="content">
+<div class="doc col">
+      <nav class="doc-nav" aria-label="File format">
+        <ul>
+          <li><a href="format.html">Overview</a></li>
+          <li><a href="format-document.html">The JSON document</a></li>
+          <li><a href="format-zip.html" aria-current="page">The zip export</a></li>
+          <li><a href="format-import.html">Importing</a></li>
+          <li><a href="format-checker.html">The import checker</a></li>
+          <li><a href="format-example.html">A worked example</a></li>
+          <li><a href="format-themes.html">Theme files</a></li>
+        </ul>
+      </nav>
+      <article class="doc-body">
+<h1 id="the-zip-export-data-and-images">The zip export: data and images</h1>
+<p>Constellary exports in two forms. The plain JSON export carries the document and no images. The zip export, &quot;data and images&quot;, carries the same document and the image library beside it. This page describes the zip: what is in it, what the import accepts, refuses and ignores, and what an import does to the app's images.</p>
+<p>The document itself is described in <a href="format-document.html">The JSON document</a>. Refusals and repairs of the document are in <a href="format-import.html">Importing</a>. To test a zip before the user imports it, run the <a href="format-checker.html">import checker</a> on it.</p>
+<h2 id="layout">Layout</h2>
+<pre class="code" tabindex="0"><code>&lt;name&gt;.zip
+  data.json                   the document: the plain JSON export, byte for byte
+  images/library.json         the image list, in display order
+  images/library/&lt;fileName&gt;   one file per entry of the list</code></pre>
+<ul><li><code>data.json</code> is exactly the text the plain export writes for the same document. Everything in <a href="format-document.html">The JSON document</a> applies to it.</li>
+<li><code>images/library.json</code> lists the images. Its shape belongs to the document's <code>version</code>; it has no version of its own.</li>
+<li>Each listed image is the entry <code>images/library/</code> followed by the list's <code>fileName</code>.</li>
+<li>The app's export writes exactly these entries and no folder entries: <code>data.json</code> and <code>images/library.json</code> compressed (deflate), each image stored uncompressed. It always writes <code>images/library.json</code>, as <code>&#91;&#93;</code> when there are no images.</li>
+<li>The suggested name is <code>constellary-export-&lt;YYYY-MM-DD&gt;.zip</code>, the UTC day. Any name works for import.</li>
+<li>The archive's entry names are matched exactly: <code>data.json</code> and <code>images/library.json</code>, in lower case, at the top of the archive and under <code>images/</code>.</li></ul>
+<h2 id="the-image-list">The image list</h2>
+<p><code>images/library.json</code> is a JSON array. Each entry is an object:</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Required</th><th scope="col">Value</th></tr></thead><tbody><tr><td><code>id</code></td><td>yes</td><td>The image's id: a non-empty string of A-Z, a-z, 0-9, <code>_</code> and <code>-</code>. Unique within the list. The document names an image by this id.</td></tr><tr><td><code>title</code></td><td>yes</td><td>Any text, the empty string included. The app shows an empty title as &quot;Untitled image&quot;.</td></tr><tr><td><code>fileName</code></td><td>yes</td><td>A bare file name: id-alphabet characters, one dot, and one of the extensions <code>png</code>, <code>jpg</code>, <code>jpeg</code>, <code>gif</code>, <code>webp</code> in any case. Never a Windows device name before the dot (<code>con</code>, <code>prn</code>, <code>aux</code>, <code>nul</code>, <code>com1</code> to <code>com9</code>, <code>lpt1</code> to <code>lpt9</code>, in any case). Unique within the list without regard to case.</td></tr><tr><td><code>inImages</code></td><td>no</td><td><code>false</code> for a picture kept out of the Images list. Absent means it shows there. Writers write it only when it is <code>false</code>.</td></tr><tr><td><code>createdAt</code></td><td>no</td><td>Milliseconds since 1970-01-01T00:00:00Z, an integer from 0 to 253402300799999 (9999-12-31T23:59:59.999Z).</td></tr><tr><td><code>updatedAt</code></td><td>no</td><td>The same as <code>createdAt</code>.</td></tr></tbody></table></div>
+<p>No other field is allowed. The array's order is the display order; there is no <code>order</code> field.</p>
+<pre class="code" tabindex="0"><code>&#91;
+  &#123;
+    &quot;id&quot;: &quot;harbor&quot;,
+    &quot;title&quot;: &quot;Harbor map&quot;,
+    &quot;fileName&quot;: &quot;harbor.png&quot;
+  &#125;,
+  &#123;
+    &quot;id&quot;: &quot;innkeeper&quot;,
+    &quot;title&quot;: &quot;Innkeeper&quot;,
+    &quot;fileName&quot;: &quot;innkeeper.webp&quot;,
+    &quot;inImages&quot;: false
+  &#125;
+&#93;</code></pre>
+<h3 id="pictures-kept-out-of-images">Pictures kept out of Images</h3>
+<p>An entry with <code>inImages: false</code> is a picture the campaign uses as an icon or a background without showing it in the Images list. It travels in the zip like any other entry: it needs its file under <code>images/library/</code>, and it follows every rule above.</p>
+<p>When the app starts, it removes an entry with <code>inImages: false</code> that no node's or area's icon and no screen's background names, together with its file, with no notice. Do not add a kept-out picture that nothing uses: it will not stay.</p>
+<h3 id="how-the-app-writes-the-list">How the app writes the list</h3>
+<p>The app writes one canonical form: the fields in the order of the table above, the optional ones only when present, <code>inImages</code> only when <code>false</code>, two-space indentation and one trailing newline. A zip import stores the list in that form, so <code>inImages: true</code> is read and not kept (it means the same as absent), and key order and spacing are not kept either.</p>
+<h3 id="unknown-fields">Unknown fields</h3>
+<p>A field that is not in the table above is removed from the entry before the entry is checked. The import says so in one line of its report, the same line as for anything else in the file it does not recognize: &quot;The file held data this app does not recognize; it will not be kept.&quot; The line appears once, whether the unknown data was in the list, in the archive's other entries or in the document.</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Before</th><th scope="col">After the import</th></tr></thead><tbody><tr><td><code>&#123; &quot;order&quot;: 0, &quot;id&quot;: &quot;harbor&quot;, &quot;path&quot;: &quot;images/harbor.png&quot;, &quot;title&quot;: &quot;Harbor map&quot;, &quot;fileName&quot;: &quot;harbor.png&quot;, &quot;createdAt&quot;: 1761350400000 &#125;</code></td><td><code>&#123; &quot;id&quot;: &quot;harbor&quot;, &quot;title&quot;: &quot;Harbor map&quot;, &quot;fileName&quot;: &quot;harbor.png&quot;, &quot;createdAt&quot;: 1761350400000 &#125;</code></td></tr><tr><td><code>&#123; &quot;id&quot;: &quot;lantern&quot;, &quot;title&quot;: &quot;Lantern&quot;, &quot;fileName&quot;: &quot;lantern.webp&quot;, &quot;rating&quot;: 5 &#125;</code></td><td><code>&#123; &quot;id&quot;: &quot;lantern&quot;, &quot;title&quot;: &quot;Lantern&quot;, &quot;fileName&quot;: &quot;lantern.webp&quot; &#125;</code></td></tr></tbody></table></div>
+<h3 id="lists-that-are-refused">Lists that are refused</h3>
+<p>After the unknown fields are removed, a list that does not match the table, or repeats an id or a file name, refuses the whole import. The refusal names the image by its id, or by its position when it has no id.</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">The list</th><th scope="col">Rule</th></tr></thead><tbody><tr><td>Not an array (an object such as <code>&#123; &quot;images&quot;: &#91;&#93; &#125;</code>)</td><td><code>not-a-list</code></td></tr><tr><td>An entry that is not an object</td><td><code>shape</code></td></tr><tr><td><code>title</code> missing, or not text</td><td><code>shape</code></td></tr><tr><td><code>id</code> outside the alphabet, such as <code>&quot;har bor&quot;</code></td><td><code>shape</code></td></tr><tr><td><code>inImages</code> not a boolean, such as <code>&quot;no&quot;</code></td><td><code>shape</code></td></tr><tr><td><code>createdAt</code> or <code>updatedAt</code> with a fraction, or past 9999</td><td><code>shape</code></td></tr><tr><td><code>fileName</code> with a folder, an SVG extension or a device name</td><td><code>shape</code></td></tr><tr><td>The same <code>id</code> twice</td><td><code>duplicate-id</code></td></tr><tr><td>The same <code>fileName</code> twice, compared without regard to case (<code>map.png</code>, <code>MAP.PNG</code>)</td><td><code>duplicate-file</code></td></tr></tbody></table></div>
+<p>In a zip, some of these are met earlier, by the archive's own check of the list (below), and are refused there under that check's rule: a list that is not an array, or an entry without a text <code>fileName</code>, is <code>bad-library</code>; a bad <code>fileName</code> is <code>bad-file-name</code> or <code>reserved-name</code>; a repeated <code>fileName</code> is <code>duplicate-entry</code>, naming the repeated name.</p>
+<h2 id="image-types">Image types</h2>
+<p>A listed file name must end in <code>.png</code>, <code>.jpg</code>, <code>.jpeg</code>, <code>.gif</code> or <code>.webp</code>, in any case. Any other extension, SVG and HEIC included, is refused.</p>
+<p>When the app adds an image itself (Add images, or a new file chosen for an icon or a background), the file's first bytes must be its extension's own signature:</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Extension</th><th scope="col">The file starts with</th></tr></thead><tbody><tr><td><code>png</code></td><td><code>89 50 4E 47 0D 0A 1A 0A</code></td></tr><tr><td><code>jpg</code>, <code>jpeg</code></td><td><code>FF D8 FF</code></td></tr><tr><td><code>gif</code></td><td><code>GIF87a</code> or <code>GIF89a</code> (<code>47 49 46 38 37 61</code> or <code>47 49 46 38 39 61</code>)</td></tr><tr><td><code>webp</code></td><td><code>RIFF</code> (<code>52 49 46 46</code>), four size bytes, then <code>WEBP</code> (<code>57 45 42 50</code>) at byte 8</td></tr></tbody></table></div>
+<p>A PNG named <code>.jpg</code> is not accepted; neither is <code>GIF88a</code>, nor a <code>RIFF</code> file holding <code>WAVE</code>.</p>
+<p>The zip import does not check the bytes: it trusts the export. When you put an image in a zip, still give it the bytes its extension says, as the app would require when adding it.</p>
+<h2 id="how-the-document-uses-images">How the document uses images</h2>
+<p>The document never holds image bytes, file names or titles. It names a picture by its <code>id</code> in the image list, in three places:</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Where</th><th scope="col">Field</th><th scope="col">What it holds</th></tr></thead><tbody><tr><td>A node or an area</td><td><code>icon</code></td><td><code>&#123; &quot;imageId&quot;, &quot;x&quot;, &quot;y&quot;, &quot;size&quot; &#125;</code>: the picture's id; the center of the square window on it, <code>x</code> and <code>y</code> as fractions from 0 to 1 of its width and height; the window's side, <code>size</code>, more than 0 and at most 1, as a fraction of the shorter side.</td></tr><tr><td>A screen's entry in <code>containers</code></td><td><code>background</code></td><td><code>&#123; &quot;imageId&quot;, &quot;x&quot;, &quot;y&quot;, &quot;dimming&quot;, &quot;moves&quot;?, &quot;place&quot;? &#125;</code>: the picture's id; the point kept in view, <code>x</code> and <code>y</code> as fractions; <code>dimming</code> from 0 to 0.8, always written; <code>moves: true</code>, written only when true, when the picture moves with the nodes; <code>place</code>, <code>&#123; &quot;x&quot;, &quot;y&quot;, &quot;width&quot; &#125;</code> in world units with <code>width</code> above 0, its place once it has moved with the nodes.</td></tr><tr><td>Text, such as a node's notes</td><td><code>&#91;&#91;image:&lt;id&gt;&#93;&#93;</code></td><td>A link to the picture, opening it in Images.</td></tr></tbody></table></div>
+<pre class="code" tabindex="0"><code>&quot;icon&quot;: &#123; &quot;imageId&quot;: &quot;innkeeper&quot;, &quot;x&quot;: 0.5, &quot;y&quot;: 0.375, &quot;size&quot;: 0.6 &#125;</code></pre>
+<pre class="code" tabindex="0"><code>&#123; &quot;key&quot;: &quot;area:harbor&quot;, &quot;background&quot;: &#123; &quot;imageId&quot;: &quot;harbor-map&quot;, &quot;x&quot;: 0.5, &quot;y&quot;: 0.625, &quot;dimming&quot;: 0.4, &quot;moves&quot;: true, &quot;place&quot;: &#123; &quot;x&quot;: -120, &quot;y&quot;: -110, &quot;width&quot;: 880 &#125; &#125; &#125;</code></pre>
+<p>An <code>imageId</code> or an <code>&#91;&#91;image:…&#93;&#93;</code> link may name a picture the library does not hold. The document is still valid: the screens show their usual look with a mark where a picture is missing. This is what a plain JSON export carries to another computer.</p>
+<p>To add a picture, add an entry to <code>images/library.json</code>, put the file at <code>images/library/&lt;fileName&gt;</code>, and use the entry's <code>id</code>, never the file name, in the document.</p>
+<h2 id="the-archives-rules">The archive's rules</h2>
+<p>The import checks the archive before it writes anything, in this order. The first rule broken refuses the import, and the import names it with the entry it concerns.</p>
+<ol><li><strong>The entry count.</strong> More than 20,000 entries in the archive, every entry counted, ignored ones included: <code>too-many-entries</code>.</li>
+<li><strong>Each entry, in the archive's order:</strong>
+<ol><li>an absolute path, starting with <code>/</code> or <code>\</code>, or with a drive letter such as <code>C:</code>: <code>absolute-path</code>;</li>
+<li>a <code>..</code> segment, with either separator: <code>parent-segment</code>;</li>
+<li>a symbolic link: <code>symlink</code>;</li>
+<li>encryption: <code>encrypted</code>;</li>
+<li>the same path as an earlier entry, with <code>\</code> read as <code>/</code> and without regard to case (<code>images/library/a1.png</code> and <code>images/library/A1.PNG</code>, or <code>images\library\a1.png</code>): <code>duplicate-entry</code>, naming the later entry.</li></ol></li>
+<li><strong><code>data.json</code> present.</strong> An archive without it is not an export: <code>not-an-export</code>.</li>
+<li><strong>The image list,</strong> when there is one, read and checked:
+<ol><li>read within the size cap (below) and decoded as strict UTF-8; a leading U+FEFF is ignored;</li>
+<li>a JSON array whose entries each hold a text <code>fileName</code>, else <code>bad-library</code>;</li>
+<li>each <code>fileName</code> bare, with an accepted extension: else <code>bad-file-name</code> (a name with a space such as <code>c 3.png</code>, a name in a subfolder such as <code>sub/c3.png</code>, a name with no extension, an <code>.svg</code>); a device name such as <code>con.png</code> or <code>LPT1.jpg</code>: <code>reserved-name</code>;</li>
+<li>no <code>fileName</code> twice, without regard to case: <code>duplicate-entry</code>, naming the listed name;</li>
+<li>each listed file present as <code>images/library/&lt;fileName&gt;</code>, matched without regard to case: else <code>missing-image</code>, naming the listed name.</li></ol></li>
+<li><strong><code>data.json</code></strong> read within the size cap and decoded as strict UTF-8.</li>
+<li><strong>The listed images,</strong> in list order, within the size cap.</li></ol>
+<p>Each entry that is read is checked against the CRC-32 its central-directory entry declares, as it is read. The size cap is 2 GiB (2,147,483,648 bytes) of decompressed bytes over everything read, counted as the bytes come out, never taken from the headers.</p>
+<p>After the archive passes, the document goes through the import's own checks and repairs (<a href="format-import.html">Importing</a>). The check of the image list against its table (the section above) comes after them, and both come before the confirmation.</p>
+<h3 id="outcomes">Outcomes</h3>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Outcome</th><th scope="col">When</th></tr></thead><tbody><tr><td>Refused, with the rule and the entry</td><td><code>absolute-path</code>, <code>parent-segment</code>, <code>symlink</code>, <code>encrypted</code>, <code>duplicate-entry</code>, <code>bad-library</code>, <code>bad-file-name</code>, <code>reserved-name</code>, <code>missing-image</code>, and <code>too-large</code> (the cap passed while reading the named entry).</td></tr><tr><td>Refused, with the rule only</td><td><code>not-an-export</code>, <code>too-many-entries</code>.</td></tr><tr><td>Unreadable, naming the entry</td><td><code>data.json</code> or <code>images/library.json</code> that is not valid UTF-8; an entry whose bytes do not match its declared CRC-32, or that cannot be inflated.</td></tr><tr><td>Unreadable, naming nothing</td><td>An archive that cannot be read as a zip at all, such as one whose comment holds the signature of the end record.</td></tr></tbody></table></div>
+<p>The app shows a refusal as &quot;<em>name</em> was refused: the entry <em>entry</em> breaks the rule <em>rule</em>.&quot;, or &quot;<em>name</em> was refused: it breaks the rule <em>rule</em>.&quot; for the two rules with no entry. A refusal, and an unreadable archive, leave the app's saved data as it was and nothing of the archive behind.</p>
+<h3 id="entries-the-import-ignores">Entries the import ignores</h3>
+<p>These are not refused. They are not extracted, and they add the one &quot;does not recognize&quot; line to the report:</p>
+<ul><li>an entry that is not <code>data.json</code>, <code>images/library.json</code> or a listed image, such as <code>readme.txt</code>;</li>
+<li>a file under <code>images/library/</code> that the list does not name;</li>
+<li>every file under <code>images/library/</code> when the archive has no <code>images/library.json</code>;</li>
+<li>a folder entry anywhere else than <code>images/</code>, <code>images/library/</code> or a folder under <code>images/library/</code>.</li></ul>
+<p>Those three kinds of folder entry are ignored silently, with no report line.</p>
+<h2 id="what-an-import-does-to-the-image-library">What an import does to the image library</h2>
+<p>Every import shows a confirmation that says what happens to the images. The import replaces the document in every case; the images depend on the form and on where the import starts:</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Import</th><th scope="col">Images</th></tr></thead><tbody><tr><td>A <code>.zip</code>, from anywhere</td><td>Replaced by the ones in the zip: its list, in its order, with its files. A zip without <code>images/library.json</code> leaves the library empty.</td></tr><tr><td>A plain <code>.json</code>, the ordinary import from the File menu</td><td>Left as they are.</td></tr><tr><td>A plain <code>.json</code>, from the first-launch or recovery screen</td><td>Discarded with the rest of the stored data.</td></tr></tbody></table></div>
+<p>For a plain file, the confirmation adds that a data-only file keeps the icons and backgrounds as names, marked where a picture is missing, until the pictures are on this computer.</p>
+<p>A zip is staged beside the live data and made live in one step, the document and the images together. A cancel or a refusal removes the staged copy and changes nothing.</p>
+<p>The app refuses to export a zip while its image list cannot be read; the plain export still works.</p>
+<h2 id="checking-a-zip">Checking a zip</h2>
+<p>The <a href="format-checker.html">import checker</a> takes a <code>.zip</code> as the app's import does, through the same staging code:</p>
+<ul><li>A refused archive is exit 1, with the rule and, under <code>entry</code>, the archive member or the listed name it concerns.</li>
+<li>Ignored entries and unknown fields in the image list are a repair, so the check exits 1 even though the app would import the zip. They have no place of their own in the file: they are one repair with no place, or part of the document's unknown-data repair when the document has unknown fields too.</li>
+<li>With <code>--against</code>, images are compared by a SHA-256 of their bytes; a <code>.zip</code> brings its own images, a plain <code>.json</code> keeps the base's.</li></ul>
+<hr>
+<p>© 2026 Constellary LLC. This documentation is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The license covers these pages about the file format only, not the rest of this site and not the Constellary apps.</p>
+      </article>
+    </div>
+  </main>
+  <footer class="foot col">
+    <p class="brand"><img src="assets/constellary-round.svg" alt="" width="36" height="36"><span>Constellary</span></p>
+    <nav aria-label="Footer">
+      <ul>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="themes.html">Themes</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="download.html">Download</a></li>
+          <li><a href="lists.html">Lists</a></li>
+          <li><a href="checker.html">Import checker</a></li>
+          <li><a href="format.html" aria-current="page">File format</a></li>
+          <li><a href="storage.html">Where data is kept</a></li>
+          <li><a href="support.html">Support</a></li>
+          <li><a href="credits.html">Credits</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

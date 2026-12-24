@@ -1,0 +1,28 @@
+# Constellary
+
+> Constellary maps the characters, places and factions of your tabletop campaign, and how they connect. Free for Windows.
+
+This file is made from the website itself when it is built, and says nothing the website doesn’t. The whole text of every page is in llms-full.txt.
+
+## Pages
+
+- [Constellary: map your campaign](index.html): Constellary maps the characters, places and factions of your tabletop campaign, and how they connect. Free for Windows.
+- [Themes for Constellary](themes.html): A theme changes the words Constellary shows. Download the built-in Tabletop RPG theme or the neutral template, and write your own.
+- [Privacy policy: Constellary](privacy.html): This policy covers Constellary 0.1.0 for Windows and this website.
+- [Download Constellary](download.html): Constellary 0.1.0 for Windows, free. How to get past the Windows warning, what the app will cost later, and what happens if development ends.
+- [Lists: Constellary](lists.html): A list in Constellary collects the characters that match its conditions, such as every general of one faction, keeps up as you edit, and copies them out as links.
+- [The import checker: Constellary](checker.html): Constellary for Windows comes with a command-line checker that tells your own AI, before you import, whether a campaign file it wrote is right.
+- [Constellary’s file format](format.html): The files Constellary reads and writes, described for anyone, or any AI, that makes or changes them outside the app.
+- [The JSON document: Constellary’s file format](format-document.html): Every record and field of a Constellary campaign file, format version 10, and the rules a valid file follows.
+- [The zip export: Constellary’s file format](format-zip.html): What a Constellary zip export holds, the image list, and what the import accepts, refuses and ignores.
+- [Importing: Constellary’s file format](format-import.html): What Constellary’s import does with a campaign file: its steps, what it refuses, what it repairs and what it replaces.
+- [Running the import checker: Constellary’s file format](format-checker.html): How to run Constellary’s command-line import checker from a program, an AI agent or a prompt, and how to read its answer.
+- [A worked example: Constellary’s file format](format-example.html): Adding three people to a Constellary campaign file, from the export to a file ready to import.
+- [Theme files: Constellary’s file format](format-themes.html): The guide for theme authors: what a Constellary theme file holds, and what the app refuses and ignores.
+- [Where Constellary keeps your data](storage.html): The files and folders Constellary for Windows writes on your computer, and what each one holds.
+- [Support: Constellary](support.html): We don’t offer support for Constellary. How to report a bug or ask for a feature, and why your exports are your backup.
+- [Credits: Constellary](credits.html): Credits for the Constellary site and the app's sample campaign.
+
+## Optional
+
+- [The whole site as text](llms-full.txt): every page’s words in one file, with the pictures described.

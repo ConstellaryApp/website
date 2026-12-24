@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A worked example: Constellary’s file format</title>
+  <meta name="description" content="Adding three people to a Constellary campaign file, from the export to a file ready to import.">
+  <meta name="theme-color" content="#fbfaf7">
+  <link rel="icon" href="assets/constellary.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js"></script>
+</head>
+<body class="page-format">
+  <a class="skip" href="#content">Skip to the content</a>
+  <header class="top col">
+    <a class="brand" href="index.html"><img src="assets/constellary-round.svg" alt="" width="36" height="36"><span>Constellary</span></a>
+    <nav class="top-nav" aria-label="Main">
+      <ul>
+          <li class="tab tab-features"><a href="index.html#features">Features</a></li>
+          <li class="tab tab-themes"><a href="themes.html">Themes</a></li>
+          <li class="tab tab-privacy"><a href="privacy.html">Privacy</a></li>
+          <li class="tab tab-download"><a href="download.html">Download</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="content">
+<div class="doc col">
+      <nav class="doc-nav" aria-label="File format">
+        <ul>
+          <li><a href="format.html">Overview</a></li>
+          <li><a href="format-document.html">The JSON document</a></li>
+          <li><a href="format-zip.html">The zip export</a></li>
+          <li><a href="format-import.html">Importing</a></li>
+          <li><a href="format-checker.html">The import checker</a></li>
+          <li><a href="format-example.html" aria-current="page">A worked example</a></li>
+          <li><a href="format-themes.html">Theme files</a></li>
+        </ul>
+      </nav>
+      <article class="doc-body">
+<h1 id="a-worked-example-adding-people-to-a-campaign">A worked example: adding people to a campaign</h1>
+<p>A user asks you: &quot;Add three new recruits to the Town Watch in the harbor. They answer to the captain. They don't have names yet.&quot; This page follows the job from the export to a file the user can import. It uses the <a href="format-checker.html">import checker</a> at each step. The records' fields are on <a href="format-document.html">The JSON document</a>.</p>
+<p><code>check.cjs</code> below stands for the checker's command line, as <a href="format-checker.html#running-it">The import checker</a> shows for your shell or program.</p>
+<h2 id="1-get-an-export-and-check-it-first">1. Get an export, and check it first</h2>
+<p>Ask the user to save any unsaved edit and export the campaign as data only (a <code>.json</code>): no pictures change, so you don't need the zip. Say where to save it.</p>
+<p>Check the export before you change anything, against what is saved:</p>
+<pre class="code" tabindex="0"><code>&gt; check.cjs campaign.json --against live --expect no-removals</code></pre>
+<p>Exit 0 with no differences means the export holds the same records as the saved campaign, and you start from a good file. The comparison doesn't show a change of order. If the comparison shows differences, the user changed something after exporting: ask for a fresh export.</p>
+<h2 id="2-read-what-is-there">2. Read what is there</h2>
+<p>In the file, find:</p>
+<ul><li>the group: <code>groups&#91;&#93;</code> holds <code>&#123; &quot;id&quot;: &quot;g1&quot;, &quot;name&quot;: &quot;Town Watch&quot;, … , &quot;members&quot;: &#91;&quot;n3&quot;&#93; &#125;</code>;</li>
+<li>the captain: node <code>n3</code>, with <code>&quot;enclosedBy&quot;: &#91;&quot;area:harbor&quot;&#93;</code>;</li>
+<li>the harbor: area <code>harbor</code>, the screen the recruits go on.</li></ul>
+<p>Match records by what the user said, and read the ids from the file. Never guess an id.</p>
+<h2 id="3-get-fresh-ids">3. Get fresh ids</h2>
+<pre class="code" tabindex="0"><code>&gt; check.cjs new-ids 3 --against live
+Qm4rT8wa
+Lp2vX9ke
+Zt6nB3uc</code></pre>
+<p>Your ids will differ: they are drawn at random. With <code>--against live</code>, none of them is already used in the saved campaign.</p>
+<h2 id="4-make-the-changes">4. Make the changes</h2>
+<p>Add three nodes to <code>nodes&#91;&#93;</code>. A node has no optional parts you must fill, but every required field must be there:</p>
+<pre class="code" tabindex="0"><code>&#123;
+  &quot;id&quot;: &quot;Qm4rT8wa&quot;,
+  &quot;title&quot;: &quot;&quot;,
+  &quot;notes&quot;: &quot;Joined the watch after the storm. Reports to &#91;&#91;node:n3&#93;&#93;.&quot;,
+  &quot;gender&quot;: &quot;unknown&quot;,
+  &quot;nameStatus&quot;: &quot;needed&quot;,
+  &quot;inactive&quot;: false,
+  &quot;dispositions&quot;: &#91;&#93;,
+  &quot;attributeValues&quot;: &#123;&#125;,
+  &quot;songLinks&quot;: &#91;&#93;,
+  &quot;enclosedBy&quot;: &#91;&quot;area:harbor&quot;&#93;,
+  &quot;positions&quot;: &#123;&#125;
+&#125;</code></pre>
+<ul><li><code>&quot;title&quot;: &quot;&quot;</code> with <code>&quot;nameStatus&quot;: &quot;needed&quot;</code>: no name yet, and the app shows the node as one that needs a name.</li>
+<li><code>&#91;&#91;node:n3&#93;&#93;</code> in the notes is a link to the captain.</li>
+<li><code>&quot;positions&quot;: &#123;&#125;</code>: the harbor screen lays the new nodes out itself. If that screen uses manual layout, the user can place them.</li></ul>
+<p>Then, keeping every other field as it is:</p>
+<ul><li>add the three ids to the end of the Town Watch's <code>members</code>;</li>
+<li>add three arrows to the <code>default</code> connection set, from the captain to each recruit:
+<pre class="code" tabindex="0"><code>&#123; &quot;kind&quot;: &quot;arrow&quot;, &quot;from&quot;: &quot;node:n3&quot;, &quot;to&quot;: &quot;node:Qm4rT8wa&quot; &#125;</code></pre></li></ul>
+<p>Change nothing else. Leave the key order, the other records and the whitespace as you found them: the comparison ignores layout, but a person reviewing your file will not.</p>
+<h2 id="5-check-saying-what-the-change-may-do">5. Check, saying what the change may do</h2>
+<pre class="code" tabindex="0"><code>&gt; check.cjs campaign.json --against live --expect additions-only
+campaign.json: passes; the app would import it as it is.
+
+Compared against what is saved in &lt;data folder&gt;, not what is open in the app.
+
+--- saved
++++ campaign.json
++ nodes/Qm4rT8wa
++ nodes/Lp2vX9ke
++ nodes/Zt6nB3uc
+@@ connectionSets/default &quot;Default&quot; @@
+…
+@@ groups/g1 &quot;Town Watch&quot; @@
+- members: &#91;&quot;n3&quot;&#93;
++ members: &#91;&quot;n3&quot;,&quot;Qm4rT8wa&quot;,&quot;Lp2vX9ke&quot;,&quot;Zt6nB3uc&quot;&#93;
+
+comparison: 3 added, 0 removed, 2 changed.
+expect additions-only: holds.</code></pre>
+<p>Exit 0. Three records were added, and the two changed records only gained entries in a list, so the expectation holds. It would hold too if another record's list had gained an entry, so read the changed records and make sure each is one you meant. A record shows its title or name beside its id; the new nodes have no title, so they show their ids alone. The connection set's lines are left out here; yours will show your ids.</p>
+<p>If the checker says otherwise:</p>
+<ul><li><strong>Exit 1, refused.</strong> Each broken rule is named with the records and, for a shape failure, the JSON pointer of the field. Fix that place and check again. <a href="format-import.html">Importing</a> explains each rule.</li>
+<li><strong>Exit 1, needs repairs.</strong> The import would change your file. Something in it is wrong even though it would load: read each repair's places and fix them, so the file needs none.</li>
+<li><strong>Exit 2, the expectation breaks.</strong> You changed or removed something you didn't mean to. The <code>breaks</code> list names each record. Put it back. If the user asked for the change, name the record with <code>--allow-changed</code>, which allows a change to every record with that id, in any collection. That doesn't allow a removal: if the user asked for one, check again without <code>--expect</code>, and read the removed records in the comparison.</li>
+<li><strong>Exit 3.</strong> The check could not run: read the one sentence it prints.</li></ul>
+<h2 id="6-hand-the-file-back">6. Hand the file back</h2>
+<p>Tell the user what you changed: three nodes added on the harbor screen, members of the Town Watch, each under the captain. Then ask them to import the file in the app. The import asks first, and replaces the whole campaign with your file, so the user should not edit the campaign between their export and the import. If they did, ask for a fresh export and start over. Don't count on the check to catch it: an edit they saved since shows as a change of yours, but a record they deleted since shows as one you add, and passes.</p>
+<hr>
+<p>© 2026 Constellary LLC. This documentation is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The license covers these pages about the file format only, not the rest of this site and not the Constellary apps.</p>
+      </article>
+    </div>
+  </main>
+  <footer class="foot col">
+    <p class="brand"><img src="assets/constellary-round.svg" alt="" width="36" height="36"><span>Constellary</span></p>
+    <nav aria-label="Footer">
+      <ul>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="themes.html">Themes</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="download.html">Download</a></li>
+          <li><a href="lists.html">Lists</a></li>
+          <li><a href="checker.html">Import checker</a></li>
+          <li><a href="format.html" aria-current="page">File format</a></li>
+          <li><a href="storage.html">Where data is kept</a></li>
+          <li><a href="support.html">Support</a></li>
+          <li><a href="credits.html">Credits</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

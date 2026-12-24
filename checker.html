@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The import checker: Constellary</title>
+  <meta name="description" content="Constellary for Windows comes with a command-line checker that tells your own AI, before you import, whether a campaign file it wrote is right.">
+  <meta name="theme-color" content="#fbfaf7">
+  <link rel="icon" href="assets/constellary.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js"></script>
+</head>
+<body class="page-checker">
+  <a class="skip" href="#content">Skip to the content</a>
+  <header class="top col">
+    <a class="brand" href="index.html"><img src="assets/constellary-round.svg" alt="" width="36" height="36"><span>Constellary</span></a>
+    <nav class="top-nav" aria-label="Main">
+      <ul>
+          <li class="tab tab-features"><a href="index.html#features">Features</a></li>
+          <li class="tab tab-themes"><a href="themes.html">Themes</a></li>
+          <li class="tab tab-privacy"><a href="privacy.html">Privacy</a></li>
+          <li class="tab tab-download"><a href="download.html">Download</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="content">
+<div class="spread">
+        <section class="page page-terms" aria-labelledby="page-title">
+          <h1 id="page-title">The import checker</h1>
+          <p class="lede">Constellary for Windows comes with a command-line checker. It reads a campaign file the way the app’s import would, and tells you whether the file would import as it is, before you import it.</p>
+          <p class="statement-small">A compiler and a test suite tell a coding AI when its work is done. The checker does the same for your campaign: ask your own AI to write part of it, and the checker says when the file is right.</p>
+        </section>
+        <section class="page page-terms" aria-labelledby="checks-title">
+          <h2 id="checks-title">What “done” means</h2>
+          <dl class="index">
+            <div><dt>It imports, with nothing to fix.</dt><dd>The checker runs the app’s own import code, so the two always agree. It names every rule a file breaks, not only the first, with the app’s own sentence, the records and where in the file the problem is. A file the import would have to repair fails too.</dd></div>
+            <div><dt>It changes only what you asked for.</dt><dd>Compared with your saved campaign, the file shows what it adds, removes and changes, record by record and matched by id, so a new key order or indentation shows no change. You can also require that nothing is removed, or that the file only adds.</dd></div>
+            <div><dt>It touches nothing.</dt><dd>The checker never imports and never writes in the app’s data folder, and it’s designed to work offline.</dd></div>
+          </dl>
+        </section>
+      </div>
+      <div class="spread">
+        <section class="page page-terms" aria-labelledby="army-title">
+          <h2 id="army-title">An army, written ahead</h2>
+          <p>Your players might stop any soldier in the war camp. Have every one of them ready.</p>
+          <ol class="points steps">
+            <li><strong>Export your campaign</strong> and give the file to your AI.</li>
+            <li><strong>It writes the army in:</strong> each unit a <span class="tw"><span class="tw-rpg">faction</span><span class="tw-neutral">group</span><span class="tw-crew tw-fallback">group</span></span>, each soldier a <span class="tw"><span class="tw-rpg">character</span><span class="tw-neutral">node</span><span class="tw-crew">crew member</span></span> with a backstory in their notes, and arrows for who answers to whom. <code>new-ids</code> gives it fresh ids, up to a thousand at a time.</li>
+            <li><strong>It checks the file</strong> against your saved campaign with <code>--expect no-removals</code>, so no record you already have goes missing, and fixes it until the checker passes.</li>
+            <li><strong>You import it.</strong> Whoever the players meet already exists, with a name and a past.</li>
+          </ol>
+        </section>
+        <section class="page page-terms" aria-labelledby="one-title">
+          <h2 id="one-title">One soldier, on demand</h2>
+          <p>Or set up the units and who reports to whom, and add people only as the players meet them.</p>
+          <ol class="points steps">
+            <li><strong>Scaffold the army:</strong> the units as <span class="tw"><span class="tw-rpg">factions</span><span class="tw-neutral">groups</span><span class="tw-crew tw-fallback">groups</span></span> and their officers, with the reporting lines between them.</li>
+            <li><strong>When the players stop someone,</strong> ask your AI for that one person. It takes a fresh id with <code>new-ids</code>, writes them into your exported campaign and joins them to their unit.</li>
+            <li><strong>It checks with <code>--expect additions-only</code>.</strong> The comparison shows one <span class="tw"><span class="tw-rpg">character</span><span class="tw-neutral">node</span><span class="tw-crew">crew member</span></span> added and the unit gaining a member, and the check fails if a record was removed or rewritten. Another group that gained a member still passes, so read the comparison for additions you didn’t ask for. <code>--allow-changed</code> lets a record you name by its id be rewritten too, such as the sergeant whose notes now mention the newcomer.</li>
+            <li><strong>You import it,</strong> and the new soldier fits the army they joined.</li>
+          </ol>
+        </section>
+      </div>
+      <div class="spread">
+        <section class="page page-terms page-example" aria-labelledby="run-title">
+          <h2 id="run-title">A run, adding one soldier</h2>
+          <pre class="code code-run" tabindex="0" aria-label="The checker's output for a file that adds one soldier"><code>&gt; constellary-check campaign.json --against live --expect additions-only
+campaign.json: passes; the app would import it as it is.
+
+Compared against what is saved in &lt;data folder&gt;, not what is open in the app.
+
+--- saved
++++ campaign.json
++ nodes/Qm4tVx9r "Corporal Wren Talbot"
+@@ groups/gatewatch "Gate watch" @@
+- members: ["n12","n13"]
++ members: ["n12","n13","Qm4tVx9r"]
+
+comparison: 1 added, 0 removed, 1 changed.
+expect additions-only: holds.</code></pre>
+          <p class="small">The comparison is with what’s saved, not what’s open in the app, so save first.</p>
+        </section>
+        <section class="page page-terms" aria-labelledby="exit-title">
+          <h2 id="exit-title">The answer, as a number</h2>
+          <p>The checker ends with an exit code an AI can act on, and with <code>--json</code> it prints one object a program can read.</p>
+          <dl class="index exit-codes">
+            <div><dt>0</dt><dd>The file would import as it is, and an expectation given holds.</dd></div>
+            <div><dt>1</dt><dd>The file would be refused, or imported with repairs.</dd></div>
+            <div><dt>2</dt><dd>The file would import, but the expectation given breaks.</dd></div>
+            <div><dt>3</dt><dd>The check couldn’t run: wrong arguments, no such file, or a saved campaign it couldn’t read.</dd></div>
+          </dl>
+          <p class="aside">It’s installed with Constellary for Windows, in the app’s own folder. It takes what the import takes: a JSON export, or a zip export with its images. <code>constellary-check.cmd</code> is for a cmd prompt; a program or an AI agent runs it directly, as <code>--help</code> describes. <a href="format-checker.html">How to run it</a> and <a href="format.html">the file format</a> are written out for your AI too.</p>
+        </section>
+      </div>
+  </main>
+  <footer class="foot col">
+    <p class="brand"><img src="assets/constellary-round.svg" alt="" width="36" height="36"><span>Constellary</span></p>
+    <nav aria-label="Footer">
+      <ul>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="themes.html">Themes</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="download.html">Download</a></li>
+          <li><a href="lists.html">Lists</a></li>
+          <li><a href="checker.html" aria-current="page">Import checker</a></li>
+          <li><a href="format.html">File format</a></li>
+          <li><a href="storage.html">Where data is kept</a></li>
+          <li><a href="support.html">Support</a></li>
+          <li><a href="credits.html">Credits</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

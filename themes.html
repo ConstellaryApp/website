@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Themes for Constellary</title>
+  <meta name="description" content="A theme changes the words Constellary shows. Download the built-in Tabletop RPG theme or the neutral template, and write your own.">
+  <meta name="theme-color" content="#fbfaf7">
+  <link rel="icon" href="assets/constellary.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js"></script>
+</head>
+<body class="page-themes">
+  <a class="skip" href="#content">Skip to the content</a>
+  <header class="top col">
+    <a class="brand" href="index.html"><img src="assets/constellary-round.svg" alt="" width="36" height="36"><span>Constellary</span></a>
+    <nav class="top-nav" aria-label="Main">
+      <ul>
+          <li class="tab tab-features"><a href="index.html#features">Features</a></li>
+          <li class="tab tab-themes"><a href="themes.html" aria-current="page">Themes</a></li>
+          <li class="tab tab-privacy"><a href="privacy.html">Privacy</a></li>
+          <li class="tab tab-download"><a href="download.html">Download</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="content">
+<div class="spread">
+        <section class="page" aria-labelledby="page-title">
+          <h1 id="page-title">Themes</h1>
+          <p class="lede">A theme changes the words Constellary shows: “Character” in place of “Node”, “New faction” in place of “New group”. The app holds one theme at a time, and until you import one, that’s the built-in Tabletop RPG theme.</p>
+          <form class="wording wording-words" id="words" aria-labelledby="words-label">
+            <p class="wording-label" id="words-label">The same words in three themes</p>
+            <fieldset class="segmented">
+              <legend class="visually-hidden">Theme</legend>
+              <label><input type="radio" name="words" value="neutral"> Neutral</label>
+              <label><input type="radio" name="words" value="rpg" checked> Tabletop RPG</label>
+              <label><input type="radio" name="words" value="crew"> Starship crew</label>
+            </fieldset>
+            <dl class="words" aria-live="polite">
+              <div><dt>Node</dt><dd><span class="w-neutral">Node</span><span class="w-rpg">Character</span><span class="w-crew">Crew member</span></dd></div>
+              <div><dt>New group</dt><dd><span class="w-neutral">New group</span><span class="w-rpg">New faction</span><span class="w-crew w-fallback">New group</span></dd></div>
+            </dl>
+            <p class="wording-note"><span class="w-neutral">Every word shows in the app’s neutral wording.</span><span class="w-rpg">The built-in Tabletop RPG theme.</span><span class="w-crew">From the example theme file further on. A key you leave out shows the app’s current neutral word.</span></p>
+            <p class="words-carry" hidden>The rest of this site reads in the words you pick here.</p>
+          </form>
+        </section>
+        <div class="page page-terms">
+          <section class="terms" aria-labelledby="using-title">
+            <h2 id="using-title">Using a theme</h2>
+            <dl class="index">
+              <div><dt>Import theme…</dt><dd>In Settings, makes a theme file the active theme, in place of the current one. The welcome choice offers <strong>Import a theme</strong> too.</dd></div>
+              <div><dt>Export current theme</dt><dd>Saves the active theme as a file you can edit.</dd></div>
+              <div><dt>Use the built-in theme</dt><dd>Goes back to Tabletop RPG, once you confirm.</dd></div>
+            </dl>
+          </section>
+        </div>
+      </div>
+      <div class="spread">
+        <div class="page page-terms">
+          <section class="terms" aria-labelledby="files-title">
+            <h2 id="files-title">Theme files</h2>
+
+            <ul class="files">
+          <li class="file">
+            <h3>Tabletop RPG</h3>
+            <p>The built-in Tabletop RPG theme, as the app exports it.</p>
+            <p class="file-facts"><code>tabletop-rpg.theme.json</code> · 32 words, 145 sentences · format version 10 · 16 KB</p>
+            <a class="button" href="downloads/themes/tabletop-rpg.theme.json" download>Download<span class="visually-hidden"> Tabletop RPG</span></a>
+          </li>
+        <li class="file">
+            <h3>Neutral template</h3>
+            <p>The app's words and sentences in their neutral text, to start a theme from. Delete every key you don't change; a key you leave out shows the app's current neutral word.</p>
+            <p class="file-facts"><code>neutral.theme.json</code> · 157 words, 1111 sentences · format version 10 · 84 KB</p>
+            <a class="button" href="downloads/themes/neutral.theme.json" download>Download<span class="visually-hidden"> Neutral template</span></a>
+          </li>
+            </ul>
+
+
+          </section>
+        </div>
+        <section class="page page-terms" aria-labelledby="writing-title">
+          <h2 id="writing-title">Writing your own</h2>
+          <p class="lede">A theme file is one JSON object. Every field is optional, so <code>{}</code> is a valid theme: it defines nothing, so every word shows in the app’s neutral wording.</p>
+          <ul class="points">
+            <li><strong>Start from the neutral template,</strong> change the words you want, and delete every key you don’t change. A key you leave out shows the app’s current neutral word, also after an update rewords it.</li>
+            <li><strong>Words and sentences.</strong> <code>vocabulary</code> holds the app’s words, used wherever the app shows them. <code>ui</code> holds whole sentences, for when a word alone isn’t enough.</li>
+            <li><strong>What the app refuses.</strong> A file that isn’t a JSON object, one written for a newer version of the app, or one larger than 1&nbsp;MiB is refused, and your current theme stays as it is. Keys the app doesn’t know are ignored and named once the import is done.</li>
+          </ul>
+        </section>
+      </div>
+      <div class="spread">
+        <section class="page page-terms page-example" aria-labelledby="example-title">
+          <h2 id="example-title" class="visually-hidden">An example theme file</h2>
+          <pre class="code" tabindex="0" aria-label="Example theme file"><code>{
+  "version": 10,
+  "name": "Starship crew",
+  "vocabulary": {
+    "entity.node": "Crew member",
+    "entity.node.plural": "Crew members"
+  }
+}</code></pre>
+          <p class="small"><a href="format-themes.html">The full guide for theme authors</a></p>
+        </section>
+        <section class="page page-divider divider-gold" aria-labelledby="caution-title">
+          <h2 id="caution-title">Your theme, your responsibility</h2>
+          <p class="statement-small">The app refuses a theme file it can’t read, but it doesn’t check the words in one: it shows them as written. Words much longer than the app’s own, unusual characters or a sentence with a broken argument can make parts of the interface lay out badly. The app’s own themes, the built-in one and those offered here, are tested not to.</p>
+        </section>
+      </div>
+  </main>
+  <footer class="foot col">
+    <p class="brand"><img src="assets/constellary-round.svg" alt="" width="36" height="36"><span>Constellary</span></p>
+    <nav aria-label="Footer">
+      <ul>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="themes.html" aria-current="page">Themes</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="download.html">Download</a></li>
+          <li><a href="lists.html">Lists</a></li>
+          <li><a href="checker.html">Import checker</a></li>
+          <li><a href="format.html">File format</a></li>
+          <li><a href="storage.html">Where data is kept</a></li>
+          <li><a href="support.html">Support</a></li>
+          <li><a href="credits.html">Credits</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>
